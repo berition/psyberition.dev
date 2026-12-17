@@ -15,9 +15,30 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.55)),
-    url("/wallpapers/demiarch-default-1280.webp") center / cover;
+  background: #06050b;
+}
+/* The default wallpaper is landscape, so "cover" on a portrait phone zooms into the dA logo
+   and the tiles hide its lower half. Show a crop of the logo region instead, centered in the
+   free space between the status bar and the tiles (the tile stack always ends 400px above the
+   bottom). Its size follows the width, but is capped by that free space on short screens.
+   A soft mask fades the crop's edges and faint glow into the page background. */
+.phone::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 183px + env(safe-area-inset-top) / 2);
+  height: min(92vw, 100% - 458px - env(safe-area-inset-top));
+  aspect-ratio: 513 / 529;
+  background: url("/wallpapers/demiarch-logo-portrait.webp") center / 100% 100% no-repeat;
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  pointer-events: none;
+}
+.phone-home,
+.phone-views,
+.phone-toast {
+  z-index: 1;
 }
 .phone-home {
   position: absolute;
@@ -36,17 +57,21 @@
   color: #fff;
 }
 .phone-icons {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+}
+.phone-icons svg {
+  display: block;
+  width: 70px;
+  height: 16px;
 }
 .arcessa-grid {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-content: end;
-  gap: 10px;
-  padding: 12px 0;
+  gap: 8px;
+  padding: 12px 2px;
   overflow-y: auto;
   touch-action: pan-y;
 }
@@ -54,17 +79,20 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 72px;
-  padding: 0 16px;
+  gap: 14px;
+  height: 70px;
+  padding: 0 20px;
   border: 0;
-  border-radius: 22px;
+  border-radius: 18px;
   text-align: left;
   background: var(--tile, var(--primary));
   color: var(--surface);
   font: 600 15.5px var(--sans);
   cursor: var(--cursor-pointer, pointer);
-  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(0 0 0 / 0.35),
+    0 10px 24px -12px rgb(0 0 0 / 0.7);
   transition:
     transform 0.25s var(--ease-out-quint),
     opacity 0.2s,
@@ -80,24 +108,24 @@
 .arcessa-tile.wide {
   grid-column: 1 / -1;
   height: 84px;
-  border-radius: 26px;
+  border-radius: 22px;
 }
 .arcessa-tile.mirrored {
   flex-direction: row-reverse;
   text-align: right;
 }
+/* The app icons sit straight on the tile, as in Arcessa, instead of inside a dark circle. */
 .arcessa-tile-icon {
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
 }
 .arcessa-tile-icon .app-icon {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
 }
 .arcessa-tile-label {
   flex: 1;
@@ -120,17 +148,19 @@
 }
 .arcessa-dock {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
+  padding: 0 2px;
 }
 .arcessa-search {
   flex: 1;
   height: 56px;
   padding: 0 22px;
-  border-radius: 28px;
+  border-radius: 20px;
   border: 0;
   outline: 0;
-  background: color-mix(in srgb, var(--surface-container-high) 92%, transparent);
+  background: color-mix(in srgb, var(--surface-container) 84%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
   color: var(--on-surface);
   font: 16px var(--sans);
   backdrop-filter: blur(12px);
@@ -145,10 +175,11 @@
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: 20px;
   cursor: var(--cursor-pointer, pointer);
-  background: var(--primary-container);
-  color: var(--on-primary-container);
+  background: color-mix(in srgb, var(--surface-container) 84%, transparent);
+  color: var(--on-surface);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
 }
 .arcessa-drawer-button svg {
   width: 22px;

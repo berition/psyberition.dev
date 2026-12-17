@@ -29,6 +29,20 @@ const defaultTiles: Tile[] = [
   { id: "wallpapers", name: "Wallpaper", icon: "wallpapers" },
 ];
 
+// Android-style status icons drawn as SVG. The Nerd Font glyphs used before are wider than
+// their advance in the subset Maple Mono NF, and Chrome draws them as missing-glyph boxes.
+const statusIcons =
+  '<svg viewBox="0 0 70 16" aria-hidden="true">' +
+  '<path fill="currentColor" d="M1 13h2.4V9.6H1zm4.2 0h2.4V7h-2.4zm4.2 0h2.4V4.4H9.4z' +
+  'm4.2 0h2.4V1.8h-2.4z"/>' +
+  '<path fill="currentColor" d="M27.5 13.6 19.6 5.9a11.2 11.2 0 0 1 15.8 0z' +
+  'm-5.2-7.3a8.6 8.6 0 0 1 10.4 0l-1.5 1.5a6.5 6.5 0 0 0-7.4 0z"/>' +
+  '<rect x="44" y="3" width="22" height="10" rx="2.6" fill="none" stroke="currentColor" ' +
+  'stroke-opacity=".55" stroke-width="1.2"/>' +
+  '<rect x="45.8" y="4.8" width="18.4" height="6.4" rx="1.4" fill="currentColor"/>' +
+  '<path fill="currentColor" fill-opacity=".55" d="M67.4 6.2v3.6a1.9 1.9 0 0 0 0-3.6z"/>' +
+  "</svg>";
+
 const tileColors = [
   "primary",
   "tertiary",
@@ -58,7 +72,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
     attributes: { "aria-hidden": "true" },
     children: [
       clock,
-      element("span", { className: "phone-icons", text: "\uf1eb \u{f0200} 100" }),
+      element("span", { className: "phone-icons", html: statusIcons }),
     ],
   });
   const updateClock = () => {
