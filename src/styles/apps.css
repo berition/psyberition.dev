@@ -55,6 +55,7 @@
   color: var(--on-surface);
   font: 14px/1.45 var(--mono);
   cursor: var(--cursor-text, text);
+  container: terminal / inline-size;
 }
 .terminal-scroll {
   position: absolute;
@@ -600,4 +601,22 @@
   background: var(--surface-container-high);
   border: 1px solid var(--outline-variant);
   border-bottom-width: 2px;
+}
+
+/* Narrow terminals, like tiled windows on a phone-width desktop: stack the fetch card's logo
+   above its rows and let long rows wrap instead of scrolling sideways. */
+@container terminal (max-width: 440px) {
+  .fetch-card {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fetch-card svg {
+    height: 11em;
+    max-width: 100%;
+  }
+  .fetch-info {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
 }

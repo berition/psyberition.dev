@@ -537,6 +537,16 @@ define({
 });
 
 define({
+  name: "github-fetch",
+  summary: "the demiArch and Arcessa cards from my GitHub profile",
+  usage: "github-fetch",
+  async run(args, shell, line) {
+    await commands.get("demiarch-fetch")?.run(args, shell, line);
+    await commands.get("arcessa-fetch")?.run(args, shell, line);
+  },
+});
+
+define({
   name: "fastfetch",
   summary: "alias for demiarch-fetch",
   usage: "fastfetch",

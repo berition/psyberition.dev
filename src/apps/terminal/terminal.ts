@@ -274,9 +274,13 @@ export function mountTerminal(container: HTMLElement, context: AppContext): AppI
   }
   input.addEventListener("focus", () => terminal.classList.add("focused"));
   input.addEventListener("blur", () => terminal.classList.remove("focused"));
-  terminal.addEventListener("pointerup", () => {
+  const focusInput = () => {
     if (!getSelection()?.toString()) input.focus({ preventScroll: true });
-  });
+  };
+  terminal.addEventListener("pointerup", focusInput);
+  // Touch taps send a compatibility mousedown after pointerup, and its default action moves
+  // focus away from the input again. Focusing on click, which comes last, keeps the keyboard.
+  terminal.addEventListener("click", focusInput);
 
   renderPrompt();
   render();
