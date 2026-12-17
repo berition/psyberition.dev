@@ -31,3 +31,6 @@ The site's code is under the [BSD Zero Clause License](LICENSE) (0BSD), the same
 as demiArch. The Maple Mono NF font files in `public/fonts/` are under the SIL
 Open Font License; see `public/fonts/MapleMono-LICENSE.txt`. The Arcessa icon and
 screenshot come from the Arcessa Launcher repository.
+The cursor images in `public/cursors/` are
+[GoogleDot](https://github.com/ful1e5/Google_Cursor) by ful1e5 (GoogleDot-Black),
+under GPL-3.0; see `public/cursors/LICENSE.txt`.

@@ -118,7 +118,7 @@
 /* ly */
 .ly {
   background: #141218;
-  cursor: default;
+  cursor: var(--cursor-default, default);
 }
 .ly-canvas {
   position: absolute;
@@ -254,16 +254,16 @@
   inset: -8px;
 }
 .resize-zone[data-cursor="nwse-resize"] {
-  cursor: nwse-resize;
+  cursor: var(--cursor-nwse-resize, nwse-resize);
 }
 .resize-zone[data-cursor="nesw-resize"] {
-  cursor: nesw-resize;
+  cursor: var(--cursor-nesw-resize, nesw-resize);
 }
 .resize-zone[data-cursor="ew-resize"] {
-  cursor: ew-resize;
+  cursor: var(--cursor-ew-resize, ew-resize);
 }
 .resize-zone[data-cursor="ns-resize"] {
-  cursor: ns-resize;
+  cursor: var(--cursor-ns-resize, ns-resize);
 }
 .window-frame {
   --border-from: var(--outline-variant);
@@ -399,7 +399,7 @@ html.page-hidden *::after {
   padding: 0 6px 0 12px;
   background: #000;
   border-radius: 4px 4px 0 0;
-  cursor: grab;
+  cursor: var(--cursor-grab, grab);
 }
 .desktop[data-mode="standard"].plugin-hyprbars .window-body {
   border-radius: 0 0 4px 4px;
@@ -426,7 +426,7 @@ html.page-hidden *::after {
   border: 0;
   border-radius: 5px;
   background: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   font: 14px var(--mono);
   color: #35343a;
 }
@@ -447,7 +447,7 @@ html.page-hidden *::after {
 
 body.window-dragging,
 body.window-dragging * {
-  cursor: grabbing;
+  cursor: var(--cursor-grabbing, grabbing);
 }
 
 /* ─── Waybar ─────────────────────────────────────────────────────────────────────────────── */
@@ -558,7 +558,7 @@ body.window-dragging * {
   color: var(--on-surface);
   font: inherit;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 button.waybar-module:hover {
   background: var(--surface-container-high);
@@ -572,7 +572,7 @@ button.waybar-module:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--on-surface-variant);
-  cursor: default;
+  cursor: var(--cursor-default, default);
 }
 .waybar-start {
   width: 34px;
@@ -635,7 +635,7 @@ button.waybar-module:hover {
   color: var(--on-surface);
   font: 13px var(--mono);
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 .waybar-task:hover {
   background: var(--surface-container-high);
@@ -736,7 +736,7 @@ button.waybar-module:hover {
   height: 40px;
   padding: 0 10px;
   border-radius: 7px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 .rofi-element:hover {
   background: var(--surface-container-high);
@@ -848,7 +848,7 @@ button.waybar-module:hover {
   padding: 5px 12px;
   border-radius: 999px;
   border: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   text-decoration: none;
   font: 600 12.5px var(--mono);
   background: var(--secondary-container);
@@ -869,7 +869,7 @@ button.waybar-module:hover {
   border-radius: 50%;
   background: none;
   color: var(--outline);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 .swaync-close:hover {
   background: var(--surface-container-highest);
@@ -905,7 +905,7 @@ button.waybar-module:hover {
   padding: 5px 12px;
   border-radius: 8px;
   border: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   background: var(--surface-container-high);
   color: var(--on-surface);
   font: 12.5px var(--mono);

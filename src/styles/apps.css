@@ -54,7 +54,7 @@
   background: var(--terminal-background);
   color: var(--on-surface);
   font: 14px/1.45 var(--mono);
-  cursor: text;
+  cursor: var(--cursor-text, text);
 }
 .terminal-scroll {
   position: absolute;
@@ -366,7 +366,7 @@
   border-radius: 999px;
   border: 2px solid var(--outline);
   background: var(--surface-container-highest);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   padding: 0;
   transition: background 0.2s;
 }
@@ -405,7 +405,7 @@
 .wallpapers-app button.upload-button {
   padding: 7px 14px;
   border-radius: 8px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   font: 600 13px var(--mono);
   border: 1px solid var(--outline-variant);
   background: var(--surface-container-high);
@@ -454,7 +454,7 @@
   padding: 6px 12px;
   border-radius: 8px;
   background: var(--surface-container);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 .settings-choice input,
 .settings-check input {
@@ -478,7 +478,7 @@
 .keybind-combo {
   padding: 3px 10px;
   border-radius: 6px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   font: 12.5px var(--mono);
   border: 1px solid var(--outline-variant);
   background: var(--surface-container-high);
@@ -503,7 +503,7 @@
   aspect-ratio: 16 / 10;
   padding: 0;
   overflow: hidden;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   border-radius: 9px;
   border: 3px solid transparent;
   background: var(--surface-container);

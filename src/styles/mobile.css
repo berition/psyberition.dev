@@ -63,7 +63,7 @@
   background: var(--tile, var(--primary));
   color: var(--surface);
   font: 600 15.5px var(--sans);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6);
   transition:
     transform 0.25s var(--ease-out-quint),
@@ -146,7 +146,7 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   background: var(--primary-container);
   color: var(--on-primary-container);
 }
@@ -196,7 +196,7 @@
   color: var(--on-surface);
   font: 16px var(--sans);
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 .arcessa-drawer-item:active {
   background: var(--surface-container-highest);
@@ -240,7 +240,7 @@
   background: none;
   color: var(--on-surface);
   font-size: 22px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 .phone-back:active {
   background: var(--surface-container-highest);

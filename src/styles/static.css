@@ -1,3 +1,4 @@
+@import "./cursors.css";
 /* ─── Base: fonts, tokens, the plain page ────────────────────────────────────────────────── */
 
 @font-face {
@@ -399,7 +400,7 @@ body.os-active .boot-again {
   right: 9px;
   padding: 4px 12px;
   border-radius: 7px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   border: 1px solid var(--outline-variant);
   background: var(--surface-container-high);
   color: var(--on-surface);

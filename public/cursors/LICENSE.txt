@@ -1,0 +1,15 @@
+GoogleDot cursor images
+=======================
+
+The PNG files in this folder are the GoogleDot-Black cursor theme by ful1e5,
+https://github.com/ful1e5/Google_Cursor, licensed under the GNU General Public
+License version 3 (GPL-3.0). The full license text is in LICENSE-GPL-3.0.txt.
+
+They were converted from the theme's XCursor files (as installed by demiArch) to
+PNG at 24 px and 48 px, without changing the artwork. As images on this site they
+remain under GPL-3.0, not the site's 0BSD license.
+
+Files: default (left_ptr), pointer (hand2), text (xterm), grab (hand1),
+move (move, also used for grabbing), ew-resize (sb_h_double_arrow),
+ns-resize (sb_v_double_arrow), nwse-resize (bottom_right_corner) and
+nesw-resize (bottom_left_corner). The @2x files are the 48 px versions.

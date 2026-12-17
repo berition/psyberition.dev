@@ -1,0 +1,45 @@
+/* ─── Cursor theme: GoogleDot-Black ──────────────────────────────────────────────────────── */
+/* GoogleDot by ful1e5, GPL-3.0 (https://github.com/ful1e5/Google_Cursor). The PNGs in
+   public/cursors/ are PSY's GoogleDot-Black at 24 px, with the centre hotspot (12, 12).
+   Only mice and trackpads get them; touch screens keep the native cursor. Elements that set a
+   cursor keyword use these variables, which fall back to that keyword elsewhere. */
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cursor-default: url("/cursors/default.png") 12 12, default;
+    --cursor-pointer: url("/cursors/pointer.png") 12 12, pointer;
+    --cursor-text: url("/cursors/text.png") 12 12, text;
+    --cursor-grab: url("/cursors/grab.png") 12 12, grab;
+    --cursor-grabbing: url("/cursors/move.png") 12 12, grabbing;
+    --cursor-move: url("/cursors/move.png") 12 12, move;
+    --cursor-ew-resize: url("/cursors/ew-resize.png") 12 12, ew-resize;
+    --cursor-ns-resize: url("/cursors/ns-resize.png") 12 12, ns-resize;
+    --cursor-nwse-resize: url("/cursors/nwse-resize.png") 12 12, nwse-resize;
+    --cursor-nesw-resize: url("/cursors/nesw-resize.png") 12 12, nesw-resize;
+  }
+
+  html {
+    cursor: var(--cursor-default);
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  [role="button"],
+  [role="option"] {
+    cursor: var(--cursor-pointer);
+  }
+
+  input:not([type]),
+  input[type="text"],
+  input[type="search"],
+  input[type="password"],
+  input[type="email"],
+  input[type="url"],
+  input[type="number"],
+  textarea,
+  [contenteditable]:not([contenteditable="false"]) {
+    cursor: var(--cursor-text);
+  }
+}
