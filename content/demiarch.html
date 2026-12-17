@@ -1,0 +1,50 @@
+<section class="content-section" id="demiarch" aria-labelledby="demiarch-title">
+  <div class="project-head">
+    <img class="project-icon" src="/brand/da-app-icon.svg" alt="" width="72" height="72">
+    <div>
+      <h2 id="demiarch-title"><a href="/demiarch/">demiArch</a></h2>
+      <p class="project-tagline">My own Arch-based Linux distro: a semi-declarative setup, built
+        to feel like Nix without leaving Arch.</p>
+    </div>
+  </div>
+  <ul class="chips" aria-label="Facts">
+    <li>Arch base</li><li>Limine</li><li>btrfs</li><li>Hyprland</li>
+    <li>Standard and tiling desktops</li><li>matugen colors</li><li>0BSD</li>
+  </ul>
+  <p>Instead of installing Arch by hand every time, flash a USB stick once, answer a few plain
+    questions, and get a complete system that you can keep current without flashing a new
+    stick. One command, <code>demiarch update</code>, brings demiArch, the system and your
+    desktop settings up to date.</p>
+  <ul>
+    <li><strong>Base system.</strong> One or more whole disks joined into a single btrfs volume
+      with snapshot-ready subvolumes, a 1 GiB EFI partition, zram swap and the Limine
+      bootloader.</li>
+    <li><strong>Hardware detection.</strong> Reads <code>/sys</code> and <code>/proc</code>
+      without root and picks microcode and graphics drivers, including hybrid laptops.</li>
+    <li><strong>Desktops.</strong> Standard (floating windows, title bars and a taskbar) or
+      tiling (keyboard-driven, centered master layout), both on Hyprland, plus a no-desktop
+      option.</li>
+    <li><strong>Colors.</strong> matugen takes colors from the wallpaper and writes them for
+      Hyprland, Ghostty, Waybar, swaync, rofi and more. This site does the same.</li>
+    <li><strong>Converge.</strong> <code>demiarch converge</code> makes a machine match its
+      toolbox; a second run changes nothing.</li>
+  </ul>
+  <h3>Try it</h3>
+  <p>The usual way is the netinstall USB stick from the
+    <a href="https://github.com/PSYberition/demiArch/releases/tag/iso-latest">iso-latest
+    release</a>. From the official Arch ISO, read the plan first with a dry run:</p>
+  <div class="command" data-copy>
+    <code>curl -fsSL https://raw.githubusercontent.com/PSYberition/demiArch/main/install.sh | bash -s -- --dry-run</code>
+  </div>
+  <p>Then install. <strong>This erases every disk you choose</strong>, and only starts after you
+    type <code>erase</code> on the review page:</p>
+  <div class="command" data-copy>
+    <code>curl -fsSL https://raw.githubusercontent.com/PSYberition/demiArch/main/install.sh | bash</code>
+  </div>
+  <p class="release-line" data-release="demiArch">Latest release:
+    <a href="https://github.com/PSYberition/demiArch/releases/latest">see GitHub</a></p>
+  <p class="link-row">
+    <a class="button primary" href="https://github.com/PSYberition/demiArch">Source on GitHub</a>
+    <a class="button" href="https://github.com/PSYberition/demiArch/releases/tag/iso-latest">Installer ISO</a>
+  </p>
+</section>

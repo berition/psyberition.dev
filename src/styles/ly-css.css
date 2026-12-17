@@ -1,0 +1,64 @@
+/* ly, CSS colormix (?ly=css): three still colormix frames crossfading and drifting */
+.ly-css {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #141218;
+  contain: strict;
+}
+.ly-css-frame {
+  position: absolute;
+  inset: -6%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform, opacity;
+}
+.ly-css-a {
+  background-image: url("/img/ly-frame-0.webp");
+  animation: ly-fade-a 24s linear infinite, ly-drift-a 24s ease-in-out infinite;
+}
+.ly-css-b {
+  background-image: url("/img/ly-frame-1.webp");
+  opacity: 0;
+  animation: ly-fade-b 24s linear infinite, ly-drift-b 24s ease-in-out infinite;
+}
+.ly-css-c {
+  background-image: url("/img/ly-frame-2.webp");
+  opacity: 0;
+  animation: ly-fade-c 24s linear infinite, ly-drift-c 24s ease-in-out infinite;
+}
+/* Each frame is fully visible for a third of the cycle and crossfades with its neighbours. */
+@keyframes ly-fade-a {
+  0%, 25% { opacity: 1; }
+  33%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes ly-fade-b {
+  0%, 25% { opacity: 0; }
+  33%, 58% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes ly-fade-c {
+  0%, 58% { opacity: 0; }
+  66%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ly-drift-a {
+  0%, 100% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
+  50% { transform: translate3d(1.5%, 1%, 0) scale(1.06) rotate(0.6deg); }
+}
+@keyframes ly-drift-b {
+  0%, 100% { transform: translate3d(1.5%, 1%, 0) scale(1.05) rotate(-0.5deg); }
+  50% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
+}
+@keyframes ly-drift-c {
+  0%, 100% { transform: translate3d(-1%, 1.5%, 0) scale(1.03); }
+  50% { transform: translate3d(1%, -1.5%, 0) scale(1.07) rotate(0.5deg); }
+}
+.ly-css.still .ly-css-frame {
+  animation: none;
+}
+.ly-css.still .ly-css-b,
+.ly-css.still .ly-css-c {
+  opacity: 0;
+}

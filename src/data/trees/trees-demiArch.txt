@@ -1,0 +1,705 @@
+.github/
+.github/workflows/
+.github/workflows/build-iso.yml 5125
+.gitignore 391
+.shellcheckrc 216
+CONTRIBUTING.md 629
+LICENSE 668
+README.md 27095
+RELEASING.md 3433
+core/
+core/VERSION 10
+core/bin/
+core/bin/demiarch 3987
+core/converge.d/
+core/converge.d/30-kernel-options.sh 1258
+core/converge.d/README.md 858
+core/desktops/
+core/desktops/shared/
+core/desktops/shared/btop/
+core/desktops/shared/btop/themes/
+core/desktops/shared/btop/themes/matugen.theme 2196
+core/desktops/shared/fontconfig/
+core/desktops/shared/fontconfig/60-demiarch-fonts.conf 17621
+core/desktops/shared/ghostty/
+core/desktops/shared/ghostty/demiarch.conf 800
+core/desktops/shared/ghostty/matugen 282
+core/desktops/shared/hypr/
+core/desktops/shared/hypr/autostart.lua 1969
+core/desktops/shared/hypr/bar.sh 1828
+core/desktops/shared/hypr/binds.lua 4008
+core/desktops/shared/hypr/hypridle.conf 515
+core/desktops/shared/hypr/hyprland.lua 1028
+core/desktops/shared/hypr/hyprlock.conf 1020
+core/desktops/shared/hypr/input.lua 643
+core/desktops/shared/hypr/launcher.sh 1482
+core/desktops/shared/hypr/loading.py 5424
+core/desktops/shared/hypr/loading.sh 2721
+core/desktops/shared/hypr/plugins.lua 1892
+core/desktops/shared/hypr/plugins.manifest 2549
+core/desktops/shared/hypr/plugins.sh 14012
+core/desktops/shared/hypr/power.sh 1885
+core/desktops/shared/hypr/rules.lua 8223
+core/desktops/shared/hypr/screensaver-small.txt 804
+core/desktops/shared/hypr/screensaver.sh 3357
+core/desktops/shared/hypr/screensaver.txt 3120
+core/desktops/shared/hypr/screenshot.sh 470
+core/desktops/shared/hypr/visuals.lua 4810
+core/desktops/shared/hypr/wallpaper.sh 5991
+core/desktops/shared/hypr/windowpos.py 11056
+core/desktops/shared/matugen/
+core/desktops/shared/matugen/config.toml 3957
+core/desktops/shared/matugen/templates/
+core/desktops/shared/matugen/templates/brave.txt 42
+core/desktops/shared/matugen/templates/btop.theme 2975
+core/desktops/shared/matugen/templates/ghostty.conf 397
+core/desktops/shared/matugen/templates/gtk.css 6748
+core/desktops/shared/matugen/templates/hyprland.lua 282
+core/desktops/shared/matugen/templates/hyprtoolkit.conf 123
+core/desktops/shared/matugen/templates/kitty.conf 890
+core/desktops/shared/matugen/templates/mark.svg 477
+core/desktops/shared/matugen/templates/neovim.lua 3169
+core/desktops/shared/matugen/templates/rofi.rasi 481
+core/desktops/shared/matugen/templates/spicetify.ini 1334
+core/desktops/shared/matugen/templates/steam.css 706
+core/desktops/shared/matugen/templates/swaync.css 629
+core/desktops/shared/matugen/templates/vesktop.css 8740
+core/desktops/shared/matugen/templates/waybar.css 472
+core/desktops/shared/rofi/
+core/desktops/shared/rofi/colors.rasi 398
+core/desktops/shared/rofi/config.rasi 437
+core/desktops/shared/rofi/theme.rasi 2326
+core/desktops/shared/spicetify/
+core/desktops/shared/spicetify/Themes/
+core/desktops/shared/spicetify/Themes/demiarch/
+core/desktops/shared/spicetify/Themes/demiarch/color.ini 583
+core/desktops/shared/spicetify/Themes/demiarch/user.css 399
+core/desktops/shared/swaync/
+core/desktops/shared/swaync/colors.css 495
+core/desktops/shared/swaync/style.css 265
+core/desktops/shared/vesktop/
+core/desktops/shared/vesktop/themes/
+core/desktops/shared/vesktop/themes/midnight-discord.css 8192
+core/desktops/shared/wallpapers/
+core/desktops/shared/wallpapers/demiarch-default.jpg 2782141
+core/desktops/shared/waybar/
+core/desktops/shared/waybar/colors.css 376
+core/desktops/shared/waybar/mark.svg 454
+core/desktops/shared/waybar/style.css 3784
+core/desktops/shared/waybar/updates.sh 6295
+core/desktops/standard/
+core/desktops/standard/cheatsheet.txt 1860
+core/desktops/standard/mode.lua 5784
+core/desktops/standard/profile.conf 2046
+core/desktops/standard/swaync.json 1438
+core/desktops/standard/waybar.jsonc 3793
+core/desktops/tiling/
+core/desktops/tiling/cheatsheet.txt 1666
+core/desktops/tiling/mode.lua 2292
+core/desktops/tiling/profile.conf 1752
+core/desktops/tiling/swaync.json 1435
+core/desktops/tiling/waybar.jsonc 2667
+core/install.sh 44250
+core/lib/
+core/lib/apps.sh 16539
+core/lib/common.sh 5889
+core/lib/desktop.sh 37384
+core/lib/hardware.sh 28373
+core/lib/packages.sh 27072
+core/lib/state.sh 6354
+core/lib/ui.sh 3255
+core/lib/wizard.sh 43271
+core/packages/
+core/packages/aur-vetted.list 1780
+core/packages/bluetooth.conf 905
+core/packages/brave-origin.conf 1111
+core/packages/browser/
+core/packages/browser/demiarch-browser-color 2999
+core/packages/browser/extensions.json 304
+core/packages/btop.conf 1027
+core/packages/btop/
+core/packages/btop/btop.desktop 322
+core/packages/btop/demiarch-btop 1027
+core/packages/firefox.conf 754
+core/packages/fonts.conf 1351
+core/packages/ghostty.conf 1135
+core/packages/grok-bot.conf 1263
+core/packages/grok-bot/
+core/packages/grok-bot/LICENSE 646
+core/packages/grok-bot/PKGBUILD 3427
+core/packages/grok-bot/demiarch-grok-bot-update 8857
+core/packages/grok-bot/extract-asar.py 5213
+core/packages/grok-bot/grok-bot.sh 221
+core/packages/grok-bot/linux-tray.cjs 2319
+core/packages/hypridle.conf 952
+core/packages/hyprland-plugins.conf 1274
+core/packages/hyprland.conf 989
+core/packages/hyprlock.conf 913
+core/packages/kitty.conf 852
+core/packages/loading.conf 1159
+core/packages/ly.conf 1118
+core/packages/ly/
+core/packages/ly/config.ini 1554
+core/packages/matugen.conf 2473
+core/packages/nautilus.conf 792
+core/packages/networkmanager.conf 900
+core/packages/nvim.conf 1115
+core/packages/nvim/
+core/packages/nvim/config/
+core/packages/nvim/config/init.lua 724
+core/packages/nvim/config/lazy-lock.json 957
+core/packages/nvim/config/lua/
+core/packages/nvim/config/lua/configs/
+core/packages/nvim/config/lua/configs/autocmds.lua 1215
+core/packages/nvim/config/lua/configs/keybinds.lua 4715
+core/packages/nvim/config/lua/configs/lazy.lua 2400
+core/packages/nvim/config/lua/configs/matugen.lua 1566
+core/packages/nvim/config/lua/configs/opts.lua 1000
+core/packages/nvim/config/lua/plugins/
+core/packages/nvim/config/lua/plugins/boole.lua 2092
+core/packages/nvim/config/lua/plugins/highlight-colors.lua 2148
+core/packages/nvim/config/lua/plugins/indent-blankline.lua 2016
+core/packages/nvim/config/lua/plugins/matugen.lua 1926
+core/packages/nvim/config/lua/plugins/noice.lua 1975
+core/packages/nvim/config/lua/plugins/oil.lua 2188
+core/packages/nvim/config/lua/plugins/render-markdown.lua 2246
+core/packages/nvim/matugen-theme.lua 2877
+core/packages/nvim/nvim.desktop 335
+core/packages/pipewire.conf 876
+core/packages/polkit.conf 941
+core/packages/portal.conf 945
+core/packages/rofi.conf 949
+core/packages/screensaver.conf 1127
+core/packages/spotify.conf 1631
+core/packages/spotify/
+core/packages/spotify/demiarch-spotify 1909
+core/packages/spotify/spotify-launcher.desktop 289
+core/packages/steam.conf 1114
+core/packages/steam/
+core/packages/steam/demiarch-steam 2975
+core/packages/steam/matugen.css 3352
+core/packages/steam/millennium-config.json 3242
+core/packages/steam/steam.desktop 756
+core/packages/swaync.conf 765
+core/packages/utilities.conf 906
+core/packages/vesktop.conf 1086
+core/packages/waybar.conf 973
+core/packages/windowpos.conf 1169
+core/tests/
+core/tests/check-aur-live.sh 3294
+core/tests/check-hyprland-config.sh 2663
+core/tests/fixtures/
+core/tests/fixtures/README.md 1682
+core/tests/fixtures/amd-desktop/
+core/tests/fixtures/amd-desktop/expect.conf 850
+core/tests/fixtures/amd-desktop/install-env 62
+core/tests/fixtures/amd-desktop/install-expect.txt 267
+core/tests/fixtures/amd-desktop/root/
+core/tests/fixtures/amd-desktop/root/proc/
+core/tests/fixtures/amd-desktop/root/proc/bus/
+core/tests/fixtures/amd-desktop/root/proc/bus/input/
+core/tests/fixtures/amd-desktop/root/proc/bus/input/devices 170
+core/tests/fixtures/amd-desktop/root/proc/cpuinfo 1318
+core/tests/fixtures/amd-desktop/root/proc/meminfo 56
+core/tests/fixtures/amd-desktop/root/proc/mounts 58
+core/tests/fixtures/amd-desktop/root/sys/
+core/tests/fixtures/amd-desktop/root/sys/block/
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/device/
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/device/model 17
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/device/serial 11
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/queue/
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/queue/rotational 2
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/removable 2
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/ro 2
+core/tests/fixtures/amd-desktop/root/sys/block/nvme0n1/size 11
+core/tests/fixtures/amd-desktop/root/sys/block/sda/
+core/tests/fixtures/amd-desktop/root/sys/block/sda/device/
+core/tests/fixtures/amd-desktop/root/sys/block/sda/device/model 16
+core/tests/fixtures/amd-desktop/root/sys/block/sda/queue/
+core/tests/fixtures/amd-desktop/root/sys/block/sda/queue/rotational 2
+core/tests/fixtures/amd-desktop/root/sys/block/sda/removable 2
+core/tests/fixtures/amd-desktop/root/sys/block/sda/ro 2
+core/tests/fixtures/amd-desktop/root/sys/block/sda/size 11
+core/tests/fixtures/amd-desktop/root/sys/bus/
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:00:14.0/
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:00:14.0/class 9
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:00:14.0/device 7
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:00:14.0/vendor 7
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:03:00.0/
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:03:00.0/boot_vga 2
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:03:00.0/class 9
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:03:00.0/device 7
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:03:00.0/vendor 7
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:10:00.0/
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:10:00.0/boot_vga 2
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:10:00.0/class 9
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:10:00.0/device 7
+core/tests/fixtures/amd-desktop/root/sys/bus/pci/devices/0000:10:00.0/vendor 7
+core/tests/fixtures/amd-desktop/root/sys/class/
+core/tests/fixtures/amd-desktop/root/sys/class/dmi/
+core/tests/fixtures/amd-desktop/root/sys/class/dmi/id/
+core/tests/fixtures/amd-desktop/root/sys/class/dmi/id/chassis_type 2
+core/tests/fixtures/amd-desktop/root/sys/class/dmi/id/product_name 16
+core/tests/fixtures/amd-desktop/root/sys/class/dmi/id/sys_vendor 15
+core/tests/fixtures/amd-desktop/root/sys/class/drm/
+core/tests/fixtures/amd-desktop/root/sys/class/drm/card1-DP-1/
+core/tests/fixtures/amd-desktop/root/sys/class/drm/card1-DP-1/modes 10
+core/tests/fixtures/amd-desktop/root/sys/class/drm/card1-DP-1/status 10
+core/tests/fixtures/amd-desktop/root/sys/class/drm/card1-HDMI-A-1/
+core/tests/fixtures/amd-desktop/root/sys/class/drm/card1-HDMI-A-1/modes 1
+core/tests/fixtures/amd-desktop/root/sys/class/drm/card1-HDMI-A-1/status 13
+core/tests/fixtures/amd-desktop/root/sys/class/net/
+core/tests/fixtures/amd-desktop/root/sys/class/net/enp14s0/
+core/tests/fixtures/amd-desktop/root/sys/class/net/enp14s0/device/
+core/tests/fixtures/amd-desktop/root/sys/class/net/enp14s0/device/vendor 7
+core/tests/fixtures/amd-desktop/root/sys/class/net/enp14s0/type 2
+core/tests/fixtures/amd-desktop/root/sys/class/net/lo/
+core/tests/fixtures/amd-desktop/root/sys/class/net/lo/type 4
+core/tests/fixtures/amd-desktop/root/sys/class/power_supply/
+core/tests/fixtures/amd-desktop/root/sys/class/power_supply/hidpp_battery_0/
+core/tests/fixtures/amd-desktop/root/sys/class/power_supply/hidpp_battery_0/scope 7
+core/tests/fixtures/amd-desktop/root/sys/class/power_supply/hidpp_battery_0/type 8
+core/tests/fixtures/amd-desktop/root/sys/firmware/
+core/tests/fixtures/amd-desktop/root/sys/firmware/efi/
+core/tests/fixtures/amd-desktop/root/sys/firmware/efi/fw_platform_size 3
+core/tests/fixtures/amd-desktop/root/usr/
+core/tests/fixtures/amd-desktop/root/usr/lib/
+core/tests/fixtures/amd-desktop/root/usr/lib/modules/
+core/tests/fixtures/amd-desktop/root/usr/lib/modules/6.17.5-arch1-1/
+core/tests/fixtures/amd-desktop/root/usr/lib/modules/6.17.5-arch1-1/pkgbase 6
+core/tests/fixtures/amd-laptop/
+core/tests/fixtures/amd-laptop/expect.conf 530
+core/tests/fixtures/amd-laptop/install-expect.txt 117
+core/tests/fixtures/amd-laptop/root/
+core/tests/fixtures/amd-laptop/root/etc/
+core/tests/fixtures/amd-laptop/root/etc/demiarch/
+core/tests/fixtures/amd-laptop/root/etc/demiarch/local.conf 59
+core/tests/fixtures/amd-laptop/root/proc/
+core/tests/fixtures/amd-laptop/root/proc/bus/
+core/tests/fixtures/amd-laptop/root/proc/bus/input/
+core/tests/fixtures/amd-laptop/root/proc/bus/input/devices 585
+core/tests/fixtures/amd-laptop/root/proc/cpuinfo 1318
+core/tests/fixtures/amd-laptop/root/proc/meminfo 56
+core/tests/fixtures/amd-laptop/root/proc/mounts 58
+core/tests/fixtures/amd-laptop/root/sys/
+core/tests/fixtures/amd-laptop/root/sys/block/
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/device/
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/device/model 17
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/device/serial 11
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/queue/
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/queue/rotational 2
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/removable 2
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/ro 2
+core/tests/fixtures/amd-laptop/root/sys/block/nvme0n1/size 11
+core/tests/fixtures/amd-laptop/root/sys/block/sdb 80
+core/tests/fixtures/amd-laptop/root/sys/bus/
+core/tests/fixtures/amd-laptop/root/sys/bus/pci/
+core/tests/fixtures/amd-laptop/root/sys/bus/pci/devices/
+core/tests/fixtures/amd-laptop/root/sys/bus/pci/devices/0000:c1:00.0/
+core/tests/fixtures/amd-laptop/root/sys/bus/pci/devices/0000:c1:00.0/boot_vga 2
+core/tests/fixtures/amd-laptop/root/sys/bus/pci/devices/0000:c1:00.0/class 9
+core/tests/fixtures/amd-laptop/root/sys/bus/pci/devices/0000:c1:00.0/device 7
+core/tests/fixtures/amd-laptop/root/sys/bus/pci/devices/0000:c1:00.0/vendor 7
+core/tests/fixtures/amd-laptop/root/sys/class/
+core/tests/fixtures/amd-laptop/root/sys/class/bluetooth/
+core/tests/fixtures/amd-laptop/root/sys/class/bluetooth/hci0/
+core/tests/fixtures/amd-laptop/root/sys/class/bluetooth/hci0/name 5
+core/tests/fixtures/amd-laptop/root/sys/class/dmi/
+core/tests/fixtures/amd-laptop/root/sys/class/dmi/id/
+core/tests/fixtures/amd-laptop/root/sys/class/dmi/id/chassis_type 3
+core/tests/fixtures/amd-laptop/root/sys/class/dmi/id/product_name 15
+core/tests/fixtures/amd-laptop/root/sys/class/dmi/id/sys_vendor 15
+core/tests/fixtures/amd-laptop/root/sys/class/drm/
+core/tests/fixtures/amd-laptop/root/sys/class/drm/card1-eDP-1/
+core/tests/fixtures/amd-laptop/root/sys/class/drm/card1-eDP-1/modes 10
+core/tests/fixtures/amd-laptop/root/sys/class/drm/card1-eDP-1/status 10
+core/tests/fixtures/amd-laptop/root/sys/class/net/
+core/tests/fixtures/amd-laptop/root/sys/class/net/wlan0/
+core/tests/fixtures/amd-laptop/root/sys/class/net/wlan0/device/
+core/tests/fixtures/amd-laptop/root/sys/class/net/wlan0/device/vendor 7
+core/tests/fixtures/amd-laptop/root/sys/class/net/wlan0/type 2
+core/tests/fixtures/amd-laptop/root/sys/class/net/wlan0/wireless/
+core/tests/fixtures/amd-laptop/root/sys/class/net/wlan0/wireless/fixture 19
+core/tests/fixtures/amd-laptop/root/sys/class/power_supply/
+core/tests/fixtures/amd-laptop/root/sys/class/power_supply/BAT1/
+core/tests/fixtures/amd-laptop/root/sys/class/power_supply/BAT1/type 8
+core/tests/fixtures/amd-laptop/root/sys/devices/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/device/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/device/model 12
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/queue/
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/queue/rotational 2
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/removable 2
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/ro 2
+core/tests/fixtures/amd-laptop/root/sys/devices/pci0000:00/0000:00:08.1/0000:c1:00.3/usb1/1-1/1-1:1.0/host0/block/sdb/size 9
+core/tests/fixtures/amd-laptop/root/sys/firmware/
+core/tests/fixtures/amd-laptop/root/sys/firmware/efi/
+core/tests/fixtures/amd-laptop/root/sys/firmware/efi/fw_platform_size 3
+core/tests/fixtures/amd-laptop/root/usr/
+core/tests/fixtures/amd-laptop/root/usr/lib/
+core/tests/fixtures/amd-laptop/root/usr/lib/modules/
+core/tests/fixtures/amd-laptop/root/usr/lib/modules/6.17.5-arch1-1/
+core/tests/fixtures/amd-laptop/root/usr/lib/modules/6.17.5-arch1-1/pkgbase 6
+core/tests/fixtures/aur/
+core/tests/fixtures/aur/empty.json 59
+core/tests/fixtures/aur/info-ags-hyprpanel-git.json 1040
+core/tests/fixtures/aur/info-libastal-git.json 777
+core/tests/fixtures/aur/info-libastal.json 61
+core/tests/fixtures/aur/info-libsplit-extra.json 142
+core/tests/fixtures/aur/search-provides-bar.json 197
+core/tests/fixtures/aur/search-provides-foo.json 206
+core/tests/fixtures/aur/search-provides-libastal.json 460
+core/tests/fixtures/aur/srcinfo-aylurs-gtk-shell-git 854
+core/tests/fixtures/iwctl-get-networks.txt 488
+core/tests/fixtures/kvm-virtual-machine/
+core/tests/fixtures/kvm-virtual-machine/expect.conf 402
+core/tests/fixtures/kvm-virtual-machine/install-expect.txt 136
+core/tests/fixtures/kvm-virtual-machine/root/
+core/tests/fixtures/kvm-virtual-machine/root/proc/
+core/tests/fixtures/kvm-virtual-machine/root/proc/cpuinfo 332
+core/tests/fixtures/kvm-virtual-machine/root/proc/meminfo 55
+core/tests/fixtures/kvm-virtual-machine/root/proc/mounts 58
+core/tests/fixtures/kvm-virtual-machine/root/sys/
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/device/
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/device/model 1
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/queue/
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/queue/rotational 2
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/removable 2
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/ro 2
+core/tests/fixtures/kvm-virtual-machine/root/sys/block/vda/size 9
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/pci/
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/pci/devices/
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/pci/devices/0000:00:01.0/
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/pci/devices/0000:00:01.0/boot_vga 2
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/pci/devices/0000:00:01.0/class 9
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/pci/devices/0000:00:01.0/device 7
+core/tests/fixtures/kvm-virtual-machine/root/sys/bus/pci/devices/0000:00:01.0/vendor 7
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/dmi/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/dmi/id/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/dmi/id/chassis_type 2
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/dmi/id/product_name 31
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/dmi/id/sys_vendor 5
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/drm/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/drm/card0-Virtual-1/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/drm/card0-Virtual-1/modes 9
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/drm/card0-Virtual-1/status 10
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/net/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/net/enp1s0/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/net/enp1s0/device/
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/net/enp1s0/device/vendor 7
+core/tests/fixtures/kvm-virtual-machine/root/sys/class/net/enp1s0/type 2
+core/tests/fixtures/kvm-virtual-machine/root/sys/firmware/
+core/tests/fixtures/kvm-virtual-machine/root/sys/firmware/efi/
+core/tests/fixtures/kvm-virtual-machine/root/sys/firmware/efi/fw_platform_size 3
+core/tests/fixtures/kvm-virtual-machine/root/usr/
+core/tests/fixtures/kvm-virtual-machine/root/usr/lib/
+core/tests/fixtures/kvm-virtual-machine/root/usr/lib/modules/
+core/tests/fixtures/kvm-virtual-machine/root/usr/lib/modules/6.17.5-arch1-1/
+core/tests/fixtures/kvm-virtual-machine/root/usr/lib/modules/6.17.5-arch1-1/pkgbase 6
+core/tests/fixtures/kvm-virtual-machine/virtualization 4
+core/tests/fixtures/nvidia-desktop/
+core/tests/fixtures/nvidia-desktop/expect.conf 838
+core/tests/fixtures/nvidia-desktop/install-expect.txt 174
+core/tests/fixtures/nvidia-desktop/root/
+core/tests/fixtures/nvidia-desktop/root/proc/
+core/tests/fixtures/nvidia-desktop/root/proc/cpuinfo 1710
+core/tests/fixtures/nvidia-desktop/root/proc/meminfo 56
+core/tests/fixtures/nvidia-desktop/root/proc/mounts 58
+core/tests/fixtures/nvidia-desktop/root/sys/
+core/tests/fixtures/nvidia-desktop/root/sys/block/
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/device/
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/device/model 17
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/device/serial 11
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/queue/
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/queue/rotational 2
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/removable 2
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/ro 2
+core/tests/fixtures/nvidia-desktop/root/sys/block/nvme0n1/size 11
+core/tests/fixtures/nvidia-desktop/root/sys/bus/
+core/tests/fixtures/nvidia-desktop/root/sys/bus/pci/
+core/tests/fixtures/nvidia-desktop/root/sys/bus/pci/devices/
+core/tests/fixtures/nvidia-desktop/root/sys/bus/pci/devices/0000:01:00.0/
+core/tests/fixtures/nvidia-desktop/root/sys/bus/pci/devices/0000:01:00.0/boot_vga 2
+core/tests/fixtures/nvidia-desktop/root/sys/bus/pci/devices/0000:01:00.0/class 9
+core/tests/fixtures/nvidia-desktop/root/sys/bus/pci/devices/0000:01:00.0/device 7
+core/tests/fixtures/nvidia-desktop/root/sys/bus/pci/devices/0000:01:00.0/vendor 7
+core/tests/fixtures/nvidia-desktop/root/sys/class/
+core/tests/fixtures/nvidia-desktop/root/sys/class/bluetooth/
+core/tests/fixtures/nvidia-desktop/root/sys/class/bluetooth/hci0/
+core/tests/fixtures/nvidia-desktop/root/sys/class/bluetooth/hci0/name 5
+core/tests/fixtures/nvidia-desktop/root/sys/class/dmi/
+core/tests/fixtures/nvidia-desktop/root/sys/class/dmi/id/
+core/tests/fixtures/nvidia-desktop/root/sys/class/dmi/id/chassis_type 2
+core/tests/fixtures/nvidia-desktop/root/sys/class/dmi/id/product_name 16
+core/tests/fixtures/nvidia-desktop/root/sys/class/dmi/id/sys_vendor 15
+core/tests/fixtures/nvidia-desktop/root/sys/class/drm/
+core/tests/fixtures/nvidia-desktop/root/sys/class/drm/card0-DP-1/
+core/tests/fixtures/nvidia-desktop/root/sys/class/drm/card0-DP-1/modes 10
+core/tests/fixtures/nvidia-desktop/root/sys/class/drm/card0-DP-1/status 10
+core/tests/fixtures/nvidia-desktop/root/sys/class/drm/card0-DP-2/
+core/tests/fixtures/nvidia-desktop/root/sys/class/drm/card0-DP-2/modes 10
+core/tests/fixtures/nvidia-desktop/root/sys/class/drm/card0-DP-2/status 10
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/enp5s0/
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/enp5s0/device/
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/enp5s0/device/vendor 7
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/enp5s0/type 2
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/wlan0/
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/wlan0/device/
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/wlan0/device/vendor 7
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/wlan0/type 2
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/wlan0/wireless/
+core/tests/fixtures/nvidia-desktop/root/sys/class/net/wlan0/wireless/fixture 19
+core/tests/fixtures/nvidia-desktop/root/sys/firmware/
+core/tests/fixtures/nvidia-desktop/root/sys/firmware/efi/
+core/tests/fixtures/nvidia-desktop/root/sys/firmware/efi/fw_platform_size 3
+core/tests/fixtures/nvidia-desktop/root/usr/
+core/tests/fixtures/nvidia-desktop/root/usr/lib/
+core/tests/fixtures/nvidia-desktop/root/usr/lib/modules/
+core/tests/fixtures/nvidia-desktop/root/usr/lib/modules/6.12.55-1-lts/
+core/tests/fixtures/nvidia-desktop/root/usr/lib/modules/6.12.55-1-lts/pkgbase 10
+core/tests/fixtures/nvidia-desktop/root/usr/lib/modules/6.17.5-arch1-1/
+core/tests/fixtures/nvidia-desktop/root/usr/lib/modules/6.17.5-arch1-1/pkgbase 6
+core/tests/fixtures/nvidia-hybrid-laptop/
+core/tests/fixtures/nvidia-hybrid-laptop/expect.conf 933
+core/tests/fixtures/nvidia-hybrid-laptop/install-env 28
+core/tests/fixtures/nvidia-hybrid-laptop/install-expect.txt 257
+core/tests/fixtures/nvidia-hybrid-laptop/root/
+core/tests/fixtures/nvidia-hybrid-laptop/root/proc/
+core/tests/fixtures/nvidia-hybrid-laptop/root/proc/bus/
+core/tests/fixtures/nvidia-hybrid-laptop/root/proc/bus/input/
+core/tests/fixtures/nvidia-hybrid-laptop/root/proc/bus/input/devices 395
+core/tests/fixtures/nvidia-hybrid-laptop/root/proc/cpuinfo 1860
+core/tests/fixtures/nvidia-hybrid-laptop/root/proc/meminfo 56
+core/tests/fixtures/nvidia-hybrid-laptop/root/proc/mounts 58
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/device/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/device/name 11
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/queue/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/queue/rotational 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/removable 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/ro 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/mmcblk0/size 10
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/device/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/device/model 17
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/device/serial 11
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/queue/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/queue/rotational 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/removable 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/ro 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/block/nvme0n1/size 11
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/boot_vga 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/class 9
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/device 7
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/vendor 7
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/boot_vga 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/class 9
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/device 7
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/vendor 7
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/bluetooth/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/bluetooth/hci0/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/bluetooth/hci0/name 5
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/dmi/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/dmi/id/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/dmi/id/chassis_type 3
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/dmi/id/product_name 22
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/dmi/id/sys_vendor 15
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/drm/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/drm/card1-HDMI-A-1/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/drm/card1-HDMI-A-1/modes 1
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/drm/card1-HDMI-A-1/status 13
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/drm/card1-eDP-1/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/drm/card1-eDP-1/modes 10
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/drm/card1-eDP-1/status 10
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/net/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/net/wlan0/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/net/wlan0/device/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/net/wlan0/device/vendor 7
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/net/wlan0/type 2
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/net/wlan0/wireless/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/net/wlan0/wireless/fixture 19
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/power_supply/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/power_supply/BAT0/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/class/power_supply/BAT0/type 8
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/firmware/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/firmware/efi/
+core/tests/fixtures/nvidia-hybrid-laptop/root/sys/firmware/efi/fw_platform_size 3
+core/tests/fixtures/nvidia-hybrid-laptop/root/usr/
+core/tests/fixtures/nvidia-hybrid-laptop/root/usr/lib/
+core/tests/fixtures/nvidia-hybrid-laptop/root/usr/lib/modules/
+core/tests/fixtures/nvidia-hybrid-laptop/root/usr/lib/modules/6.17.5-arch1-1/
+core/tests/fixtures/nvidia-hybrid-laptop/root/usr/lib/modules/6.17.5-arch1-1/pkgbase 6
+core/tests/fixtures/nvidia-pascal-bios-desktop/
+core/tests/fixtures/nvidia-pascal-bios-desktop/expect.conf 466
+core/tests/fixtures/nvidia-pascal-bios-desktop/install-env 15
+core/tests/fixtures/nvidia-pascal-bios-desktop/install-expect.txt 43
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/proc/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/proc/cpuinfo 680
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/proc/meminfo 56
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/proc/mounts 58
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/device/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/device/model 18
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/queue/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/queue/rotational 2
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/removable 2
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/ro 2
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/block/sda/size 11
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/pci/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/pci/devices/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/pci/devices/0000:01:00.0/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/pci/devices/0000:01:00.0/boot_vga 2
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/pci/devices/0000:01:00.0/class 9
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/pci/devices/0000:01:00.0/device 7
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/bus/pci/devices/0000:01:00.0/vendor 7
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/dmi/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/dmi/id/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/dmi/id/chassis_type 2
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/dmi/id/product_name 21
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/dmi/id/sys_vendor 15
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/net/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/net/eno1/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/net/eno1/device/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/net/eno1/device/vendor 7
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/sys/class/net/eno1/type 2
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/usr/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/usr/lib/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/usr/lib/modules/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/usr/lib/modules/6.17.5-arch1-1/
+core/tests/fixtures/nvidia-pascal-bios-desktop/root/usr/lib/modules/6.17.5-arch1-1/pkgbase 6
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/expect.conf 660
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/install-expect.txt 265
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/proc/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/proc/bus/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/proc/bus/input/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/proc/bus/input/devices 219
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/proc/cpuinfo 1010
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/proc/meminfo 56
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/proc/mounts 58
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/device/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/device/model 19
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/device/serial 11
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/queue/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/queue/rotational 2
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/removable 2
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/ro 2
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/block/nvme0n1/size 11
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/boot_vga 2
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/class 9
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/device 7
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:00:02.0/vendor 7
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/boot_vga 2
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/class 9
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/device 7
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/bus/pci/devices/0000:01:00.0/vendor 7
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/bluetooth/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/bluetooth/hci0/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/bluetooth/hci0/name 5
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/dmi/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/dmi/id/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/dmi/id/chassis_type 3
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/dmi/id/product_name 29
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/dmi/id/sys_vendor 15
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/drm/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/drm/card0-eDP-1/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/drm/card0-eDP-1/modes 10
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/drm/card0-eDP-1/status 10
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/net/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/net/wlp59s0/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/net/wlp59s0/device/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/net/wlp59s0/device/vendor 7
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/net/wlp59s0/type 2
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/net/wlp59s0/wireless/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/net/wlp59s0/wireless/fixture 19
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/power_supply/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/power_supply/BAT0/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/class/power_supply/BAT0/type 8
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/firmware/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/firmware/efi/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/sys/firmware/efi/fw_platform_size 3
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/usr/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/usr/lib/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/usr/lib/modules/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/usr/lib/modules/6.17.5-arch1-1/
+core/tests/fixtures/nvidia-pascal-hybrid-laptop/root/usr/lib/modules/6.17.5-arch1-1/pkgbase 6
+core/tests/fixtures/pacman-default.conf 608
+core/tests/run-aur-tests.sh 9785
+core/tests/run-bootstrap-tests.sh 5508
+core/tests/run-desktop-tests.sh 68879
+core/tests/run-hardware-tests.sh 3962
+core/tests/run-install-plan-tests.sh 6512
+core/tests/run-iso-tests.sh 32748
+core/tests/run-plugin-tests.sh 18732
+core/tests/run-update-tests.sh 33364
+core/tests/run-vm-install.sh 12819
+core/tests/run-wizard-tests.sh 20408
+core/tests/test-windowpos.py 7223
+core/tools/
+core/tools/converge 7137
+core/tools/drift 201
+core/tools/grok-bot 1185
+core/tools/hardware 5585
+core/tools/install 4835
+core/tools/rebuild 3832
+core/tools/rollback 174
+core/tools/setup 1832
+core/tools/update 19653
+install.sh 5575
+iso/
+iso/build.sh 8921
+iso/overlay/
+iso/overlay/airootfs/
+iso/overlay/airootfs/etc/
+iso/overlay/airootfs/etc/hostname 9
+iso/overlay/airootfs/etc/motd 96
+iso/overlay/airootfs/etc/os-release 170
+iso/overlay/airootfs/root/
+iso/overlay/airootfs/root/.zprofile 474
+iso/overlay/airootfs/usr/
+iso/overlay/airootfs/usr/local/
+iso/overlay/airootfs/usr/local/bin/
+iso/overlay/airootfs/usr/local/bin/demiarch-install 13
+iso/overlay/airootfs/usr/local/bin/demiarch-live 24731
+iso/profiledef.sh 1202

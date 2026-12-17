@@ -1,0 +1,176 @@
+{
+ "arcessa-launcher": [
+  {
+   "sha": "2474dd6",
+   "date": "2026-12-17T03:05:14Z",
+   "author": "PSYberition",
+   "message": "Release 1.5.0"
+  },
+  {
+   "sha": "f782395",
+   "date": "2026-12-17T01:38:23Z",
+   "author": "PSYberition",
+   "message": "Rewrite README and store descriptions to lead with benefits (#23)"
+  },
+  {
+   "sha": "5ea3970",
+   "date": "2026-12-17T01:19:29Z",
+   "author": "PSYberition",
+   "message": "Temporarily hide and disable the tutorials (#136) (#138)"
+  },
+  {
+   "sha": "03fa7a5",
+   "date": "2026-12-17T01:19:23Z",
+   "author": "PSYberition",
+   "message": "Settings category buttons use standard dock cards (#135) (#137)"
+  },
+  {
+   "sha": "48c2cd6",
+   "date": "2026-12-17T00:39:14Z",
+   "author": "PSYberition",
+   "message": "New app icon: PCB-trace thumbprint (#133) (#134)"
+  },
+  {
+   "sha": "db73273",
+   "date": "2026-12-16T23:29:24Z",
+   "author": "PSYberition",
+   "message": "Dock: reorder inserts and shifts in order instead of swapping (#126) (#132)"
+  },
+  {
+   "sha": "47eac2f",
+   "date": "2026-12-16T23:29:13Z",
+   "author": "PSYberition",
+   "message": "Borders: stronger Adaptive outlines, fill-tinted borders on opaque surfaces (#122) (#131)"
+  },
+  {
+   "sha": "4708ca2",
+   "date": "2026-12-16T23:28:46Z",
+   "author": "PSYberition",
+   "message": "Pass swipes through three-way toggles; confirm factory reset before the lock (#130)"
+  },
+  {
+   "sha": "6f7f9b1",
+   "date": "2026-12-16T23:28:37Z",
+   "author": "PSYberition",
+   "message": "Hidden apps: search visible apps and tap to hide, replacing the + picker (#125) (#129)"
+  },
+  {
+   "sha": "d1b2df6",
+   "date": "2026-12-16T23:18:52Z",
+   "author": "PSYberition",
+   "message": "Open card context menu on release after hold (#118) (#128)"
+  },
+  {
+   "sha": "47992b4",
+   "date": "2026-12-16T23:18:43Z",
+   "author": "PSYberition",
+   "message": "Settings: platform overscroll stretch even when all rows fit (#120) (#127)"
+  },
+  {
+   "sha": "9f69ee1",
+   "date": "2026-12-16T23:18:35Z",
+   "author": "PSYberition",
+   "message": "Settings: category buttons as app cards with colourful icons (#119) (#121)"
+  }
+ ],
+ "demiArch": [
+  {
+   "sha": "496067d",
+   "date": "2026-12-17T03:34:10Z",
+   "author": "PSYberition",
+   "message": "Merge pull request #4 from rebekha04/fix/rofi-fullscreen-blur"
+  },
+  {
+   "sha": "eb83236",
+   "date": "2026-12-17T02:08:06Z",
+   "author": "PSYberition",
+   "message": "install.sh: pin v0.1.19"
+  },
+  {
+   "sha": "d91339f",
+   "date": "2026-12-17T00:36:03Z",
+   "author": "rebekha04",
+   "message": "rofi: blur and dim the whole screen behind the launcher and power menu, including behind t"
+  },
+  {
+   "sha": "af75636",
+   "date": "2026-12-16T02:36:44Z",
+   "author": "PSYberition",
+   "message": "Update: ask for the sudo password once; build the Hyprland plugins without hyprpm"
+  },
+  {
+   "sha": "4e16dac",
+   "date": "2026-12-12T11:09:43Z",
+   "author": "PSYberition",
+   "message": "install.sh: pin v0.1.18"
+  },
+  {
+   "sha": "b8fd49c",
+   "date": "2026-12-12T11:09:20Z",
+   "author": "PSYberition",
+   "message": "hypridle: only the screensaver on idle"
+  },
+  {
+   "sha": "23d0029",
+   "date": "2026-12-12T10:13:48Z",
+   "author": "PSYberition",
+   "message": "install.sh: pin v0.1.17"
+  },
+  {
+   "sha": "bb5a6c6",
+   "date": "2026-12-12T10:08:27Z",
+   "author": "PSYberition",
+   "message": "Waybar: draw every bar beneath windows"
+  },
+  {
+   "sha": "5b8aabc",
+   "date": "2026-12-10T19:36:00Z",
+   "author": "PSYberition",
+   "message": "install.sh: pin v0.1.16"
+  },
+  {
+   "sha": "78a90f7",
+   "date": "2026-12-10T19:29:43Z",
+   "author": "rebekha04",
+   "message": "power menu: size the rofi window without an auto height (#2)"
+  },
+  {
+   "sha": "ffedefd",
+   "date": "2026-12-10T06:38:23Z",
+   "author": "PSYberition",
+   "message": "install.sh: pin v0.1.15"
+  },
+  {
+   "sha": "211e392",
+   "date": "2026-12-10T06:38:05Z",
+   "author": "PSYberition",
+   "message": "Standard desktop: keep untitled pop-up menus (Steam) in place"
+  }
+ ],
+ "arcessa-launcher-release": {
+  "tag": "v1.5.0",
+  "date": "2026-12-17T03:11:56Z",
+  "url": "https://github.com/PSYberition/arcessa-launcher/releases/tag/v1.5.0",
+  "assets": [
+   {
+    "name": "arcessa-1.5.0-fdroid.apk",
+    "url": "https://github.com/PSYberition/arcessa-launcher/releases/download/v1.5.0/arcessa-1.5.0-fdroid.apk",
+    "size": 2435257
+   },
+   {
+    "name": "arcessa-1.5.0.apk",
+    "url": "https://github.com/PSYberition/arcessa-launcher/releases/download/v1.5.0/arcessa-1.5.0.apk",
+    "size": 2445941
+   }
+  ],
+  "count": 21
+ },
+ "demiArch-release": {
+  "tag": "v0.1.19",
+  "date": "2026-12-17T02:08:17Z",
+  "url": "https://github.com/PSYberition/demiArch/releases/tag/v0.1.19",
+  "assets": [],
+  "count": 21
+ },
+ "snapshotDate": "2026-12-16"
+}

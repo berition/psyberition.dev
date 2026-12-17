@@ -1,0 +1,603 @@
+/* ─── Apps (shared by the desktop and the phone launcher) ────────────────────────────────── */
+
+.app-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Content windows: the same partials as the plain page */
+.content-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+}
+.content-window {
+  padding: 26px 30px 30px;
+  font: 15px/1.6 var(--sans);
+}
+.content-window .content-section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+.content-window .content-section h2 {
+  font-size: 23px;
+}
+
+/* ─── Terminal: Ghostty with matugen colors, nushell prompt ─────────────────────────────── */
+
+.terminal {
+  --ansi-0: #1e1e2e;
+  --ansi-1: var(--error);
+  --ansi-2: #a6e3a1;
+  --ansi-3: #f9e2af;
+  --ansi-4: var(--primary);
+  --ansi-5: var(--tertiary);
+  --ansi-6: #94e2d5;
+  --ansi-7: #c7c5d0;
+  --ansi-8: #585b70;
+  --ansi-9: #ffb4ab;
+  --ansi-10: #b7f0b1;
+  --ansi-11: #fbe9be;
+  --ansi-12: var(--on-primary-container);
+  --ansi-13: var(--on-tertiary-container);
+  --ansi-14: #b4efe5;
+  --ansi-15: #ffffff;
+  position: absolute;
+  inset: 0;
+  background: var(--terminal-background);
+  color: var(--on-surface);
+  font: 14px/1.45 var(--mono);
+  cursor: text;
+}
+.terminal-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+}
+.terminal-output {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.terminal-line {
+  min-height: 1.45em;
+}
+.terminal-prompt-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.prompt-path {
+  color: var(--primary);
+  font-weight: 700;
+}
+.prompt-label {
+  color: var(--tertiary);
+}
+.terminal-cursor {
+  display: inline-block;
+  min-width: 0.6em;
+  background: transparent;
+  outline: 1px solid var(--primary);
+  outline-offset: -1px;
+  color: var(--on-surface);
+}
+.terminal.focused .terminal-cursor {
+  background: var(--primary);
+  color: var(--terminal-background);
+  outline: 0;
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+  50% {
+    background: transparent;
+    color: var(--on-surface);
+  }
+}
+.terminal-input {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+}
+.ansi-0 {
+  color: var(--ansi-0);
+}
+.ansi-1 {
+  color: var(--ansi-1);
+}
+.ansi-2 {
+  color: var(--ansi-2);
+}
+.ansi-3 {
+  color: var(--ansi-3);
+}
+.ansi-4 {
+  color: var(--ansi-4);
+}
+.ansi-5 {
+  color: var(--ansi-5);
+}
+.ansi-6 {
+  color: var(--ansi-6);
+}
+.ansi-7 {
+  color: var(--ansi-7);
+}
+.ansi-8 {
+  color: var(--ansi-8);
+}
+.ansi-9 {
+  color: var(--ansi-9);
+}
+.ansi-10 {
+  color: var(--ansi-10);
+}
+.ansi-11 {
+  color: var(--ansi-11);
+}
+.ansi-12 {
+  color: var(--ansi-12);
+}
+.ansi-13 {
+  color: var(--ansi-13);
+}
+.ansi-14 {
+  color: var(--ansi-14);
+}
+.ansi-15 {
+  color: var(--ansi-15);
+}
+
+.nu-error-title {
+  color: var(--error);
+  font-weight: 700;
+}
+.nu-error-code {
+  color: var(--error);
+}
+.nu-error-mark {
+  color: var(--tertiary);
+  font-weight: 700;
+}
+.nu-dim,
+.nu-border {
+  color: var(--outline);
+}
+.nu-header {
+  color: #a6e3a1;
+  font-weight: 700;
+}
+.nu-index {
+  color: #a6e3a1;
+}
+.nu-command {
+  color: var(--primary);
+}
+.nu-help b,
+.nu-help strong {
+  color: var(--primary);
+}
+.nu-size {
+  color: #94e2d5;
+}
+.nu-dir {
+  color: var(--primary);
+  font-weight: 700;
+}
+.git-sha {
+  color: #f9e2af;
+}
+.git-head {
+  color: #94e2d5;
+  font-weight: 700;
+}
+.git-branch {
+  color: #a6e3a1;
+  font-weight: 700;
+}
+.git-remote {
+  color: var(--error);
+  font-weight: 700;
+}
+.terminal-sl {
+  color: var(--on-surface);
+  white-space: pre;
+}
+.terminal a {
+  color: var(--primary);
+}
+
+/* fastfetch-style cards */
+.fetch-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  margin: 6px 0 10px;
+  white-space: normal;
+  flex-wrap: wrap;
+}
+.fetch-card svg {
+  flex: none;
+  height: 19em;
+  width: auto;
+  max-width: 46%;
+}
+.fetch-card pre {
+  flex: none;
+}
+.fetch-card pre {
+  margin: 0;
+  line-height: 1.05;
+  font-size: 13px;
+}
+.logo-ring {
+  color: var(--primary);
+  fill: var(--primary);
+}
+.logo-thumb {
+  color: var(--tertiary);
+  fill: var(--tertiary);
+}
+.fetch-info {
+  min-width: 0;
+  white-space: pre;
+}
+.fetch-title {
+  color: var(--primary);
+  font-weight: 700;
+}
+.fetch-at {
+  color: var(--on-surface);
+}
+.fetch-host {
+  color: var(--tertiary);
+  font-weight: 700;
+}
+.fetch-rule {
+  color: var(--outline);
+}
+.fetch-key {
+  color: var(--primary);
+  font-weight: 700;
+}
+.fetch-row,
+.fetch-swatches {
+  animation: fetch-row-in 0.35s var(--ease-out-quint) both;
+  animation-delay: calc(var(--row, 0) * 45ms);
+}
+@keyframes fetch-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+.fetch-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 6px;
+  max-width: 16em;
+}
+.swatch {
+  display: inline-block;
+  width: 2em;
+  height: 1.1em;
+  background: currentColor;
+}
+
+/* ─── Plugins (plugins.sh) ───────────────────────────────────────────────────────────────── */
+
+.plugins-app,
+.settings-app,
+.wallpapers-app,
+.keys-app {
+  padding: 22px 26px 28px;
+  font: 14px/1.5 var(--sans);
+}
+.plugins-app h2,
+.settings-app h2,
+.wallpapers-app h2,
+.keys-app h2,
+.settings-section h3 {
+  margin: 0 0 6px;
+  font: 700 18px var(--mono);
+  color: var(--on-surface);
+}
+.plugins-header p,
+.settings-note {
+  color: var(--on-surface-variant);
+  margin: 0 0 14px;
+}
+.plugins-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plugin-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+}
+.plugin-text {
+  flex: 1;
+  min-width: 0;
+}
+.plugin-name {
+  font: 700 14.5px var(--mono);
+  color: var(--primary);
+}
+.plugin-meta {
+  font: 12px var(--mono);
+  color: var(--outline);
+}
+.plugin-description {
+  margin: 2px 0 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+}
+.plugin-toggle,
+.plugin-toggle-on,
+.plugin-toggle-off,
+[class^="plugin-toggle"] {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid var(--outline);
+  background: var(--surface-container-highest);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s;
+}
+[class^="plugin-toggle"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--outline);
+  transition:
+    transform 0.25s var(--ease-out-quint),
+    background 0.2s;
+}
+[class^="plugin-toggle"][aria-checked="true"],
+[class^="plugin-toggle"].on,
+[class^="plugin-toggle"].enabled {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+[class^="plugin-toggle"][aria-checked="true"]::after,
+[class^="plugin-toggle"].on::after,
+[class^="plugin-toggle"].enabled::after {
+  transform: translateX(20px);
+  background: var(--on-primary);
+}
+.plugins-actions {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.plugins-app button:not([class^="plugin-toggle"]),
+.settings-app button:not(.keybind-combo),
+.wallpapers-app button.upload-button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 600 13px var(--mono);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.plugins-app button:hover,
+.settings-app button:hover,
+.upload-button:hover {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+}
+.plugins-log {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  max-height: 220px;
+  overflow: auto;
+  background: var(--terminal-background);
+  font: 12.5px/1.45 var(--mono);
+  color: var(--on-surface-variant);
+  white-space: pre-wrap;
+}
+.plugins-log:empty {
+  display: none;
+}
+
+/* ─── Settings ───────────────────────────────────────────────────────────────────────────── */
+
+.settings-section {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+}
+.settings-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.settings-choice,
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--surface-container);
+  cursor: pointer;
+}
+.settings-choice input,
+.settings-check input {
+  accent-color: var(--primary);
+}
+.keybind-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.keybind-row td,
+.keybind-row th {
+  padding: 5px 4px;
+  text-align: left;
+}
+.keybind-row + .keybind-row {
+  border-top: 1px solid var(--outline-variant);
+}
+.keybind-label {
+  color: var(--on-surface-variant);
+}
+.keybind-combo {
+  padding: 3px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: 12.5px var(--mono);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-high);
+  color: var(--primary);
+}
+.keybind-combo.capturing {
+  background: var(--primary);
+  color: var(--on-primary);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+/* ─── Wallpapers ─────────────────────────────────────────────────────────────────────────── */
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+[class^="wallpaper-option"] {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 9px;
+  border: 3px solid transparent;
+  background: var(--surface-container);
+  background-size: cover;
+  background-position: center;
+}
+[class^="wallpaper-option"] img,
+[class^="wallpaper-option"] canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+[class^="wallpaper-option"].selected,
+[class^="wallpaper-option"][aria-pressed="true"] {
+  border-color: var(--primary);
+}
+[class^="wallpaper-option"]:hover {
+  border-color: var(--tertiary);
+}
+.wallpaper-status {
+  font: 12.5px var(--mono);
+  color: var(--outline);
+  min-height: 1.5em;
+}
+.wallpaper-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.wallpaper-swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 11.5px var(--mono);
+  color: var(--on-surface-variant);
+}
+.swatch-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--outline-variant);
+}
+
+/* ─── Keys ───────────────────────────────────────────────────────────────────────────────── */
+
+.keys-app {
+  columns: 2 340px;
+  column-gap: 32px;
+}
+.keys-app h2 {
+  column-span: all;
+}
+.keys-app section {
+  break-inside: avoid;
+  margin: 0 0 16px;
+}
+.keys-app h3 {
+  margin: 0 0 6px;
+  font: 700 12px var(--mono);
+  color: var(--tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.keys-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 5px 14px;
+  margin: 0;
+}
+.keys-list dt,
+.keys-list dd {
+  margin: 0;
+}
+.keys-list dd {
+  color: var(--on-surface-variant);
+  font-size: 13px;
+}
+.key-caps {
+  display: inline-flex;
+  gap: 3px;
+}
+.key-caps kbd,
+.keys-app kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  text-align: center;
+  border-radius: 5px;
+  font: 12px var(--mono);
+  color: var(--on-surface);
+  background: var(--surface-container-high);
+  border: 1px solid var(--outline-variant);
+  border-bottom-width: 2px;
+}

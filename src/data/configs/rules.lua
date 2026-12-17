@@ -1,0 +1,171 @@
+-- Rules: out-of-the-box defaults so games and everyday apps just work. Loaded after
+-- mode.lua, so these win over the desktop's general floating or tiling rules.
+
+-- ── Games ─────────────────────────────────────────────────────────────────────────────────
+-- The screen never locks while something is fullscreen (a film, a game).
+hl.window_rule({ name = "fullscreen-awake", match = { class = ".*" }, idle_inhibit = "fullscreen" })
+
+-- Steam/Proton games are steam_app_<id>; gamescope and Minecraft too. Tag them, then treat
+-- every game the same: may tear (see allow_tearing in visuals.lua), never see-through,
+-- no blur, shadow, rounding, dimming or animation, and the screen stays awake.
+hl.window_rule({
+  name = "tag-games",
+  match = { class = "^(steam_app_.*|gamescope|Minecraft.*|minecraft-launcher)$" },
+  tag = "+game",
+})
+hl.window_rule({ name = "tag-game-content", match = { content = "game" }, tag = "+game" })
+hl.window_rule({
+  name = "games",
+  match = { tag = "game" },
+  content = "game",
+  immediate = true,
+  opaque = true,
+  no_blur = true,
+  no_shadow = true,
+  no_dim = true,
+  no_anim = true,
+  rounding = 0,
+  idle_inhibit = "always",
+})
+
+-- Anything fullscreen (games, videos): full opacity, square, plain, and no idle lock.
+hl.window_rule({
+  name = "fullscreen-plain",
+  match = { fullscreen = true },
+  opaque = true,
+  no_blur = true,
+  no_shadow = true,
+  no_dim = true,
+  rounding = 0,
+  border_size = 0,
+})
+
+-- ── Steam ─────────────────────────────────────────────────────────────────────────────────
+-- Friends, settings and other small Steam windows float in the middle.
+hl.window_rule({
+  name = "steam-popups",
+  match = {
+    class = "^steam$",
+    title = "^(Friends List|Steam Settings|Settings|Properties.*|Screenshot Manager|"
+      .. "Steam - News.*|Game Servers|Players|Add Non-Steam Game|Product Activation|"
+      .. "Steam Guard.*|Special Offers|Sign in to Steam|Launching.*)$",
+  },
+  float = true,
+  center = true,
+})
+-- Steam's menus are untitled windows: keep them focused so they don't vanish.
+hl.window_rule({
+  name = "steam-menus",
+  match = { class = "^steam$", title = "^$" },
+  stay_focused = true,
+  min_size = { 1, 1 },
+  tag = "+no-place",
+})
+-- Menus: the standard desktop centres titled windows, and windowpos.py puts windows back where
+-- the app was closed. Untitled windows are skipped by both. If another app's menu does have a
+-- title and still jumps to the middle or to the app's remembered spot, tag it "no-place" like
+-- steam-menus above (windowpos.py leaves "no-place" windows where the app put them):
+--   hl.window_rule({ name = "myapp-menus", match = { class = "^myapp$", title = "^Menu.*$" }, tag = "+no-place" })
+
+-- ── Terminal ──────────────────────────────────────────────────────────────────────────────
+-- The standard desktop remembers each app's size (persistent_size, the "standard-size" rule
+-- in mode.lua). A terminal keeps a huge size if it was ever maximised or stretched, so
+-- Ghostty (and kitty, on installs that still have it) starts at its own default size every
+-- time instead. This only turns remembered sizes off; the standard desktop still floats and
+-- centres it. The tiling desktop is unchanged: the terminal still tiles.
+hl.window_rule({
+  name = "terminal-fresh-size",
+  match = { class = "^(com.mitchellh.ghostty|kitty)$" },
+  persistent_size = false,
+})
+
+-- The screensaver: a fullscreen Ghostty per screen, started by hypridle (screensaver.sh).
+-- demiarch-screensaver is the kitty class older installs used.
+hl.window_rule({
+  name = "screensaver",
+  match = { class = "^(org.demiarch.screensaver|demiarch-screensaver)$" },
+  fullscreen = true,
+  idle_inhibit = "none",
+})
+
+-- Grok Bot lives on workspace 3 and opens there without pulling you away from what you are doing.
+hl.window_rule({
+  name = "grok-bot-workspace",
+  match = { class = "^(grok-bot)$" },
+  workspace = "3 silent",
+})
+
+-- ── Dialogs ───────────────────────────────────────────────────────────────────────────────
+-- Tagged "dialog" so the standard desktop's window placement (windowpos.py) leaves them where
+-- they are centred.
+hl.window_rule({ name = "dialogs-float", match = { modal = true }, float = true, center = true, tag = "+dialog" })
+-- File pickers (GTK portal and in-app), with a comfortable size.
+hl.window_rule({
+  name = "file-pickers",
+  match = { class = "^(xdg-desktop-portal-gtk|org.freedesktop.impl.portal.*)$" },
+  float = true,
+  center = true,
+  size = { "monitor_w*0.55", "monitor_h*0.6" },
+})
+hl.window_rule({
+  name = "file-picker-titles",
+  match = { title = "^(Open File|Open Files|Save File|Save As|Open Folder|Select a File|"
+    .. "Choose Files|File Upload|Open|Save|Select Folder.*)$" },
+  float = true,
+  center = true,
+})
+-- Password prompts stay on top and keep the keyboard.
+hl.window_rule({
+  name = "password-prompts",
+  match = { class = "^(hyprpolkitagent|org.hyprland.polkitagent|.*polkit.*|pinentry-.*|gcr-prompter)$" },
+  float = true,
+  center = true,
+  pin = true,
+  stay_focused = true,
+  dim_around = true,
+})
+-- Small control windows float: sound, network, the key list, Bluetooth in a terminal.
+hl.window_rule({
+  name = "utilities-float",
+  match = { class = "^(org.pulseaudio.pavucontrol|nm-connection-editor|org.demiarch.float|demiarch-float|"
+    .. "org.gnome.Calculator|xdg-desktop-portal-hyprland)$" },
+  float = true,
+  center = true,
+  size = { "monitor_w*0.45", "monitor_h*0.55" },
+})
+
+-- ── Picture-in-Picture ────────────────────────────────────────────────────────────────────
+-- Floats in the bottom-right corner, on every workspace, keeping its shape.
+hl.window_rule({
+  name = "picture-in-picture",
+  match = { title = "^(Picture-in-Picture|Picture in picture|Picture in Picture)$" },
+  float = true,
+  pin = true,
+  keep_aspect_ratio = true,
+  no_initial_focus = true,
+  size = { "monitor_w*0.25", "monitor_h*0.25" },
+  move = { "monitor_w-window_w-24", "monitor_h-window_h-72" },
+  opacity = "1.0 override 1.0 override",
+})
+
+-- ── Xwayland ──────────────────────────────────────────────────────────────────────────────
+-- Invisible Xwayland drag helpers must never take focus.
+hl.window_rule({
+  name = "xwayland-drags",
+  match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
+  no_focus = true,
+})
+
+-- ── Layers (bar, launcher, notifications) ─────────────────────────────────────────────────
+hl.layer_rule({ name = "launcher-dim", match = { namespace = "^rofi$" }, dim_around = true, blur = true })
+hl.layer_rule({ name = "bar-blur", match = { namespace = "^waybar$" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({
+  name = "notifications-blur",
+  match = { namespace = "^swaync-(control-center|notification-window)$" },
+  blur = true,
+  ignore_alpha = 0.3,
+})
+
+-- ── Wobbly windows ────────────────────────────────────────────────────────────────────────
+-- Wobble is on (visuals.lua), but tiled windows don't wobble; only floating ones do.
+hl.window_rule({ match = { float = false }, no_wobble = true })

@@ -1,0 +1,325 @@
+@import "./apps.css";
+
+/* ─── Arcessa-style home screen (phones) ─────────────────────────────────────────────────── */
+
+.os-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 15px/1.45 var(--sans);
+}
+.phone {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.55)),
+    url("/wallpapers/demiarch-default-1280.webp") center / cover;
+}
+.phone-home {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 14px);
+}
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 34px;
+  padding: 0 8px;
+  font: 600 14px var(--sans);
+  color: #fff;
+}
+.phone-icons {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.arcessa-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: end;
+  gap: 10px;
+  padding: 12px 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+.arcessa-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  text-align: left;
+  background: var(--tile, var(--primary));
+  color: var(--surface);
+  font: 600 15.5px var(--sans);
+  cursor: pointer;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6);
+  transition:
+    transform 0.25s var(--ease-out-quint),
+    opacity 0.2s,
+    box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.arcessa-tile:active {
+  transform: scale(0.97);
+}
+.arcessa-tile.wide {
+  grid-column: 1 / -1;
+  height: 84px;
+  border-radius: 26px;
+}
+.arcessa-tile.mirrored {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.arcessa-tile-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.arcessa-tile-icon .app-icon {
+  width: 28px;
+  height: 28px;
+}
+.arcessa-tile-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arcessa-tile.dimmed {
+  opacity: 0.3;
+}
+.arcessa-tile.lifted {
+  z-index: 3;
+  transition: none;
+  box-shadow: 0 18px 36px -6px rgb(0 0 0 / 0.7);
+}
+.arcessa-tile.drop-target {
+  outline: 3px dashed #fff;
+  outline-offset: 2px;
+}
+.arcessa-dock {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.arcessa-search {
+  flex: 1;
+  height: 56px;
+  padding: 0 22px;
+  border-radius: 28px;
+  border: 0;
+  outline: 0;
+  background: color-mix(in srgb, var(--surface-container-high) 92%, transparent);
+  color: var(--on-surface);
+  font: 16px var(--sans);
+  backdrop-filter: blur(12px);
+}
+.arcessa-search::placeholder {
+  color: var(--on-surface-variant);
+}
+.arcessa-drawer-button {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.arcessa-drawer-button svg {
+  width: 22px;
+  height: 22px;
+}
+.arcessa-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(0 0 0 / 0.45);
+  animation: sheet-fade 0.2s linear;
+}
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+.arcessa-drawer-list {
+  width: 100%;
+  max-height: 75%;
+  overflow-y: auto;
+  margin: 0;
+  list-style: none;
+  padding: 20px 14px calc(env(safe-area-inset-bottom) + 20px);
+  border-radius: 28px 28px 0 0;
+  background: var(--surface-container);
+  animation: sheet-up 0.35s var(--ease-out-quint);
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.arcessa-drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--on-surface);
+  font: 16px var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.arcessa-drawer-item:active {
+  background: var(--surface-container-highest);
+}
+.arcessa-drawer-item .app-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.phone-views {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.phone-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  background: var(--surface);
+}
+.phone-view-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: calc(env(safe-area-inset-top) + 8px) 8px 8px;
+  background: var(--surface-container);
+}
+.phone-view-header h2 {
+  margin: 0;
+  font: 700 18px var(--mono);
+}
+.phone-back {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--on-surface);
+  font-size: 22px;
+  cursor: pointer;
+}
+.phone-back:active {
+  background: var(--surface-container-highest);
+}
+.phone-view-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.phone-view-body > .plugins-app,
+.phone-view-body > .settings-app,
+.phone-view-body > .wallpapers-app {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+}
+.phone-view .content-window {
+  padding: 20px 18px 40px;
+}
+.phone-view .terminal {
+  font-size: 12px;
+}
+.phone-view .fetch-card {
+  gap: 12px;
+}
+
+.phone-toast {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: calc(env(safe-area-inset-top) + 40px);
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  transform: translateY(-160%);
+  visibility: hidden;
+  transition: transform 0.35s var(--ease-out-quint), visibility 0s 0.35s;
+}
+.phone-toast.visible {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s var(--ease-out-quint);
+}
+.phone-toast strong {
+  flex-basis: 100%;
+}
+.phone-toast span {
+  flex-basis: 100%;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+}
+.phone-toast-action {
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font: 600 13px var(--mono);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcessa-tile,
+  .phone-toast {
+    transition: none;
+  }
+  .arcessa-drawer,
+  .arcessa-drawer-list {
+    animation: none;
+  }
+}
+
+.phone-view .fetch-card svg {
+  height: 11em;
+}

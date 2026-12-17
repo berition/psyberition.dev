@@ -1,0 +1,43 @@
+<section class="content-section" id="arcessa" aria-labelledby="arcessa-title">
+  <div class="project-head">
+    <img class="project-icon arcessa-icon" src="/brand/arcessa-icon.svg" alt="" width="72"
+      height="72">
+    <div>
+      <h2 id="arcessa-title"><a href="/arcessa/">Arcessa Launcher</a></h2>
+      <p class="project-tagline">My own Android launcher, built around search, with everything
+        under your thumb.</p>
+    </div>
+  </div>
+  <ul class="chips" aria-label="Facts">
+    <li>Free</li><li>GPL-3.0</li><li>Android 8.0+</li><li>Kotlin</li>
+    <li>Jetpack Compose (Material 3)</li><li>about 1.5 MB</li>
+  </ul>
+  <p>Instead of pages of icons to swipe through, your recent apps and contacts stack from the
+    bottom of the screen, the app drawer starts at A, and one search bar is always within reach.
+    Type a few letters and go: to an app, a person, or a search in your browser, YouTube, Maps
+    or Spotify.</p>
+  <figure class="project-shot">
+    <img src="/img/arcessa-home.webp" width="539" height="1200" loading="lazy"
+      alt="Arcessa Launcher's home screen: a grid of app and contact tiles with the search bar
+      and the app drawer button at the bottom">
+  </figure>
+  <h3>How it's built</h3>
+  <ul>
+    <li><strong>Code layout.</strong> Shared launcher code lives in <code>app/src/main</code>:
+      Kotlin in <code>data/</code> (apps, search, history, contacts, settings) and Compose
+      screens in <code>ui/</code>.</li>
+    <li><strong>Distribution flavors.</strong> One flavor dimension builds <code>github</code>
+      (with an update check against the latest release), <code>play</code>,
+      <code>fdroid</code> and a <code>demo</code> screenshot app with fictional data.</li>
+    <li><strong>Release builds.</strong> R8 shrinks, optimizes and obfuscates; builds from
+      different checkouts come out byte for byte the same.</li>
+    <li><strong>Testing and CI.</strong> GitHub Actions runs unit tests, lint and release builds
+      for every flavor on each push and pull request.</li>
+  </ul>
+  <p class="release-line" data-release="arcessa-launcher">Latest release:
+    <a href="https://github.com/PSYberition/arcessa-launcher/releases/latest">see GitHub</a></p>
+  <p class="link-row">
+    <a class="button primary" href="https://github.com/PSYberition/arcessa-launcher/releases/latest">Download the latest release</a>
+    <a class="button" href="https://github.com/PSYberition/arcessa-launcher">Source on GitHub</a>
+  </p>
+</section>

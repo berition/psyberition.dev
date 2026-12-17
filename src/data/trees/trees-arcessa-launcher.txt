@@ -1,0 +1,429 @@
+.github/
+.github/FUNDING.yml 20
+.github/ISSUE_TEMPLATE/
+.github/ISSUE_TEMPLATE/bug_report.yml 945
+.github/workflows/
+.github/workflows/build.yml 2768
+.gitignore 252
+CHANGELOG.md 15978
+LICENSE 35149
+PRIVACY.md 5446
+README.md 21278
+app/
+app/build.gradle.kts 7243
+app/proguard-rules.pro 677
+app/src/
+app/src/demo/
+app/src/demo/AndroidManifest.xml 536
+app/src/demo/java/
+app/src/demo/java/com/
+app/src/demo/java/com/psyberition/
+app/src/demo/java/com/psyberition/arcessa/
+app/src/demo/java/com/psyberition/arcessa/data/
+app/src/demo/java/com/psyberition/arcessa/data/DemoApps.kt 11007
+app/src/demo/java/com/psyberition/arcessa/data/DemoContacts.kt 3791
+app/src/demo/java/com/psyberition/arcessa/data/DemoContactsSource.kt 1537
+app/src/demo/java/com/psyberition/arcessa/data/DemoHistory.kt 2406
+app/src/demo/java/com/psyberition/arcessa/data/DemoMode.kt 3824
+app/src/demo/java/com/psyberition/arcessa/update/
+app/src/demo/java/com/psyberition/arcessa/update/Distribution.kt 473
+app/src/demo/java/com/psyberition/arcessa/update/Updaters.kt 684
+app/src/demo/res/
+app/src/demo/res/values/
+app/src/demo/res/values/strings.xml 114
+app/src/fdroid/
+app/src/fdroid/java/
+app/src/fdroid/java/com/
+app/src/fdroid/java/com/psyberition/
+app/src/fdroid/java/com/psyberition/arcessa/
+app/src/fdroid/java/com/psyberition/arcessa/update/
+app/src/fdroid/java/com/psyberition/arcessa/update/Distribution.kt 468
+app/src/fdroid/java/com/psyberition/arcessa/update/Updaters.kt 693
+app/src/github/
+app/src/github/AndroidManifest.xml 370
+app/src/github/java/
+app/src/github/java/com/
+app/src/github/java/com/psyberition/
+app/src/github/java/com/psyberition/arcessa/
+app/src/github/java/com/psyberition/arcessa/update/
+app/src/github/java/com/psyberition/arcessa/update/Distribution.kt 472
+app/src/github/java/com/psyberition/arcessa/update/GithubUpdater.kt 7877
+app/src/github/java/com/psyberition/arcessa/update/UpdateLogic.kt 3526
+app/src/github/java/com/psyberition/arcessa/update/UpdatePrompt.kt 4534
+app/src/github/java/com/psyberition/arcessa/update/Updaters.kt 378
+app/src/github/res/
+app/src/github/res/drawable/
+app/src/github/res/drawable/ic_download.xml 314
+app/src/main/
+app/src/main/AndroidManifest.xml 5667
+app/src/main/java/
+app/src/main/java/com/
+app/src/main/java/com/psyberition/
+app/src/main/java/com/psyberition/arcessa/
+app/src/main/java/com/psyberition/arcessa/MainActivity.kt 82322
+app/src/main/java/com/psyberition/arcessa/data/
+app/src/main/java/com/psyberition/arcessa/data/AppEntry.kt 2754
+app/src/main/java/com/psyberition/arcessa/data/AppLifecycle.kt 3332
+app/src/main/java/com/psyberition/arcessa/data/AppRepository.kt 44934
+app/src/main/java/com/psyberition/arcessa/data/AppVisibility.kt 7508
+app/src/main/java/com/psyberition/arcessa/data/CardBackground.kt 7620
+app/src/main/java/com/psyberition/arcessa/data/ContactActions.kt 8497
+app/src/main/java/com/psyberition/arcessa/data/ContactAddresses.kt 2488
+app/src/main/java/com/psyberition/arcessa/data/ContactCalls.kt 797
+app/src/main/java/com/psyberition/arcessa/data/ContactCardColors.kt 2768
+app/src/main/java/com/psyberition/arcessa/data/ContactPhotos.kt 7712
+app/src/main/java/com/psyberition/arcessa/data/Contacts.kt 15948
+app/src/main/java/com/psyberition/arcessa/data/DeviceSettings.kt 8690
+app/src/main/java/com/psyberition/arcessa/data/DockFull.kt 646
+app/src/main/java/com/psyberition/arcessa/data/DockOrder.kt 8654
+app/src/main/java/com/psyberition/arcessa/data/DockRows.kt 4389
+app/src/main/java/com/psyberition/arcessa/data/DockScroll.kt 510
+app/src/main/java/com/psyberition/arcessa/data/DockSlots.kt 10669
+app/src/main/java/com/psyberition/arcessa/data/DockToHome.kt 1576
+app/src/main/java/com/psyberition/arcessa/data/Favorites.kt 6323
+app/src/main/java/com/psyberition/arcessa/data/Feedback.kt 1837
+app/src/main/java/com/psyberition/arcessa/data/GridCard.kt 9998
+app/src/main/java/com/psyberition/arcessa/data/GridResize.kt 1002
+app/src/main/java/com/psyberition/arcessa/data/GridSize.kt 15317
+app/src/main/java/com/psyberition/arcessa/data/GridWheels.kt 6011
+app/src/main/java/com/psyberition/arcessa/data/HandOrder.kt 4434
+app/src/main/java/com/psyberition/arcessa/data/HiddenAppsLock.kt 6465
+app/src/main/java/com/psyberition/arcessa/data/HiddenLockStore.kt 6108
+app/src/main/java/com/psyberition/arcessa/data/HiddenPin.kt 2410
+app/src/main/java/com/psyberition/arcessa/data/History.kt 10115
+app/src/main/java/com/psyberition/arcessa/data/HoldGesture.kt 2801
+app/src/main/java/com/psyberition/arcessa/data/HomeLayout.kt 32987
+app/src/main/java/com/psyberition/arcessa/data/HomeToDock.kt 3599
+app/src/main/java/com/psyberition/arcessa/data/IconPacks.kt 8461
+app/src/main/java/com/psyberition/arcessa/data/IconShapes.kt 12953
+app/src/main/java/com/psyberition/arcessa/data/ItemMenu.kt 7389
+app/src/main/java/com/psyberition/arcessa/data/LauncherDefaults.kt 1832
+app/src/main/java/com/psyberition/arcessa/data/LinkLabels.kt 324
+app/src/main/java/com/psyberition/arcessa/data/LinkedShortcuts.kt 5614
+app/src/main/java/com/psyberition/arcessa/data/Linking.kt 6642
+app/src/main/java/com/psyberition/arcessa/data/Matching.kt 1917
+app/src/main/java/com/psyberition/arcessa/data/MinimalHome.kt 4610
+app/src/main/java/com/psyberition/arcessa/data/NewApps.kt 1744
+app/src/main/java/com/psyberition/arcessa/data/PinThrottle.kt 3371
+app/src/main/java/com/psyberition/arcessa/data/Rename.kt 2346
+app/src/main/java/com/psyberition/arcessa/data/Reorder.kt 9360
+app/src/main/java/com/psyberition/arcessa/data/ScreenSpecs.kt 3488
+app/src/main/java/com/psyberition/arcessa/data/SearchAppStar.kt 786
+app/src/main/java/com/psyberition/arcessa/data/SearchApps.kt 17237
+app/src/main/java/com/psyberition/arcessa/data/SearchRepository.kt 18761
+app/src/main/java/com/psyberition/arcessa/data/SettingAvailability.kt 3001
+app/src/main/java/com/psyberition/arcessa/data/SettingsBackup.kt 24209
+app/src/main/java/com/psyberition/arcessa/data/SettingsBackupStore.kt 4753
+app/src/main/java/com/psyberition/arcessa/data/SettingsCategory.kt 3383
+app/src/main/java/com/psyberition/arcessa/data/ShortcutChoices.kt 6921
+app/src/main/java/com/psyberition/arcessa/data/Shortcuts.kt 4029
+app/src/main/java/com/psyberition/arcessa/data/SingleColumn.kt 1369
+app/src/main/java/com/psyberition/arcessa/data/SlotPlacement.kt 6453
+app/src/main/java/com/psyberition/arcessa/data/StoreLink.kt 2172
+app/src/main/java/com/psyberition/arcessa/data/SurfaceAreas.kt 9836
+app/src/main/java/com/psyberition/arcessa/data/SurfaceStyle.kt 3609
+app/src/main/java/com/psyberition/arcessa/data/TagBook.kt 2977
+app/src/main/java/com/psyberition/arcessa/data/TagRepository.kt 2824
+app/src/main/java/com/psyberition/arcessa/data/TutorialStore.kt 3230
+app/src/main/java/com/psyberition/arcessa/data/TypedCount.kt 368
+app/src/main/java/com/psyberition/arcessa/data/Wallpaper.kt 1298
+app/src/main/java/com/psyberition/arcessa/ui/
+app/src/main/java/com/psyberition/arcessa/ui/ActionChooser.kt 7280
+app/src/main/java/com/psyberition/arcessa/ui/AppDialogs.kt 5919
+app/src/main/java/com/psyberition/arcessa/ui/AppListViewModel.kt 71515
+app/src/main/java/com/psyberition/arcessa/ui/CardBackgroundDialog.kt 11447
+app/src/main/java/com/psyberition/arcessa/ui/CardBorder.kt 3329
+app/src/main/java/com/psyberition/arcessa/ui/CardCorners.kt 9885
+app/src/main/java/com/psyberition/arcessa/ui/CardFill.kt 5787
+app/src/main/java/com/psyberition/arcessa/ui/CoachMarkPlacement.kt 4025
+app/src/main/java/com/psyberition/arcessa/ui/ContactCard.kt 31172
+app/src/main/java/com/psyberition/arcessa/ui/DialogParts.kt 12320
+app/src/main/java/com/psyberition/arcessa/ui/DockFullSnackbar.kt 2872
+app/src/main/java/com/psyberition/arcessa/ui/EdgeFrost.kt 7016
+app/src/main/java/com/psyberition/arcessa/ui/FavoritesDock.kt 24741
+app/src/main/java/com/psyberition/arcessa/ui/GridSizeCard.kt 13733
+app/src/main/java/com/psyberition/arcessa/ui/Handedness.kt 1300
+app/src/main/java/com/psyberition/arcessa/ui/HiddenAppsAuth.kt 3196
+app/src/main/java/com/psyberition/arcessa/ui/HiddenLockDialogs.kt 10786
+app/src/main/java/com/psyberition/arcessa/ui/HoldMenu.kt 5646
+app/src/main/java/com/psyberition/arcessa/ui/HomeItems.kt 13004
+app/src/main/java/com/psyberition/arcessa/ui/HomeOverlays.kt 22774
+app/src/main/java/com/psyberition/arcessa/ui/HomePage.kt 45442
+app/src/main/java/com/psyberition/arcessa/ui/HomePages.kt 11797
+app/src/main/java/com/psyberition/arcessa/ui/InlineRename.kt 8033
+app/src/main/java/com/psyberition/arcessa/ui/LauncherPages.kt 48951
+app/src/main/java/com/psyberition/arcessa/ui/LinkDialogs.kt 10426
+app/src/main/java/com/psyberition/arcessa/ui/ListPageFrame.kt 3829
+app/src/main/java/com/psyberition/arcessa/ui/MenuHold.kt 540
+app/src/main/java/com/psyberition/arcessa/ui/MinimalHomePage.kt 7182
+app/src/main/java/com/psyberition/arcessa/ui/Motion.kt 11311
+app/src/main/java/com/psyberition/arcessa/ui/Reorder.kt 42289
+app/src/main/java/com/psyberition/arcessa/ui/ResultList.kt 15362
+app/src/main/java/com/psyberition/arcessa/ui/SearchBar.kt 10570
+app/src/main/java/com/psyberition/arcessa/ui/SearchTargetsUi.kt 6419
+app/src/main/java/com/psyberition/arcessa/ui/SettingsDialogs.kt 24791
+app/src/main/java/com/psyberition/arcessa/ui/SettingsGrid.kt 44293
+app/src/main/java/com/psyberition/arcessa/ui/SettingsPages.kt 4814
+app/src/main/java/com/psyberition/arcessa/ui/SettingsWindows.kt 24211
+app/src/main/java/com/psyberition/arcessa/ui/SharedGrid.kt 27337
+app/src/main/java/com/psyberition/arcessa/ui/ShortcutsPage.kt 19929
+app/src/main/java/com/psyberition/arcessa/ui/SizeNotice.kt 2753
+app/src/main/java/com/psyberition/arcessa/ui/SplitDrawerSettingsIcon.kt 4057
+app/src/main/java/com/psyberition/arcessa/ui/SurfaceStyle.kt 7408
+app/src/main/java/com/psyberition/arcessa/ui/TagManager.kt 10749
+app/src/main/java/com/psyberition/arcessa/ui/Theme.kt 4362
+app/src/main/java/com/psyberition/arcessa/ui/TriToggle.kt 6048
+app/src/main/java/com/psyberition/arcessa/ui/Tutorial.kt 15350
+app/src/main/java/com/psyberition/arcessa/ui/WheelPicker.kt 11909
+app/src/main/java/com/psyberition/arcessa/update/
+app/src/main/java/com/psyberition/arcessa/update/AppUpdater.kt 1287
+app/src/main/res/
+app/src/main/res/drawable/
+app/src/main/res/drawable/ic_add.xml 391
+app/src/main/res/drawable/ic_apps.xml 498
+app/src/main/res/drawable/ic_arrow_left.xml 425
+app/src/main/res/drawable/ic_arrow_right.xml 424
+app/src/main/res/drawable/ic_auto_mode.xml 1001
+app/src/main/res/drawable/ic_back.xml 425
+app/src/main/res/drawable/ic_call.xml 647
+app/src/main/res/drawable/ic_cards.xml 697
+app/src/main/res/drawable/ic_cat_cards.xml 344
+app/src/main/res/drawable/ic_cat_cards_foreground.xml 1372
+app/src/main/res/drawable/ic_cat_defaults.xml 353
+app/src/main/res/drawable/ic_cat_defaults_foreground.xml 856
+app/src/main/res/drawable/ic_cat_dock.xml 341
+app/src/main/res/drawable/ic_cat_dock_foreground.xml 1266
+app/src/main/res/drawable/ic_cat_drawer.xml 347
+app/src/main/res/drawable/ic_cat_drawer_foreground.xml 1979
+app/src/main/res/drawable/ic_cat_general.xml 350
+app/src/main/res/drawable/ic_cat_general_foreground.xml 1778
+app/src/main/res/drawable/ic_cat_history.xml 350
+app/src/main/res/drawable/ic_cat_history_foreground.xml 1079
+app/src/main/res/drawable/ic_cat_home.xml 341
+app/src/main/res/drawable/ic_cat_home_foreground.xml 1058
+app/src/main/res/drawable/ic_cat_search.xml 347
+app/src/main/res/drawable/ic_cat_search_foreground.xml 1144
+app/src/main/res/drawable/ic_cat_system.xml 347
+app/src/main/res/drawable/ic_cat_system_foreground.xml 1878
+app/src/main/res/drawable/ic_check.xml 321
+app/src/main/res/drawable/ic_close.xml 459
+app/src/main/res/drawable/ic_delete.xml 442
+app/src/main/res/drawable/ic_edit.xml 523
+app/src/main/res/drawable/ic_history.xml 607
+app/src/main/res/drawable/ic_home.xml 306
+app/src/main/res/drawable/ic_image.xml 493
+app/src/main/res/drawable/ic_info.xml 374
+app/src/main/res/drawable/ic_info_outline.xml 472
+app/src/main/res/drawable/ic_label.xml 498
+app/src/main/res/drawable/ic_launcher_background.xml 194
+app/src/main/res/drawable/ic_launcher_foreground.xml 1302
+app/src/main/res/drawable/ic_launcher_monochrome.xml 1320
+app/src/main/res/drawable/ic_link.xml 584
+app/src/main/res/drawable/ic_lock.xml 525
+app/src/main/res/drawable/ic_lock_open.xml 537
+app/src/main/res/drawable/ic_mail.xml 485
+app/src/main/res/drawable/ic_open_in_new.xml 502
+app/src/main/res/drawable/ic_person.xml 484
+app/src/main/res/drawable/ic_place.xml 570
+app/src/main/res/drawable/ic_refresh.xml 489
+app/src/main/res/drawable/ic_search.xml 607
+app/src/main/res/drawable/ic_settings.xml 1175
+app/src/main/res/drawable/ic_sms.xml 489
+app/src/main/res/drawable/ic_star.xml 448
+app/src/main/res/drawable/ic_star_border.xml 567
+app/src/main/res/drawable/ic_tune.xml 391
+app/src/main/res/drawable/ic_visibility.xml 596
+app/src/main/res/drawable/ic_visibility_off.xml 959
+app/src/main/res/mipmap-anydpi-v26/
+app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml 344
+app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml 344
+app/src/main/res/values-v27/
+app/src/main/res/values-v27/themes.xml 644
+app/src/main/res/values-v29/
+app/src/main/res/values-v29/themes.xml 805
+app/src/main/res/values/
+app/src/main/res/values/colors.xml 604
+app/src/main/res/values/strings.xml 164
+app/src/main/res/values/themes.xml 797
+app/src/main/res/xml/
+app/src/main/res/xml/backup_rules.xml 763
+app/src/main/res/xml/data_extraction_rules.xml 912
+app/src/play/
+app/src/play/java/
+app/src/play/java/com/
+app/src/play/java/com/psyberition/
+app/src/play/java/com/psyberition/arcessa/
+app/src/play/java/com/psyberition/arcessa/update/
+app/src/play/java/com/psyberition/arcessa/update/Distribution.kt 613
+app/src/play/java/com/psyberition/arcessa/update/Updaters.kt 686
+app/src/standard/
+app/src/standard/java/
+app/src/standard/java/com/
+app/src/standard/java/com/psyberition/
+app/src/standard/java/com/psyberition/arcessa/
+app/src/standard/java/com/psyberition/arcessa/data/
+app/src/standard/java/com/psyberition/arcessa/data/DemoMode.kt 1525
+app/src/test/
+app/src/test/java/
+app/src/test/java/com/
+app/src/test/java/com/psyberition/
+app/src/test/java/com/psyberition/arcessa/
+app/src/test/java/com/psyberition/arcessa/BottomUpRowsTest.kt 4023
+app/src/test/java/com/psyberition/arcessa/CardBackgroundSearchTest.kt 805
+app/src/test/java/com/psyberition/arcessa/CardBorderTest.kt 2567
+app/src/test/java/com/psyberition/arcessa/CardCornersTest.kt 4884
+app/src/test/java/com/psyberition/arcessa/GroupCornersTest.kt 5118
+app/src/test/java/com/psyberition/arcessa/HandedGridTest.kt 9111
+app/src/test/java/com/psyberition/arcessa/HandednessTest.kt 839
+app/src/test/java/com/psyberition/arcessa/PageSettingsTest.kt 15554
+app/src/test/java/com/psyberition/arcessa/SettingsLayoutTest.kt 2518
+app/src/test/java/com/psyberition/arcessa/SettingsRedesignTest.kt 7017
+app/src/test/java/com/psyberition/arcessa/ShortcutGroupCornersTest.kt 1244
+app/src/test/java/com/psyberition/arcessa/SurfaceBorderTest.kt 4056
+app/src/test/java/com/psyberition/arcessa/TutorialHiddenTest.kt 1673
+app/src/test/java/com/psyberition/arcessa/data/
+app/src/test/java/com/psyberition/arcessa/data/AppVisibilityTest.kt 6636
+app/src/test/java/com/psyberition/arcessa/data/BackupRulesTest.kt 1893
+app/src/test/java/com/psyberition/arcessa/data/BorderAutoTest.kt 4271
+app/src/test/java/com/psyberition/arcessa/data/BorderMigrationTest.kt 1637
+app/src/test/java/com/psyberition/arcessa/data/CardBackgroundTest.kt 5813
+app/src/test/java/com/psyberition/arcessa/data/CategoryDockTest.kt 3883
+app/src/test/java/com/psyberition/arcessa/data/ContactActionOptionsTest.kt 3086
+app/src/test/java/com/psyberition/arcessa/data/ContactAddressesTest.kt 4774
+app/src/test/java/com/psyberition/arcessa/data/ContactCallsTest.kt 770
+app/src/test/java/com/psyberition/arcessa/data/ContactCardColorsTest.kt 1987
+app/src/test/java/com/psyberition/arcessa/data/ContactIconShapeTest.kt 1268
+app/src/test/java/com/psyberition/arcessa/data/ContactPhotosTest.kt 8246
+app/src/test/java/com/psyberition/arcessa/data/DeviceSettingsTest.kt 3617
+app/src/test/java/com/psyberition/arcessa/data/DockHitAreaTest.kt 3767
+app/src/test/java/com/psyberition/arcessa/data/DockInsertShiftTest.kt 4359
+app/src/test/java/com/psyberition/arcessa/data/DockOrderTest.kt 8784
+app/src/test/java/com/psyberition/arcessa/data/DockReorderPathTest.kt 5894
+app/src/test/java/com/psyberition/arcessa/data/DockRowsTest.kt 8362
+app/src/test/java/com/psyberition/arcessa/data/DockScrollTest.kt 792
+app/src/test/java/com/psyberition/arcessa/data/DockSlotsTest.kt 18816
+app/src/test/java/com/psyberition/arcessa/data/DockToHomeTest.kt 1753
+app/src/test/java/com/psyberition/arcessa/data/DynamicDockTest.kt 2937
+app/src/test/java/com/psyberition/arcessa/data/DynamicDragSizingTest.kt 2015
+app/src/test/java/com/psyberition/arcessa/data/FactoryResetTest.kt 1427
+app/src/test/java/com/psyberition/arcessa/data/FavoritesTest.kt 2160
+app/src/test/java/com/psyberition/arcessa/data/FeedbackTest.kt 1416
+app/src/test/java/com/psyberition/arcessa/data/FreePlacementTest.kt 1614
+app/src/test/java/com/psyberition/arcessa/data/GridResizeTest.kt 2840
+app/src/test/java/com/psyberition/arcessa/data/GridSizeTest.kt 12929
+app/src/test/java/com/psyberition/arcessa/data/GridWheelsTest.kt 14327
+app/src/test/java/com/psyberition/arcessa/data/HandOrderTest.kt 3717
+app/src/test/java/com/psyberition/arcessa/data/HiddenAppsLockTest.kt 9402
+app/src/test/java/com/psyberition/arcessa/data/HistoryFitTest.kt 912
+app/src/test/java/com/psyberition/arcessa/data/HistoryTest.kt 5666
+app/src/test/java/com/psyberition/arcessa/data/HoldGestureTest.kt 1751
+app/src/test/java/com/psyberition/arcessa/data/HomeAboveDockTest.kt 1728
+app/src/test/java/com/psyberition/arcessa/data/HomeLayoutTest.kt 17691
+app/src/test/java/com/psyberition/arcessa/data/HomeModeMigrationTest.kt 4162
+app/src/test/java/com/psyberition/arcessa/data/HomePagesTest.kt 7248
+app/src/test/java/com/psyberition/arcessa/data/HomeSlotsTest.kt 10584
+app/src/test/java/com/psyberition/arcessa/data/HomeToDockTest.kt 4835
+app/src/test/java/com/psyberition/arcessa/data/IconPackCacheTest.kt 1110
+app/src/test/java/com/psyberition/arcessa/data/ItemMenuTest.kt 6097
+app/src/test/java/com/psyberition/arcessa/data/LinkLabelsTest.kt 1415
+app/src/test/java/com/psyberition/arcessa/data/LinkStateTest.kt 2893
+app/src/test/java/com/psyberition/arcessa/data/LinkedShortcutsTest.kt 5140
+app/src/test/java/com/psyberition/arcessa/data/MatchingTest.kt 2440
+app/src/test/java/com/psyberition/arcessa/data/MinimalHomeTest.kt 5376
+app/src/test/java/com/psyberition/arcessa/data/NameTagColumnsTest.kt 2048
+app/src/test/java/com/psyberition/arcessa/data/NewAppsTest.kt 3022
+app/src/test/java/com/psyberition/arcessa/data/PinHashTest.kt 2670
+app/src/test/java/com/psyberition/arcessa/data/PinThrottleTest.kt 4804
+app/src/test/java/com/psyberition/arcessa/data/PixLinkTest.kt 454
+app/src/test/java/com/psyberition/arcessa/data/RenameTest.kt 3647
+app/src/test/java/com/psyberition/arcessa/data/ReorderTest.kt 7812
+app/src/test/java/com/psyberition/arcessa/data/RepositoryInitOrderTest.kt 2444
+app/src/test/java/com/psyberition/arcessa/data/ScreenMovesTest.kt 2868
+app/src/test/java/com/psyberition/arcessa/data/SearchAppQueryTest.kt 683
+app/src/test/java/com/psyberition/arcessa/data/SearchAppStarTest.kt 869
+app/src/test/java/com/psyberition/arcessa/data/SearchAppsTest.kt 14061
+app/src/test/java/com/psyberition/arcessa/data/SettingAvailabilityTest.kt 3636
+app/src/test/java/com/psyberition/arcessa/data/SettingsBackupTest.kt 16288
+app/src/test/java/com/psyberition/arcessa/data/ShortcutChoicesTest.kt 8735
+app/src/test/java/com/psyberition/arcessa/data/ShortcutFoldingTest.kt 7942
+app/src/test/java/com/psyberition/arcessa/data/SingleColumnTest.kt 2072
+app/src/test/java/com/psyberition/arcessa/data/SlotMetricsTest.kt 5180
+app/src/test/java/com/psyberition/arcessa/data/SlotPlacementTest.kt 4557
+app/src/test/java/com/psyberition/arcessa/data/StoreLinkTest.kt 2203
+app/src/test/java/com/psyberition/arcessa/data/SurfaceAreasTest.kt 4145
+app/src/test/java/com/psyberition/arcessa/data/SurfaceStyleTest.kt 1707
+app/src/test/java/com/psyberition/arcessa/data/TagBookTest.kt 3165
+app/src/test/java/com/psyberition/arcessa/data/TagRepositoryTest.kt 2601
+app/src/test/java/com/psyberition/arcessa/data/TagsAndNamesTest.kt 2618
+app/src/test/java/com/psyberition/arcessa/data/TriToggleCycleTest.kt 866
+app/src/test/java/com/psyberition/arcessa/data/TutorialStoreTest.kt 2534
+app/src/test/java/com/psyberition/arcessa/ui/
+app/src/test/java/com/psyberition/arcessa/ui/CoachMarkPlacementTest.kt 5858
+app/src/test/java/com/psyberition/arcessa/ui/DockToHomeHandoffTest.kt 5424
+app/src/test/java/com/psyberition/arcessa/ui/HiddenDrawerSearchTest.kt 1638
+app/src/test/java/com/psyberition/arcessa/ui/MotionTest.kt 1095
+app/src/test/java/com/psyberition/arcessa/ui/ReorderStateReleaseTest.kt 6200
+app/src/test/java/com/psyberition/arcessa/ui/TagEditorTutorialTest.kt 715
+app/src/test/java/com/psyberition/arcessa/ui/TutorialStepsTest.kt 1127
+app/src/testDemo/
+app/src/testDemo/java/
+app/src/testDemo/java/com/
+app/src/testDemo/java/com/psyberition/
+app/src/testDemo/java/com/psyberition/arcessa/
+app/src/testDemo/java/com/psyberition/arcessa/data/
+app/src/testDemo/java/com/psyberition/arcessa/data/DemoDataTest.kt 9404
+app/src/testGithub/
+app/src/testGithub/java/
+app/src/testGithub/java/com/
+app/src/testGithub/java/com/psyberition/
+app/src/testGithub/java/com/psyberition/arcessa/
+app/src/testGithub/java/com/psyberition/arcessa/data/
+app/src/testGithub/java/com/psyberition/arcessa/data/DemoModeTest.kt 824
+app/src/testGithub/java/com/psyberition/arcessa/update/
+app/src/testGithub/java/com/psyberition/arcessa/update/UpdateLogicTest.kt 4035
+build.gradle.kts 119
+docs/
+docs/RELEASING.md 9503
+docs/demo-mode.md 5274
+docs/images/
+docs/images/arcessa-composite.png 999189
+docs/images/contact.png 403353
+docs/images/drawer.png 518701
+docs/images/home.png 369675
+docs/images/icon.png 13971
+docs/images/settings.png 458801
+fastlane/
+fastlane/metadata/
+fastlane/metadata/android/
+fastlane/metadata/android/en-US/
+fastlane/metadata/android/en-US/changelogs/
+fastlane/metadata/android/en-US/changelogs/33.txt 405
+fastlane/metadata/android/en-US/changelogs/34.txt 450
+fastlane/metadata/android/en-US/changelogs/35.txt 333
+fastlane/metadata/android/en-US/changelogs/36.txt 102
+fastlane/metadata/android/en-US/changelogs/37.txt 150
+fastlane/metadata/android/en-US/changelogs/38.txt 115
+fastlane/metadata/android/en-US/changelogs/39.txt 262
+fastlane/metadata/android/en-US/changelogs/40.txt 256
+fastlane/metadata/android/en-US/changelogs/41.txt 201
+fastlane/metadata/android/en-US/changelogs/66.txt 322
+fastlane/metadata/android/en-US/full_description.txt 3991
+fastlane/metadata/android/en-US/images/
+fastlane/metadata/android/en-US/images/featureGraphic.png 208929
+fastlane/metadata/android/en-US/images/icon.png 13162
+fastlane/metadata/android/en-US/images/phoneScreenshots/
+fastlane/metadata/android/en-US/images/phoneScreenshots/1.png 598233
+fastlane/metadata/android/en-US/images/phoneScreenshots/2.png 749271
+fastlane/metadata/android/en-US/images/phoneScreenshots/3.png 543328
+fastlane/metadata/android/en-US/images/phoneScreenshots/4.png 742870
+fastlane/metadata/android/en-US/short_description.txt 76
+fastlane/metadata/android/en-US/title.txt 17
+gradle.properties 100
+gradle/
+gradle/libs.versions.toml 1480
+gradle/wrapper/
+gradle/wrapper/gradle-wrapper.jar 48749
+gradle/wrapper/gradle-wrapper.properties 368
+gradlew 8656
+gradlew.bat 4888
+settings.gradle.kts 540

@@ -1,0 +1,144 @@
+/* demiArch bar. The colors come from the wallpaper: matugen writes colors.css next to this
+   file (~/.config/waybar/colors.css). Until it first runs, colors.css holds PSY's berition
+   palette, lavender and pink on a deep violet-grey. */
+@import "colors.css";
+
+* {
+  font-family: "Maple Mono NF", "Noto Sans", sans-serif;
+  font-size: 14px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: alpha(@surface, 0.88);
+  color: @text;
+  border: 2px solid alpha(@primary, 0.35);
+  border-radius: 10px;
+}
+
+tooltip {
+  background: @container;
+  border: 1px solid @primary;
+  border-radius: 8px;
+}
+
+#custom-start,
+#taskbar button,
+#workspaces button,
+#tray,
+#pulseaudio,
+#network,
+#bluetooth,
+#custom-notifications,
+#clock,
+#custom-updates,
+#custom-power,
+#window {
+  padding: 0 10px;
+  margin: 4px 0;
+  border-radius: 7px;
+  color: @text;
+  background: transparent;
+}
+
+/* The Apps button: only the dA mark (mark.svg, in the button's text color, written by matugen),
+   with the same 14px gap on both sides. Its tooltip says what it is. */
+#custom-start {
+  color: @surface;
+  padding: 0 14px;
+  min-width: 51px;
+  background-image: url("mark.svg"), linear-gradient(45deg, @primary, @tertiary);
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    14px center,
+    0 0;
+  background-size:
+    auto,
+    100% 100%;
+  font-weight: bold;
+}
+
+#taskbar button.active,
+#workspaces button.active {
+  background: alpha(@primary, 0.22);
+  box-shadow: inset 0 -2px @primary;
+}
+
+#taskbar button:hover,
+#workspaces button:hover,
+#custom-start:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#custom-notifications:hover,
+#custom-updates:hover,
+#custom-power:hover {
+  background: alpha(@tertiary, 0.18);
+}
+
+#workspaces button.urgent,
+#taskbar button.urgent {
+  color: @urgent;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled {
+  color: @muted;
+}
+
+#custom-power {
+  color: @tertiary;
+  /* The same gap to the bar's right edge as above and below the button. */
+  margin-right: 4px;
+}
+
+/* The Apps button keeps its mark and gradient on hover, the colors just swap. */
+#custom-start:hover {
+  background-image: url("mark.svg"), linear-gradient(45deg, @tertiary, @primary);
+  background-color: transparent;
+}
+
+/* The update counter: quiet when nothing waits, the accent color when something does. */
+#custom-updates {
+  color: @muted;
+}
+
+#custom-updates.pending {
+  color: @tertiary;
+  font-weight: bold;
+}
+
+/* Standard desktop: six separate floating pills. Waybar gives each bar window a class for its
+   "name" (standard-top, standard-bottom) and one for its edge (top, bottom), so these rules only
+   reach the standard desktop's bars; the tiling desktop's bar keeps its full background. The bar
+   windows themselves are transparent, and each modules-left/center/right group gets the old bar's
+   background, border and rounding. The top left group is empty (reserved for a future hamburger
+   menu), so it is not listed and stays invisible. The bottom centre pill sits on the taskbar
+   module itself, which has the class "empty" while no window is open, so it disappears too. */
+window#waybar.standard-top,
+window#waybar.standard-bottom {
+  background: transparent;
+  border: none;
+}
+
+window#waybar.standard-top .modules-center,
+window#waybar.standard-top .modules-right,
+window#waybar.standard-bottom .modules-left,
+window#waybar.standard-bottom .modules-right,
+window#waybar.standard-bottom #taskbar {
+  background: alpha(@surface, 0.88);
+  border: 2px solid alpha(@primary, 0.35);
+  border-radius: 10px;
+}
+
+/* Same height as the other pills: the module's own 4px top and bottom margins would shrink it. */
+window#waybar.standard-bottom #taskbar {
+  margin: 0;
+}
+
+window#waybar.standard-bottom #taskbar.empty {
+  background: transparent;
+  border: none;
+}
