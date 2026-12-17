@@ -4,6 +4,7 @@ import { appIcon, type IconName } from "../shared/brand";
 import { element } from "../shared/dom";
 import { cssCurves, reducedMotion } from "../shared/motion";
 import { preferences, updatePreferences } from "../shared/preferences";
+import { applyViewHintPreference, createViewHint } from "../shared/view-hint";
 import { onPaletteChange } from "../theme/palette";
 import { restoreWallpaper } from "../theme/wallpapers";
 import "../styles/mobile.css";
@@ -233,8 +234,12 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
     className: "phone-toast",
     attributes: { role: "status", "aria-live": "polite" },
   });
-  const phone = element("div", { className: "phone", children: [home, views, toast] });
+  const phone = element("div", {
+    className: "phone",
+    children: [home, createViewHint("phone"), views, toast],
+  });
   host.append(phone);
+  applyViewHintPreference();
 
   // ─── Full-screen views ─────────────────────────────────────────────────────────────────────
 

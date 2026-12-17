@@ -3,6 +3,7 @@ import { services } from "../desktop/services";
 import type { AppContext, AppInstance } from "../desktop/types";
 import { element } from "../shared/dom";
 import { preferences, updatePreferences, type MotionPreference } from "../shared/preferences";
+import { applyViewHintPreference } from "../shared/view-hint";
 
 // ─── Settings ────────────────────────────────────────────────────────────────────────────────
 
@@ -91,6 +92,13 @@ export function mountSettings(container: HTMLElement, context: AppContext): AppI
     updatePreferences({ skipToDesktop: skipBoot.checked }),
   );
 
+  const showViewHint = element("input", { attributes: { type: "checkbox" } });
+  showViewHint.checked = preferences().showViewHint;
+  showViewHint.addEventListener("change", () => {
+    updatePreferences({ showViewHint: showViewHint.checked });
+    applyViewHintPreference();
+  });
+
   const replay = element("button", {
     className: "button",
     text: "Restart (replay the boot)",
@@ -129,6 +137,10 @@ export function mountSettings(container: HTMLElement, context: AppContext): AppI
       element("label", {
         className: "settings-check",
         children: [skipBoot, "Skip the boot and login screens next time"],
+      }),
+      element("label", {
+        className: "settings-check",
+        children: [showViewHint, "Show the hint about the other version on the wallpaper"],
       }),
       replay,
     ),

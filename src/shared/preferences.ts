@@ -14,6 +14,7 @@ export interface Preferences {
   wobble: boolean;
   keybinds: Record<string, string>;
   launcherOrder: string[];
+  showViewHint: boolean;
 }
 
 const storageKey = "psyberition.preferences.v1";
@@ -33,6 +34,7 @@ const defaults: Preferences = {
   wobble: true,
   keybinds: {},
   launcherOrder: [],
+  showViewHint: true,
 };
 
 let cached: Preferences | null = null;

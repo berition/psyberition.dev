@@ -355,3 +355,11 @@
 .phone-view .fetch-card svg {
   height: 11em;
 }
+
+/* The wallpaper hint sits just under the status bar, above the dA logo. */
+.view-hint-phone {
+  left: 0;
+  right: 0;
+  top: calc(env(safe-area-inset-top) + 38px);
+  color: rgb(255 255 255 / 0.55);
+}

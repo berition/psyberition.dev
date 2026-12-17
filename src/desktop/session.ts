@@ -6,6 +6,7 @@ import { appIcon } from "../shared/brand";
 import { element, wait } from "../shared/dom";
 import { cssCurves, reducedMotion } from "../shared/motion";
 import { preferences, updatePreferences, type DesktopMode } from "../shared/preferences";
+import { applyViewHintPreference, createViewHint } from "../shared/view-hint";
 import {
   activeWallpaper,
   nextWallpaper,
@@ -53,6 +54,7 @@ class Desktop {
     const wallpaperBack = element("div", { className: "wallpaper-layer" });
     this.wallpaperLayers = [wallpaperFront, wallpaperBack];
     const windows = element("div", { className: "window-layer" });
+    const viewHint = createViewHint("desktop");
     const bars = element("div", { className: "bar-layer" });
     const overlays = element("div", { className: "overlay-layer" });
     const skip = element("a", {
@@ -67,10 +69,11 @@ class Desktop {
         "aria-roledescription": "demiArch desktop",
         "aria-label": "PSYberition's demiArch desktop",
       },
-      children: [skip, wallpaperBack, wallpaperFront, windows, bars, overlays],
+      children: [skip, wallpaperBack, wallpaperFront, viewHint, windows, bars, overlays],
     });
     this.root.hidden = true;
     host.append(this.root);
+    applyViewHintPreference();
 
     this.compositor = new Compositor(windows, mode);
     this.notifications = new Notifications(overlays);
