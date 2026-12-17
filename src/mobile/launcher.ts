@@ -306,7 +306,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
         summary: "Get in touch",
         timeout: 0,
         actions: [
-          { label: "GitHub", href: "https://github.com/PSYberition" },
+          { label: "GitHub", href: "https://github.com/berition" },
           { label: "dev@berition.com", href: "mailto:dev@berition.com" },
         ],
       });

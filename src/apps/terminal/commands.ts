@@ -462,7 +462,7 @@ BASE SYSTEM
        desktops on Hyprland; colors from the wallpaper through matugen.
 
 SEE ALSO
-       https://github.com/PSYberition/demiArch, https://psyberition.dev/demiarch/`,
+       https://github.com/berition/demiArch, https://psyberition.dev/demiarch/`,
       arcessa: `ARCESSA(7)                   Arcessa Launcher                    ARCESSA(7)
 
 NAME
@@ -478,7 +478,7 @@ DESCRIPTION
        Android 8.0 or newer, about 1.5 MB installed.
 
 SEE ALSO
-       https://github.com/PSYberition/arcessa-launcher`,
+       https://github.com/berition/arcessa-launcher`,
     };
     const page = pages[topic.toLowerCase()];
     if (page) {
@@ -581,8 +581,8 @@ define({
     }
     if (subcommand === "remote") {
       shell.print(
-        `origin  https://github.com/PSYberition/${repository}.git (fetch)\n` +
-          `origin  https://github.com/PSYberition/${repository}.git (push)`,
+        `origin  https://github.com/berition/${repository}.git (fetch)\n` +
+          `origin  https://github.com/berition/${repository}.git (push)`,
       );
       return;
     }
@@ -592,7 +592,7 @@ define({
       );
       return;
     }
-    shell.print(`fetching github.com/PSYberition/${repository}\u2026`, "nu-dim");
+    shell.print(`fetching github.com/berition/${repository}\u2026`, "nu-dim");
     const { value: commits, live } = await recentCommits(repository);
     const oneLine = args.includes("--oneline");
     const output = commits.slice(0, oneLine ? 12 : 6).map((commit, index) => {

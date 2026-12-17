@@ -150,16 +150,16 @@
  "arcessa-launcher-release": {
   "tag": "v1.5.0",
   "date": "2026-12-17T03:11:56Z",
-  "url": "https://github.com/PSYberition/arcessa-launcher/releases/tag/v1.5.0",
+  "url": "https://github.com/berition/arcessa-launcher/releases/tag/v1.5.0",
   "assets": [
    {
     "name": "arcessa-1.5.0-fdroid.apk",
-    "url": "https://github.com/PSYberition/arcessa-launcher/releases/download/v1.5.0/arcessa-1.5.0-fdroid.apk",
+    "url": "https://github.com/berition/arcessa-launcher/releases/download/v1.5.0/arcessa-1.5.0-fdroid.apk",
     "size": 2435257
    },
    {
     "name": "arcessa-1.5.0.apk",
-    "url": "https://github.com/PSYberition/arcessa-launcher/releases/download/v1.5.0/arcessa-1.5.0.apk",
+    "url": "https://github.com/berition/arcessa-launcher/releases/download/v1.5.0/arcessa-1.5.0.apk",
     "size": 2445941
    }
   ],
@@ -168,7 +168,7 @@
  "demiArch-release": {
   "tag": "v0.1.19",
   "date": "2026-12-17T02:08:17Z",
-  "url": "https://github.com/PSYberition/demiArch/releases/tag/v0.1.19",
+  "url": "https://github.com/berition/demiArch/releases/tag/v0.1.19",
   "assets": [],
   "count": 21
  },

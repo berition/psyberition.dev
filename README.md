@@ -101,8 +101,8 @@ Arcessa icon and screenshot come from the Arcessa Launcher repository. The curso
 (GoogleDot-Black), under GPL-3.0; see
 [`public/cursors/LICENSE.txt`](public/cursors/LICENSE.txt).
 
-[arcessa]: https://github.com/PSYberition/arcessa-launcher
-[demiarch]: https://github.com/PSYberition/demiArch
+[arcessa]: https://github.com/berition/arcessa-launcher
+[demiarch]: https://github.com/berition/demiArch
 [arcessa-page]: https://psyberition.dev/arcessa/
 [demiarch-page]: https://psyberition.dev/demiarch/
 [mcu]: https://github.com/material-foundation/material-color-utilities

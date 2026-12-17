@@ -26,7 +26,7 @@ export interface Sourced<Value> {
   live: boolean;
 }
 
-const apiRoot = "https://api.github.com/repos/PSYberition/";
+const apiRoot = "https://api.github.com/repos/berition/";
 
 async function cachedJson<Value>(key: string, url: string): Promise<Value> {
   const cacheKey = `github:${key}`;

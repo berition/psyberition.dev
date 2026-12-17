@@ -87,7 +87,7 @@ I create it myself.
 Languages: Kotlin, Shell, GDScript, Lua, JavaScript
 `;
 
-const contact = `GitHub   https://github.com/PSYberition
+const contact = `GitHub   https://github.com/berition
 Email    dev@berition.com
 
 Questions, feedback or collaboration: open an issue on the relevant repository, or email me.
@@ -104,7 +104,7 @@ PRETTY_NAME="demiArch"
 ID=demiarch
 ID_LIKE=arch
 BUILD_ID=rolling
-HOME_URL="https://github.com/PSYberition/demiArch"
+HOME_URL="https://github.com/berition/demiArch"
 `;
 
 export class VirtualFileSystem {
@@ -180,7 +180,7 @@ export class VirtualFileSystem {
   private addTree(parent: DirectoryNode, repository: string, listing: string): void {
     const repositoryRoot = directory(repository);
     parent.children.set(repository, repositoryRoot);
-    const rawRoot = `https://raw.githubusercontent.com/PSYberition/${repository}/main/`;
+    const rawRoot = `https://raw.githubusercontent.com/berition/${repository}/main/`;
     for (const line of listing.split("\n")) {
       if (!line.trim()) continue;
       if (line.endsWith("/")) {
