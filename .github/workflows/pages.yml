@@ -14,6 +14,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  HUGO_VERSION: 0.172.3
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,6 +28,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # The demiArch docs wiki (berition/demiArch, hugo.toml and wiki/) is built into
+      # dist/dA/wiki/ so it is served at https://psyberition.dev/dA/wiki/.
+      - uses: actions/checkout@v4
+        with:
+          repository: berition/demiArch
+          ref: main
+          path: demiarch-wiki-src
+          fetch-depth: 1
+      - name: Install Hugo extended
+        run: |
+          archive="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          curl -sSLfO "$base/$archive"
+          tar -xzf "$archive" -C "$RUNNER_TEMP" hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build the demiArch wiki
+        run: |
+          hugo version
+          hugo --source demiarch-wiki-src --destination "$PWD/dist/dA/wiki" \
+            --baseURL https://psyberition.dev/dA/wiki/ --minify
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
