@@ -4,6 +4,7 @@ import { appIcon, type IconName } from "../shared/brand";
 import { element } from "../shared/dom";
 import { cssCurves, reducedMotion } from "../shared/motion";
 import { preferences, updatePreferences } from "../shared/preferences";
+import { onPaletteChange } from "../theme/palette";
 import { restoreWallpaper } from "../theme/wallpapers";
 import "../styles/mobile.css";
 
@@ -43,14 +44,125 @@ const statusIcons =
   '<path fill="currentColor" fill-opacity=".55" d="M67.4 6.2v3.6a1.9 1.9 0 0 0 0-3.6z"/>' +
   "</svg>";
 
-const tileColors = [
-  "primary",
-  "tertiary",
-  "secondary",
-  "on-primary-container",
-  "on-tertiary-container",
-  "on-secondary-container",
-];
+// ─── Adaptive cards ─────────────────────────────────────────────────────────────────────────
+// Arcessa's "Adaptive" card background fills each app card with its icon's background colour
+// and draws the icon as its glyph alone. The label is near-black or white, whichever has more
+// contrast against that fill. Here each tile takes the background colour of its own icon.
+
+const iconBackgrounds: Record<string, string> = {
+  about: "var(--primary-container)",
+  arcessa: "#b3c5ff",
+  demiarch: "#111111",
+  terminal: "#1b1b26",
+  games: "#478cbf",
+  contact: "var(--tertiary)",
+  wallpapers: "var(--secondary-container)",
+};
+
+const darkCardLabel = "#111111";
+const lightCardLabel = "#ffffff";
+
+function relativeLuminance([red, green, blue]: number[]): number {
+  const linear = (channel: number) => {
+    const scaled = channel / 255;
+    return scaled <= 0.04045 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
+}
+
+function contrastRatio(first: number[], second: number[]): number {
+  const firstLuminance = relativeLuminance(first);
+  const secondLuminance = relativeLuminance(second);
+  const lighter = Math.max(firstLuminance, secondLuminance);
+  const darker = Math.min(firstLuminance, secondLuminance);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+const darkLabelRgb = [17, 17, 17];
+const lightLabelRgb = [255, 255, 255];
+
+/** Picks the label colour for a card fill, given the fill as a computed "rgb(...)" string. */
+function labelColorOn(computedFill: string): string {
+  const fill = (computedFill.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+  if (fill.length < 3) return lightCardLabel;
+  return contrastRatio(darkLabelRgb, fill) >= contrastRatio(lightLabelRgb, fill)
+    ? darkCardLabel
+    : lightCardLabel;
+}
+
+// ─── Grouped rounding ───────────────────────────────────────────────────────────────────────
+// Touching tiles form one group: a corner is large (20px) where it faces out of its group and
+// small (6px) where the tile shares an edge with a neighbour above, below, left or right.
+
+const outerCornerRadius = "20px";
+const innerCornerRadius = "6px";
+
+interface TileCorners {
+  topLeft: boolean;
+  topRight: boolean;
+  bottomLeft: boolean;
+  bottomRight: boolean;
+}
+
+function cardCorners(
+  above: boolean,
+  below: boolean,
+  left: boolean,
+  right: boolean,
+): TileCorners {
+  return {
+    topLeft: !above && !left,
+    topRight: !above && !right,
+    bottomLeft: !below && !left,
+    bottomRight: !below && !right,
+  };
+}
+
+/**
+ * Corners for each tile in display order. The wide tile takes a full row of its own; the
+ * others fill two-column rows, and a lone leftover is a full-width row, as in Arcessa's
+ * two-column grid.
+ */
+function groupedCorners(tiles: Tile[]): TileCorners[] {
+  const rows: number[][] = [];
+  let pending: number[] = [];
+  tiles.forEach((tile, index) => {
+    if (tile.wide) {
+      if (pending.length) rows.push(pending);
+      pending = [];
+      rows.push([index]);
+      return;
+    }
+    pending.push(index);
+    if (pending.length === 2) {
+      rows.push(pending);
+      pending = [];
+    }
+  });
+  if (pending.length) rows.push(pending);
+
+  const corners: TileCorners[] = [];
+  rows.forEach((row, rowIndex) => {
+    const above = rowIndex > 0;
+    const below = rowIndex < rows.length - 1;
+    if (row.length === 1) {
+      // A full-width card: only its top and bottom edges can meet another row.
+      corners[row[0]] = cardCorners(above, below, false, false);
+      return;
+    }
+    corners[row[0]] = cardCorners(above, below, false, true);
+    corners[row[1]] = cardCorners(above, below, true, false);
+  });
+  return corners;
+}
+
+function cornerRadius(corners: TileCorners): string {
+  const radius = (large: boolean) => (large ? outerCornerRadius : innerCornerRadius);
+  return (
+    `${radius(corners.topLeft)} ${radius(corners.topRight)} ` +
+    `${radius(corners.bottomRight)} ${radius(corners.bottomLeft)}`
+  );
+}
 
 export function startMobile(host: HTMLElement, deepLink: string): void {
   host.hidden = false;
@@ -256,6 +368,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
     };
     const query = filter.trim().toLowerCase();
     let column = 0;
+    const corners = groupedCorners(tiles);
     grid.replaceChildren(
       ...tiles.map((tile, index) => {
         const button = element("button", {
@@ -271,7 +384,8 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
             element("span", { className: "arcessa-tile-label", text: tile.name }),
           ],
         });
-        button.style.setProperty("--tile", `var(--${tileColors[index % tileColors.length]})`);
+        button.style.borderRadius = cornerRadius(corners[index]);
+        button.style.setProperty("--tile", iconBackgrounds[tile.icon] ?? "var(--primary)");
         if (query && !tile.name.toLowerCase().includes(query) && !tile.id.includes(query)) {
           button.classList.add("dimmed");
         }
@@ -282,6 +396,13 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
         return button;
       }),
     );
+    // Labels follow each adaptive fill; read the fills once the tiles are in the page.
+    for (const button of grid.querySelectorAll<HTMLElement>(".arcessa-tile")) {
+      button.style.setProperty(
+        "--tile-label",
+        labelColorOn(getComputedStyle(button).backgroundColor),
+      );
+    }
   };
 
   const wireDrag = (button: HTMLElement, tile: Tile) => {
@@ -387,5 +508,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   });
 
   render();
+  // Wallpaper changes recolor the palette, which can change adaptive fills and their labels.
+  onPaletteChange(() => render(search.value));
   if (deepLink) open(deepLink);
 }

@@ -70,7 +70,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-content: end;
-  gap: 8px;
+  gap: 6px;
   padding: 12px 2px;
   overflow-y: auto;
   touch-action: pan-y;
@@ -86,13 +86,10 @@
   border-radius: 18px;
   text-align: left;
   background: var(--tile, var(--primary));
-  color: var(--surface);
+  color: var(--tile-label, var(--surface));
   font: 600 15.5px var(--sans);
   cursor: var(--cursor-pointer, pointer);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    0 1px 2px rgb(0 0 0 / 0.35),
-    0 10px 24px -12px rgb(0 0 0 / 0.7);
+  box-shadow: none;
   transition:
     transform 0.25s var(--ease-out-quint),
     opacity 0.2s,
@@ -114,7 +111,11 @@
   flex-direction: row-reverse;
   text-align: right;
 }
-/* The app icons sit straight on the tile, as in Arcessa, instead of inside a dark circle. */
+/* Adaptive cards: the icon's own background becomes the card, so only its glyph is drawn. */
+.arcessa-tile-icon .app-icon > rect:first-child,
+.arcessa-tile-icon .app-icon > circle:first-child {
+  display: none;
+}
 .arcessa-tile-icon {
   flex: none;
   width: 36px;
@@ -125,7 +126,6 @@
 .arcessa-tile-icon .app-icon {
   width: 36px;
   height: 36px;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
 }
 .arcessa-tile-label {
   flex: 1;
@@ -148,7 +148,7 @@
 }
 .arcessa-dock {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   padding: 0 2px;
 }
@@ -156,7 +156,8 @@
   flex: 1;
   height: 56px;
   padding: 0 22px;
-  border-radius: 20px;
+  /* Grouped with the drawer button: large outside, small where the two face each other. */
+  border-radius: 20px 6px 6px 20px;
   border: 0;
   outline: 0;
   background: color-mix(in srgb, var(--surface-container) 84%, transparent);
@@ -175,7 +176,7 @@
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 20px;
+  border-radius: 6px 20px 20px 6px;
   cursor: var(--cursor-pointer, pointer);
   background: color-mix(in srgb, var(--surface-container) 84%, transparent);
   color: var(--on-surface);
