@@ -6,7 +6,7 @@ import {
   relativeTime,
   type RepositoryName,
 } from "../../shared/github";
-import { arcessaRows, demiarchRows, fetchCard } from "./fetch-card";
+import { arcessaRows, demiarchRows, fetchCard, githubCard } from "./fetch-card";
 import type { FileSystemNode, VirtualFileSystem } from "./filesystem";
 
 // ─── Shell commands ──────────────────────────────────────────────────────────────────────────
@@ -538,11 +538,10 @@ define({
 
 define({
   name: "github-fetch",
-  summary: "the demiArch and Arcessa cards from my GitHub profile",
+  summary: "my GitHub profile banner card",
   usage: "github-fetch",
-  async run(args, shell, line) {
-    await commands.get("demiarch-fetch")?.run(args, shell, line);
-    await commands.get("arcessa-fetch")?.run(args, shell, line);
+  run(_args, shell) {
+    shell.printNode(githubCard());
   },
 });
 

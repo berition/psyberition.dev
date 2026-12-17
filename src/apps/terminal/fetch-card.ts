@@ -3,6 +3,7 @@ import arcessaRoles from "../../data/logos/arcessa-roles.txt?raw";
 import demiarchLogo from "../../data/logos/demiarch-logo.txt?raw";
 import demiarchRoles from "../../data/logos/demiarch-roles.txt?raw";
 import { element } from "../../shared/dom";
+import { reducedMotion } from "../../shared/motion";
 
 // ─── Fetch cards ─────────────────────────────────────────────────────────────────────────────
 // The same rows and braille logos as the demiarch-fetch and arcessa-fetch cards on PSY's
@@ -125,5 +126,161 @@ export function fetchCard(options: {
   return element("div", {
     className: `fetch-card fetch-${options.logo}`,
     children: [logo, info],
+  });
+}
+
+// ─── github-fetch ────────────────────────────────────────────────────────────────────────────
+// From banner-dark.svg in PSYberition/PSYberition (621552c). The banner has no logo: the rows
+// sit on the left under the psyberition@github header, with two rows of GitHub contribution
+// swatches below them, then "~ ❯" and the typed name, role and motto.
+
+export const githubRows: [string, string][] = [
+  ["OS", "demiArch (Arch-based)"],
+  ["WM", "Hyprland"],
+  ["Terminal", "Ghostty"],
+  ["Shell", "nushell"],
+  ["Editor", "Neovim"],
+  ["Keyboard", "Corne (ZMK)"],
+  ["Engine", "Godot 4"],
+  ["Langs", "Kotlin, Shell, GDScript, Lua, JavaScript"],
+];
+
+const githubSwatches = [
+  ["#212830", "#4493f8", "#033a16", "#196c2e", "#2ea043", "#56d364", "#3fb950", "#79c0ff"],
+  ["#196c2e", "#2ea043", "#56d364", "#3fb950", "#79c0ff", "#212830", "#4493f8", "#033a16"],
+];
+
+const typedLines = [
+  { text: "PSYberition", className: "github-typed-name" },
+  {
+    text: "Developer of Linux systems, Android apps, and games",
+    className: "github-typed-role",
+  },
+  { text: "build --dont-settle", className: "github-typed-motto" },
+];
+
+const typingDelay = 450;
+const characterDelay = 55;
+const linePause = 300;
+
+function bannerPrompt(): HTMLElement {
+  return element("span", {
+    className: "github-prompt",
+    children: [
+      element("span", { className: "github-prompt-path", text: "~" }),
+      element("span", { className: "github-prompt-label", text: " \u276F" }),
+    ],
+  });
+}
+
+/** Types the banner's intro one character at a time, moving the underline cursor along. */
+function typeIntro(lines: HTMLElement[], cursor: HTMLElement): void {
+  if (reducedMotion()) {
+    lines.forEach((line, index) => (line.textContent = typedLines[index].text));
+    lines[lines.length - 1].after(cursor);
+    return;
+  }
+  let lineIndex = 0;
+  let characterCount = 0;
+  const step = () => {
+    if (!cursor.isConnected) return;
+    const line = lines[lineIndex];
+    const text = typedLines[lineIndex].text;
+    characterCount += 1;
+    line.textContent = text.slice(0, characterCount);
+    line.after(cursor);
+    if (characterCount < text.length) {
+      setTimeout(step, characterDelay);
+    } else if (lineIndex < lines.length - 1) {
+      lineIndex += 1;
+      characterCount = 0;
+      setTimeout(step, linePause);
+    }
+  };
+  setTimeout(step, typingDelay);
+}
+
+export function githubCard(): HTMLElement {
+  const info = element("div", { className: "fetch-info" });
+  const title = element("p", { className: "fetch-title fetch-row" });
+  title.append(
+    element("strong", { text: "psyberition" }),
+    element("span", { className: "fetch-at", text: "@" }),
+    element("strong", { className: "fetch-host", text: "github" }),
+  );
+  info.append(
+    title,
+    element("p", { className: "fetch-rule fetch-row", text: "\u2500".repeat(18) }),
+  );
+  githubRows.forEach(([key, value], index) => {
+    const row = element("p", { className: "fetch-row" });
+    row.style.setProperty("--row", String(index + 2));
+    row.append(
+      element("span", { className: "fetch-key github-key", text: key }),
+      element("span", { className: "github-colon", text: " :" }),
+      " " + value,
+    );
+    info.append(row);
+  });
+  const swatches = element("div", { className: "github-swatches fetch-row" });
+  swatches.style.setProperty("--row", String(githubRows.length + 3));
+  for (const swatchRow of githubSwatches) {
+    swatches.append(
+      element("div", {
+        className: "github-swatch-row",
+        children: swatchRow.map((color) =>
+          element("span", {
+            className: "github-swatch",
+            attributes: { style: "background:" + color },
+          }),
+        ),
+      }),
+    );
+  }
+  info.append(swatches);
+
+  const typed = typedLines.map((entry) =>
+    element("span", { className: "github-typed " + entry.className }),
+  );
+  const cursor = element("span", {
+    className: "github-cursor",
+    attributes: { "aria-hidden": "true" },
+  });
+  const intro = element("div", {
+    className: "github-intro fetch-row",
+    attributes: { "aria-label": typedLines.map((entry) => entry.text).join(". ") },
+    children: [
+      bannerPrompt(),
+      element("div", {
+        className: "github-typed-lines",
+        children: [
+          element("p", { className: "github-typed-line", children: [typed[0], cursor] }),
+          element("p", { className: "github-typed-line", children: [typed[1]] }),
+          element("p", { className: "github-typed-line", children: [typed[2]] }),
+        ],
+      }),
+    ],
+  });
+  intro.style.setProperty("--row", String(githubRows.length + 4));
+  for (const line of intro.querySelectorAll<HTMLElement>(".github-typed")) {
+    line.setAttribute("aria-hidden", "true");
+  }
+  typeIntro([...intro.querySelectorAll<HTMLElement>(".github-typed")], cursor);
+
+  const command = bannerPrompt();
+  command.append(" github-fetch");
+  return element("div", {
+    className: "fetch-card fetch-github",
+    children: [
+      element("div", {
+        className: "github-command",
+        children: [
+          command,
+          element("span", { className: "github-host", text: "psyberition@github" }),
+        ],
+      }),
+      info,
+      intro,
+    ],
   });
 }
