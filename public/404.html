@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131318">
+<meta name="robots" content="noindex">
+<title>Page not found · PSYberition</title>
+<link rel="icon" href="/brand/da-app-icon.svg" type="image/svg+xml">
+<script>
+  // Old or differently capitalized addresses for the demiArch wiki go to /dA/wiki/.
+  // Paths that already start with the exact /dA/wiki prefix are left alone, so a
+  // missing wiki page shows this page instead of redirecting to itself.
+  (function () {
+    var path = location.pathname;
+    if (path === "/dA/wiki" || path.indexOf("/dA/wiki/") === 0) return;
+    var lower = path.toLowerCase();
+    var prefixes = ["/da/wiki", "/demiarch/wiki"];
+    for (var i = 0; i < prefixes.length; i++) {
+      var prefix = prefixes[i];
+      if (lower === prefix || lower.indexOf(prefix + "/") === 0) {
+        var rest = path.slice(prefix.length);
+        if (rest === "") rest = "/";
+        location.replace("/dA/wiki" + rest + location.search + location.hash);
+        return;
+      }
+    }
+  })();
+</script>
+<style>
+  @font-face {
+    font-family: "Maple Mono NF";
+    src: url("/fonts/maple-mono-nf-Regular.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Noto Sans";
+    src: url("/fonts/noto-sans.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #131318;
+    color: #e4e1e9;
+    font: 16px/1.6 "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main {
+    max-width: 32rem;
+    margin: 24px;
+    padding: 28px 32px;
+    border: 1px solid #46464f;
+    border-radius: 7px;
+    background: #1b1b21;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font: 700 1.6rem/1.3 "Maple Mono NF", ui-monospace, Menlo, monospace;
+  }
+  p { margin: 0 0 20px; color: #c7c5d0; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; }
+  a {
+    padding: 6px 14px;
+    border: 1px solid #46464f;
+    border-radius: 7px;
+    color: #c1c1ff;
+    text-decoration: none;
+  }
+  a:hover, a:focus-visible { background: #2a292f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>There is nothing at this address. It may have moved, or the link may be mistyped.</p>
+  <nav aria-label="Where to go next">
+    <a href="/">Home</a>
+    <a href="/demiarch/">demiArch</a>
+    <a href="/arcessa/">Arcessa Launcher</a>
+  </nav>
+</main>
+</body>
+</html>
