@@ -153,7 +153,7 @@ const githubSwatches = [
 const typedLines = [
   { text: "PSYberition", className: "github-typed-name" },
   {
-    text: "Developer of Linux systems, Android apps, and games",
+    text: "Developer of Linux systems, Android apps, and software",
     className: "github-typed-role",
   },
   { text: "build --dont-settle", className: "github-typed-motto" },

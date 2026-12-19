@@ -71,16 +71,16 @@ Try:
 Keys: Alt+Enter terminal, Alt+D apps, Alt+Q close, Alt+Shift+1..5 workspaces, Alt+/ all keys.
 `;
 
-const about = `PSYberition: developer of Linux systems, Android apps, and games.
+const about = `PSYberition: developer of Linux systems, Android apps, and software.
 
 I'd rather build the app I want than settle for the current meta. I manage my own
-Arch-based Linux distro, my own Android launcher, and when the game I want doesn't exist,
+Arch-based Linux distro, my own Android launcher, and when the software I want doesn't exist,
 I create it myself.
 
   - Build it myself. When the tool I want doesn't exist, or what's out there doesn't fit,
     I write my own.
   - Own the whole stack. My own Arch-based Linux distro, my own Android launcher, and my
-    own games.
+    own software.
   - Care about the details. Tests, CI and a documented release process on the projects I
     ship.
 
