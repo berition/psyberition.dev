@@ -63,7 +63,8 @@ terminal is nushell-shaped.
 Try:
   demiarch-fetch        the system card from my GitHub profile
   arcessa-fetch         the same for Arcessa Launcher
-  ls projects           my public repositories, with their real file trees
+  ls projects           my software: the public repositories, with their real
+                        file trees, plus an overview of everything
   cd projects/demiArch  then: git log, cat README.md
   man demiarch          what the distro is
   help                  everything else
@@ -71,7 +72,7 @@ Try:
 Keys: Alt+Enter terminal, Alt+D apps, Alt+Q close, Alt+Shift+1..5 workspaces, Alt+/ all keys.
 `;
 
-const about = `PSYberition: developer of Linux systems, Android apps, and software.
+const about = `PSYberition: developer of Linux systems, Android apps, and custom tools.
 
 I'd rather build the app I want than settle for the current meta. I manage my own
 Arch-based Linux distro, my own Android launcher, and when the software I want doesn't exist,
@@ -79,8 +80,8 @@ I create it myself.
 
   - Build it myself. When the tool I want doesn't exist, or what's out there doesn't fit,
     I write my own.
-  - Own the whole stack. My own Arch-based Linux distro, my own Android launcher, and my
-    own software.
+  - Own the whole stack. My own Arch-based Linux distro, my own Android launcher,
+    and whatever else I need.
   - Care about the details. Tests, CI and a documented release process on the projects I
     ship.
 
@@ -96,7 +97,10 @@ Questions, feedback or collaboration: open an issue on the relevant repository, 
 const softwareReadme = `# software
 
 When the software I want doesn't exist, I create it myself.
-Built in Godot 4 with GDScript, and in development. Nothing public yet.
+
+  demiArch          my own Arch-based Linux distro (projects/demiArch)
+  Arcessa Launcher  my own Android launcher (projects/arcessa-launcher)
+  more software     additional software is in development
 `;
 
 const osRelease = `NAME="demiArch"

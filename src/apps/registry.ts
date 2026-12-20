@@ -57,7 +57,7 @@ export const apps: AppDefinition[] = [
   {
     id: "software",
     name: "Software",
-    description: "Godot 4, in development",
+    description: "All projects",
     icon: "software",
     keywords: ["godot", "software", "games", "gdscript"],
     singleInstance: true,
