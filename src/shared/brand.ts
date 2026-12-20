@@ -50,7 +50,7 @@ export type IconName =
   | "arcessa"
   | "demiarch"
   | "about"
-  | "games"
+  | "software"
   | "contact"
   | "plugins"
   | "settings"
@@ -85,16 +85,19 @@ export function appIcon(name: IconName, className = "app-icon"): string {
         '<circle cx="24" cy="19" r="7" fill="var(--on-primary-container)"/>' +
           '<path d="M11 38c2-8 7.5-11 13-11s11 3 13 11z" fill="var(--on-primary-container)"/>',
       );
-    case "games":
+    case "software":
+      // A code window: a title bar with three dots, and </>.
       return tile(
         className,
         "#478cbf",
-        '<path d="M15 18h18a8 8 0 0 1 7.6 10.4l-1.9 6.2a4 4 0 0 1-6.9 1.3L29 32H19l-2.8 3.9' +
-          'a4 4 0 0 1-6.9-1.3l-1.9-6.2A8 8 0 0 1 15 18z" fill="#fff"/>' +
-          '<path d="M16 22v6M13 25h6" stroke="#478cbf" stroke-width="2.6" ' +
-    'stroke-linecap="round"/>' +
-          '<circle cx="31" cy="23.5" r="1.9" fill="#478cbf"/>' +
-          '<circle cx="34.5" cy="27.5" r="1.9" fill="#478cbf"/>',
+        '<rect x="10" y="12" width="28" height="24" rx="4" ' + stroke + ' stroke="#fff" ' +
+          'stroke-width="2.6"/>' +
+          '<path d="M10 19h28" stroke="#fff" stroke-width="2.6"/>' +
+          '<circle cx="14" cy="15.5" r="1.2" fill="#fff"/>' +
+          '<circle cx="17.6" cy="15.5" r="1.2" fill="#fff"/>' +
+          '<circle cx="21.2" cy="15.5" r="1.2" fill="#fff"/>' +
+          '<path d="M21 23.5l-4 4 4 4M27 23.5l4 4-4 4M25.5 22.5l-3 10" ' + stroke + ' ' +
+          'stroke="#fff" stroke-width="2.4"/>',
       );
     case "contact":
       return tile(

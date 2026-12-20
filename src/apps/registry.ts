@@ -1,7 +1,7 @@
 import aboutHtml from "../../content/about.html?raw";
 import arcessaHtml from "../../content/arcessa.html?raw";
 import demiarchHtml from "../../content/demiarch.html?raw";
-import gamesHtml from "../../content/games.html?raw";
+import softwareHtml from "../../content/software.html?raw";
 import type { AppDefinition } from "../desktop/types";
 
 // ─── Apps ────────────────────────────────────────────────────────────────────────────────────
@@ -55,13 +55,13 @@ export const apps: AppDefinition[] = [
     mount: content(demiarchHtml),
   },
   {
-    id: "games",
-    name: "Games",
+    id: "software",
+    name: "Software",
     description: "Godot 4, in development",
-    icon: "games",
-    keywords: ["godot", "games", "gdscript"],
+    icon: "software",
+    keywords: ["godot", "software", "games", "gdscript"],
     singleInstance: true,
-    mount: content(gamesHtml),
+    mount: content(softwareHtml),
   },
   {
     id: "plugins",

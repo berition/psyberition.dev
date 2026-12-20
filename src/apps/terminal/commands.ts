@@ -308,6 +308,7 @@ define({
       "about",
       "arcessa",
       "demiarch",
+      "software",
       "games",
       "plugins",
       "settings",
@@ -734,7 +735,8 @@ for (const [name, app] of [
   ["about", "about"],
   ["contact", "contact"],
   ["arcessa", "arcessa"],
-  ["games", "games"],
+  ["software", "software"],
+  ["games", "software"],
   ["settings", "settings"],
   ["wallpaper", "wallpapers"],
 ] as const) {

@@ -26,7 +26,7 @@ const defaultTiles: Tile[] = [
   { id: "arcessa", name: "Arcessa", icon: "arcessa" },
   { id: "demiarch", name: "demiArch", icon: "demiarch" },
   { id: "terminal", name: "Terminal", icon: "terminal" },
-  { id: "games", name: "Games", icon: "games" },
+  { id: "software", name: "Software", icon: "software" },
   { id: "contact", name: "Contact", icon: "contact" },
   { id: "wallpapers", name: "Wallpaper", icon: "wallpapers" },
 ];
@@ -55,7 +55,7 @@ const iconBackgrounds: Record<string, string> = {
   arcessa: "#b3c5ff",
   demiarch: "#111111",
   terminal: "#1b1b26",
-  games: "#478cbf",
+  software: "#478cbf",
   contact: "var(--tertiary)",
   wallpapers: "var(--secondary-container)",
 };

@@ -3,13 +3,14 @@ import { element, enhanceCopyBlocks } from "../shared/dom";
 import { hydrateReleaseLines } from "../shared/github";
 
 // ─── Content windows ─────────────────────────────────────────────────────────────────────────
-// About, Arcessa, demiArch and Games show the same HTML the static pages are built from.
+// About, Arcessa, demiArch and Software show the same HTML the static pages are built from.
 
 const internalRoutes: Record<string, string> = {
   "/arcessa/": "arcessa",
   "/demiarch/": "demiarch",
   "/#about": "about",
-  "/#games": "games",
+  "/#software": "software",
+  "/#games": "software",
   "/#contact": "contact",
   "/#arcessa": "arcessa",
   "/#demiarch": "demiarch",

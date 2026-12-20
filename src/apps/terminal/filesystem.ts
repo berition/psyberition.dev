@@ -93,9 +93,9 @@ Email    dev@berition.com
 Questions, feedback or collaboration: open an issue on the relevant repository, or email me.
 `;
 
-const gamesReadme = `# games
+const softwareReadme = `# software
 
-When the game I want doesn't exist, I create it myself.
+When the software I want doesn't exist, I create it myself.
 Built in Godot 4 with GDScript, and in development. Nothing public yet.
 `;
 
@@ -120,9 +120,9 @@ export class VirtualFileSystem {
     const projects = this.makeDirectories(`${homePath}/projects`);
     this.addTree(projects, "demiArch", demiarchTree);
     this.addTree(projects, "arcessa-launcher", arcessaTree);
-    this.makeDirectories(`${homePath}/projects/games`).children.set(
+    this.makeDirectories(`${homePath}/projects/software`).children.set(
       "README.md",
-      textFile("README.md", gamesReadme),
+      textFile("README.md", softwareReadme),
     );
 
     const configs: [string, string, string][] = [

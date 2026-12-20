@@ -8,7 +8,8 @@ const hashRoutes: Record<string, string> = {
   "#about": "about",
   "#arcessa": "arcessa",
   "#demiarch": "demiarch",
-  "#games": "games",
+  "#software": "software",
+  "#games": "software",
   "#contact": "contact",
 };
 const deepLink = document.body.dataset.deepLink || hashRoutes[location.hash] || "";

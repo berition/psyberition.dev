@@ -18,7 +18,7 @@
 ## What's on the page
 
 The page is plain, crawlable HTML first, with About, [Arcessa Launcher][arcessa-page],
-[demiArch][demiarch-page], Games and Contact. With JavaScript on, it boots one of two
+[demiArch][demiarch-page], Software and Contact. With JavaScript on, it boots one of two
 recreations over that page, picked by screen width: viewports wider than 800px get the
 desktop, narrower ones get the phone.
 
