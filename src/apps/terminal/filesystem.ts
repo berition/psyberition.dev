@@ -100,6 +100,8 @@ When the software I want doesn't exist, I create it myself.
 
   demiArch          my own Arch-based Linux distro (projects/demiArch)
   Arcessa Launcher  my own Android launcher (projects/arcessa-launcher)
+  Steam Launch Commander
+                    a standalone Steam launch wrapper, CLI, and optional settings panel for Linux
   more software     additional software is in development
 `;
 
