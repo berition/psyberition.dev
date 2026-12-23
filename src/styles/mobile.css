@@ -81,8 +81,9 @@
   min-height: 0;
   padding: 4px 2px;
   border: 0;
-  background: var(--surface-container);
-  color: var(--on-surface);
+  /* Adaptive cards: the icon's own background fills the card. */
+  background: var(--tile, var(--surface-container));
+  color: var(--tile-label, var(--on-surface));
   font: 500 11px var(--sans);
   cursor: var(--cursor-pointer, pointer);
   transition:
@@ -106,6 +107,13 @@
   display: grid;
   place-items: center;
 }
+/* Adaptive cards: the icon's own background becomes the card, so only its glyph is drawn. */
+.arcessa-tile-icon .app-icon > rect:first-child,
+.arcessa-tile-icon .app-icon > circle:first-child,
+.arcessa-favorite-icon .app-icon > rect:first-child,
+.arcessa-favorite-icon .app-icon > circle:first-child {
+  display: none;
+}
 .arcessa-tile-icon .app-icon {
   width: 40px;
   height: 40px;
@@ -128,24 +136,25 @@
   outline-offset: 2px;
 }
 
-/* Favorites dock: one 64dp row of equal-width, icons-only cards, 6dp gap. */
+/* Favorites dock: one 64dp row of 5 equal card slots, 6dp gap; empty slots stay empty. */
 .arcessa-favorites {
   flex: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
   gap: 6px;
   height: 64px;
   margin-top: 6px;
   padding: 0 3px;
 }
 .arcessa-favorite {
-  flex: 1 1 0;
   min-width: 0;
   display: grid;
   place-items: center;
   padding: 0;
   border: 0;
-  background: var(--surface-container);
-  color: var(--on-surface);
+  background: var(--tile, var(--surface-container));
+  color: var(--tile-label, var(--on-surface));
   cursor: var(--cursor-pointer, pointer);
   transition: transform 0.25s var(--ease-out-quint);
   -webkit-tap-highlight-color: transparent;
@@ -175,7 +184,7 @@
 .arcessa-search {
   flex: 1;
   min-width: 0;
-  height: 64px;
+  height: 52px;
   padding: 0 22px;
   /* Grouped with the drawer button: large outside, small where the two face each other. */
   border-radius: 20px 6px 6px 20px;
@@ -190,8 +199,8 @@
 }
 .arcessa-drawer-button {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
   border: 0;
@@ -211,7 +220,7 @@
   left: 0;
   right: 0;
   top: calc(env(safe-area-inset-top) + 34px);
-  bottom: calc(env(safe-area-inset-bottom) + 12px + 64px + 14px);
+  bottom: calc(env(safe-area-inset-bottom) + 12px + 52px + 14px);
   z-index: 2;
   display: flex;
   flex-direction: column;

@@ -5,6 +5,7 @@ import { element } from "../shared/dom";
 import { cssCurves, reducedMotion } from "../shared/motion";
 import { preferences, updatePreferences } from "../shared/preferences";
 import { applyViewHintPreference, createViewHint } from "../shared/view-hint";
+import { onPaletteChange } from "../theme/palette";
 import { activeWallpaper, onWallpaperChange, restoreWallpaper } from "../theme/wallpapers";
 import "../styles/mobile.css";
 
@@ -13,8 +14,8 @@ import "../styles/mobile.css";
 // a 4 by 5 grid filled from the bottom row (slot 0 at the bottom right, the thumb side), a
 // favorites dock, a search bar within thumb reach and a round drawer button beside it. The
 // site's
-// sections stand in for apps. Cards use Arcessa's "For you" surface: wallpaper-derived
-// surfaceContainer with onSurface text and no border.
+// sections stand in for apps. Cards use the old mockup's adaptive colors: each card is filled
+// with its own icon's background, and only the glyph is drawn on it.
 
 interface Tile {
   id: string;
@@ -22,17 +23,18 @@ interface Tile {
   icon: IconName;
 }
 
+// The home grid, filled from the bottom right: Arcessa, demiArch and Terminal.
 const homeDefaults: Tile[] = [
-  { id: "about", name: "About PSYberition", icon: "about" },
-  { id: "terminal", name: "Terminal", icon: "terminal" },
-  { id: "software", name: "Software", icon: "software" },
-  { id: "contact", name: "Contact", icon: "contact" },
-];
-
-// The favorites dock: Arcessa and demiArch, icons only.
-const dockDefaults: Tile[] = [
   { id: "arcessa", name: "Arcessa", icon: "arcessa" },
   { id: "demiarch", name: "demiArch", icon: "demiarch" },
+  { id: "terminal", name: "Terminal", icon: "terminal" },
+];
+
+// The favorites dock, filled from the thumb side: Software, About and Contact.
+const dockDefaults: Tile[] = [
+  { id: "software", name: "Software", icon: "software" },
+  { id: "about", name: "About PSYberition", icon: "about" },
+  { id: "contact", name: "Contact", icon: "contact" },
 ];
 
 // Reachable from the long-press menu and the drawer, not placed on the home grid.
@@ -109,6 +111,52 @@ interface TileCorners {
   topRight: boolean;
   bottomLeft: boolean;
   bottomRight: boolean;
+}
+
+// ─── Adaptive cards ─────────────────────────────────────────────────────────────────────────
+// Arcessa's "Adaptive" card background fills each app card with its icon's background colour
+// and draws the icon as its glyph alone. The label is near-black or white, whichever has more
+// contrast against that fill. Here each tile takes the background colour of its own icon.
+
+const iconBackgrounds: Record<string, string> = {
+  about: "var(--primary-container)",
+  arcessa: "#b3c5ff",
+  demiarch: "#111111",
+  terminal: "#1b1b26",
+  software: "#478cbf",
+  contact: "var(--tertiary)",
+  wallpapers: "var(--secondary-container)",
+};
+
+const darkCardLabel = "#111111";
+const lightCardLabel = "#ffffff";
+
+function relativeLuminance([red, green, blue]: number[]): number {
+  const linear = (channel: number) => {
+    const scaled = channel / 255;
+    return scaled <= 0.04045 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
+}
+
+function contrastRatio(first: number[], second: number[]): number {
+  const firstLuminance = relativeLuminance(first);
+  const secondLuminance = relativeLuminance(second);
+  const lighter = Math.max(firstLuminance, secondLuminance);
+  const darker = Math.min(firstLuminance, secondLuminance);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+const darkLabelRgb = [17, 17, 17];
+const lightLabelRgb = [255, 255, 255];
+
+/** Picks the label colour for a card fill, given the fill as a computed "rgb(...)" string. */
+function labelColorOn(computedFill: string): string {
+  const fill = (computedFill.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+  if (fill.length < 3) return lightCardLabel;
+  return contrastRatio(darkLabelRgb, fill) >= contrastRatio(lightLabelRgb, fill)
+    ? darkCardLabel
+    : lightCardLabel;
 }
 
 function cardCorners(
@@ -424,6 +472,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
         button.style.gridRow = String(row + 1);
         button.style.gridColumn = String(column + 1);
         button.style.borderRadius = cornerRadius(corners[index]);
+        button.style.setProperty("--tile", iconBackgrounds[tile.icon] ?? "var(--primary)");
         button.addEventListener("click", () => {
           if (!button.classList.contains("was-dragged")) open(tile.id);
         });
@@ -432,6 +481,9 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
       }),
     );
   };
+
+  // Arcessa's default dock on a phone: one row of 5 card slots.
+  const dockSlots = 5;
 
   const renderDock = () => {
     favorites.replaceChildren(
@@ -452,8 +504,12 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
             }),
           ],
         });
+        // Slot 0 is the thumb corner (right by default), so later favorites sit to its left.
+        button.style.gridRow = "1";
+        button.style.setProperty("--tile", iconBackgrounds[tile.icon] ?? "var(--primary)");
+        button.style.gridColumn = String(dockSlots - index);
         button.style.borderRadius = cornerRadius(
-          cardCorners(false, false, index > 0, index < dockTiles.length - 1),
+          cardCorners(false, false, index < dockTiles.length - 1, index > 0),
         );
         button.addEventListener("click", () => {
           if (!button.classList.contains("was-dragged")) open(tile.id);
@@ -464,9 +520,18 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
     );
   };
 
+  // Labels and glyphs follow each adaptive fill; read the fills once the cards are in the page.
+  const paintCardLabels = () => {
+    for (const card of home.querySelectorAll<HTMLElement>(".arcessa-tile, .arcessa-favorite")) {
+      const label = labelColorOn(getComputedStyle(card).backgroundColor);
+      card.style.setProperty("--tile-label", label);
+    }
+  };
+
   const render = () => {
     renderHome();
     renderDock();
+    paintCardLabels();
   };
 
   const wireDrag = (button: HTMLElement, tile: Tile, group: Tile[]) => {
@@ -761,5 +826,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
 
   render();
   renderHistory();
+  // Wallpaper changes recolor the palette, which can change adaptive fills and their labels.
+  onPaletteChange(() => paintCardLabels());
   if (deepLink) open(deepLink);
 }
