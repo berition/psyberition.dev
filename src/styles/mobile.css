@@ -1,6 +1,6 @@
 @import "./apps.css";
 
-/* ─── Arcessa-style home screen (phones) ─────────────────────────────────────────────────── */
+/* ─── Arcessa Grid home (phones) ─────────────────────────────────────────────────────────── */
 
 .os-root {
   position: fixed;
@@ -17,22 +17,13 @@
   overflow: hidden;
   background: #06050b;
 }
-/* The default wallpaper is landscape, so "cover" on a portrait phone zooms into the dA logo
-   and the tiles hide its lower half. Show a crop of the logo region instead, centered in the
-   free space between the status bar and the tiles (the tile stack always ends 400px above the
-   bottom). Its size follows the width, but is capped by that free space on short screens.
-   A soft mask fades the crop's edges and faint glow into the page background. */
+/* The chosen wallpaper covers the whole phone behind the home screen. */
 .phone::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: calc(50% - 183px + env(safe-area-inset-top) / 2);
-  height: min(92vw, 100% - 458px - env(safe-area-inset-top));
-  aspect-ratio: 513 / 529;
-  background: url("/wallpapers/demiarch-logo-portrait.webp") center / 100% 100% no-repeat;
-  transform: translate(-50%, -50%);
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  inset: 0;
+  background: var(--phone-wallpaper, url("/wallpapers/demiarch-default.webp")) center / cover
+    no-repeat;
   pointer-events: none;
 }
 .phone-home,
@@ -45,7 +36,9 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 14px);
+  /* 12dp side margins; the search bar sits 12dp above the bottom inset. */
+  padding: env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 12px);
+  touch-action: none;
 }
 .phone-status {
   display: flex;
@@ -65,31 +58,33 @@
   width: 70px;
   height: 16px;
 }
+
+/* Grid home: 4 columns by 5 rows, 3dp inset, 6dp gap. Slots fill from the bottom right. */
 .arcessa-grid {
+  position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-content: end;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, minmax(0, 1fr));
   gap: 6px;
-  padding: 12px 2px;
-  overflow-y: auto;
-  touch-action: pan-y;
+  padding: 3px;
+  min-height: 0;
 }
 .arcessa-tile {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  height: 70px;
-  padding: 0 20px;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 2px;
   border: 0;
-  border-radius: 18px;
-  text-align: left;
-  background: var(--tile, var(--primary));
-  color: var(--tile-label, var(--surface));
-  font: 600 15.5px var(--sans);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font: 500 11px var(--sans);
   cursor: var(--cursor-pointer, pointer);
-  box-shadow: none;
   transition:
     transform 0.25s var(--ease-out-quint),
     opacity 0.2s,
@@ -99,93 +94,209 @@
   -webkit-user-select: none;
   touch-action: manipulation;
 }
-.arcessa-tile:active {
+.arcessa-tile:active,
+.arcessa-favorite:active,
+.arcessa-list-card:active {
   transform: scale(0.97);
-}
-.arcessa-tile.wide {
-  grid-column: 1 / -1;
-  height: 84px;
-  border-radius: 22px;
-}
-.arcessa-tile.mirrored {
-  flex-direction: row-reverse;
-  text-align: right;
-}
-/* Adaptive cards: the icon's own background becomes the card, so only its glyph is drawn. */
-.arcessa-tile-icon .app-icon > rect:first-child,
-.arcessa-tile-icon .app-icon > circle:first-child {
-  display: none;
 }
 .arcessa-tile-icon {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
 }
 .arcessa-tile-icon .app-icon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
 }
 .arcessa-tile-label {
-  flex: 1;
-  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.2;
 }
-.arcessa-tile.dimmed {
-  opacity: 0.3;
-}
-.arcessa-tile.lifted {
+.arcessa-tile.lifted,
+.arcessa-favorite.lifted {
   z-index: 3;
   transition: none;
   box-shadow: 0 18px 36px -6px rgb(0 0 0 / 0.7);
 }
-.arcessa-tile.drop-target {
-  outline: 3px dashed #fff;
+.drop-target {
+  outline: 3px dashed var(--primary);
   outline-offset: 2px;
 }
+
+/* Favorites dock: one 64dp row of equal-width, icons-only cards, 6dp gap. */
+.arcessa-favorites {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  height: 64px;
+  margin-top: 6px;
+  padding: 0 3px;
+}
+.arcessa-favorite {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  cursor: var(--cursor-pointer, pointer);
+  transition: transform 0.25s var(--ease-out-quint);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.arcessa-favorite-icon,
+.arcessa-favorite-icon .app-icon {
+  width: 44px;
+  height: 44px;
+}
+
+/* 14dp gap above the search bar, where page dots would sit when there is more than one page. */
+.arcessa-dots-gap {
+  flex: none;
+  height: 14px;
+}
+
 .arcessa-dock {
+  flex: none;
   display: flex;
   gap: 6px;
   align-items: center;
-  padding: 0 2px;
+  padding: 0 3px;
 }
 .arcessa-search {
   flex: 1;
-  height: 56px;
+  min-width: 0;
+  height: 64px;
   padding: 0 22px;
   /* Grouped with the drawer button: large outside, small where the two face each other. */
   border-radius: 20px 6px 6px 20px;
   border: 0;
   outline: 0;
-  background: color-mix(in srgb, var(--surface-container) 84%, transparent);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  background: var(--surface-container);
   color: var(--on-surface);
   font: 16px var(--sans);
-  backdrop-filter: blur(12px);
 }
 .arcessa-search::placeholder {
   color: var(--on-surface-variant);
 }
 .arcessa-drawer-button {
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: 6px 20px 20px 6px;
   cursor: var(--cursor-pointer, pointer);
-  background: color-mix(in srgb, var(--surface-container) 84%, transparent);
+  background: var(--surface-container);
   color: var(--on-surface);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
 }
 .arcessa-drawer-button svg {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
 }
+
+/* History and search results cover the home grid and favorites until dismissed. */
+.arcessa-history {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(env(safe-area-inset-top) + 34px);
+  bottom: calc(env(safe-area-inset-bottom) + 12px + 64px + 14px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(10px);
+  animation: sheet-fade 0.2s linear;
+}
+.arcessa-history[hidden] {
+  display: none;
+}
+.arcessa-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.arcessa-list > [role="listitem"] {
+  display: flex;
+  min-width: 0;
+}
+.arcessa-list-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 64px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font: 500 14px var(--sans);
+  text-align: left;
+  cursor: var(--cursor-pointer, pointer);
+  transition: transform 0.25s var(--ease-out-quint);
+}
+.arcessa-list-icon,
+.arcessa-list-icon .app-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.arcessa-list-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arcessa-history-empty {
+  margin: 0 20px 24px;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Long-press menu on empty home space. */
+.arcessa-menu {
+  position: absolute;
+  z-index: 7;
+  min-width: 160px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  box-shadow: 0 8px 24px -6px rgb(0 0 0 / 0.6);
+}
+.arcessa-menu-item {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: 500 15px var(--sans);
+  text-align: left;
+  cursor: var(--cursor-pointer, pointer);
+}
+.arcessa-menu-item:active,
+.arcessa-menu-item:focus-visible {
+  background: var(--surface-container-highest);
+}
+
 .arcessa-drawer {
   position: absolute;
   inset: 0;
@@ -343,6 +454,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .arcessa-tile,
+  .arcessa-favorite,
   .phone-toast {
     transition: none;
   }
