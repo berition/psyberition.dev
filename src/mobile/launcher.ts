@@ -9,26 +9,33 @@ import { onPaletteChange } from "../theme/palette";
 import { activeWallpaper, onWallpaperChange, restoreWallpaper } from "../theme/wallpapers";
 import "../styles/mobile.css";
 
-// ─── Arcessa Grid home ──────────────────────────────────────────────────────────────────────
-// On phones the desktop becomes PSY's own launcher, laid out like Arcessa's default Grid home:
-// a 4 by 5 grid filled from the bottom row (slot 0 at the bottom right, the thumb side), a
-// favorites dock, a search bar within thumb reach and a round drawer button beside it. The
-// site's
-// sections stand in for apps. Cards use the old mockup's adaptive colors: each card is filled
-// with its own icon's background, and only the glyph is drawn on it.
+// ─── Arcessa Minimal home ──────────────────────────────────────────────────────────────────
+// On phones the desktop becomes PSY's own launcher, laid out like Arcessa's Minimal home: the
+// area above the dock stays empty except for a small history handle, with a favorites dock, a
+// search bar within thumb reach and a round drawer button beside it. Swiping up or focusing
+// search opens the history, which shows the site's sections in the old mockup's two-column
+// layout of wide adaptive color cards: each card is filled with its own icon's background, and
+// only the glyph is drawn on it.
 
 interface Tile {
   id: string;
   name: string;
   icon: IconName;
+  wide?: boolean;
 }
 
-// The home grid, filled from the bottom right: Arcessa, demiArch and Terminal.
-const homeDefaults: Tile[] = [
+// The old mockup's two-column layout, used by the history: About across the top, then pairs.
+const historyDefaults: Tile[] = [
+  { id: "about", name: "About PSYberition", icon: "about", wide: true },
   { id: "arcessa", name: "Arcessa", icon: "arcessa" },
   { id: "demiarch", name: "demiArch", icon: "demiarch" },
   { id: "terminal", name: "Terminal", icon: "terminal" },
+  { id: "software", name: "Software", icon: "software" },
+  { id: "contact", name: "Contact", icon: "contact" },
+  { id: "wallpapers", name: "Wallpaper", icon: "wallpapers" },
 ];
+
+const allTiles: Tile[] = historyDefaults;
 
 // The favorites dock, filled from the thumb side: Software, About and Contact.
 const dockDefaults: Tile[] = [
@@ -36,19 +43,6 @@ const dockDefaults: Tile[] = [
   { id: "about", name: "About PSYberition", icon: "about" },
   { id: "contact", name: "Contact", icon: "contact" },
 ];
-
-// Reachable from the long-press menu and the drawer, not placed on the home grid.
-const wallpaperTile: Tile = { id: "wallpapers", name: "Wallpaper", icon: "wallpapers" };
-
-const allTiles: Tile[] = [...homeDefaults, ...dockDefaults, wallpaperTile];
-const tileById = (id: string) => allTiles.find((tile) => tile.id === id);
-
-/** Short names shown under home icons; the full name stays the accessible name. */
-const shortNames: Record<string, string> = { about: "About" };
-const shortName = (tile: Tile) => shortNames[tile.id] ?? tile.name;
-
-const homeColumns = 4;
-const homeRows = 5;
 
 // Android-style status icons drawn as SVG. The Nerd Font glyphs used before are wider than
 // their advance in the subset Maple Mono NF, and Chrome draws them as missing-glyph boxes.
@@ -186,28 +180,42 @@ function cornerRadius(corners: TileCorners): string {
   );
 }
 
-/** Grid position of a slot: slots fill the bottom row first, from the right (thumb side). */
-function slotPosition(slot: number): { row: number; column: number } {
-  return {
-    row: homeRows - 1 - Math.floor(slot / homeColumns),
-    column: homeColumns - 1 - (slot % homeColumns),
-  };
-}
-
-function homeCorners(slots: number[]): TileCorners[] {
-  const occupied = new Set(
-    slots.map((slot) => slotPosition(slot)).map((p) => p.row + ":" + p.column),
-  );
-  return slots.map((slot) => {
-    const { row, column } = slotPosition(slot);
-    const has = (r: number, c: number) => occupied.has(r + ":" + c);
-    return cardCorners(
-      has(row - 1, column),
-      has(row + 1, column),
-      has(row, column - 1),
-      has(row, column + 1),
-    );
+/**
+ * Corners for each history card in display order. The wide card takes a full row of its own;
+ * the others fill two-column rows, and a lone leftover is a full-width row, as in the old
+ * mockup's two-column grid.
+ */
+function groupedCorners(tiles: Tile[]): TileCorners[] {
+  const rows: number[][] = [];
+  let pending: number[] = [];
+  tiles.forEach((tile, index) => {
+    if (tile.wide) {
+      if (pending.length) rows.push(pending);
+      pending = [];
+      rows.push([index]);
+      return;
+    }
+    pending.push(index);
+    if (pending.length === 2) {
+      rows.push(pending);
+      pending = [];
+    }
   });
+  if (pending.length) rows.push(pending);
+
+  const corners: TileCorners[] = [];
+  rows.forEach((row, rowIndex) => {
+    const above = rowIndex > 0;
+    const below = rowIndex < rows.length - 1;
+    if (row.length === 1) {
+      // A full-width card: only its top and bottom edges can meet another row.
+      corners[row[0]] = cardCorners(above, below, false, false);
+      return;
+    }
+    corners[row[0]] = cardCorners(above, below, false, true);
+    corners[row[1]] = cardCorners(above, below, true, false);
+  });
+  return corners;
 }
 
 /** Orders saved items by the stored order; new items keep their default place. */
@@ -227,7 +235,6 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   void restoreWallpaper();
 
   const saved = preferences().launcherOrder;
-  const homeTiles = ordered(homeDefaults, saved);
   const dockTiles = ordered(dockDefaults, saved);
 
   const clock = element("span", { className: "phone-clock" });
@@ -245,9 +252,16 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   updateClock();
   setInterval(updateClock, 15000);
 
+  // Minimal home: the area above the dock is empty but for the small history handle.
   const grid = element("div", {
     className: "arcessa-grid",
-    attributes: { role: "list", "aria-label": "Home" },
+    attributes: { "aria-label": "Home" },
+    children: [
+      element("div", {
+        className: "arcessa-history-handle",
+        attributes: { "aria-hidden": "true" },
+      }),
+    ],
   });
   const favorites = element("div", {
     className: "arcessa-favorites",
@@ -313,8 +327,6 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   // ─── Full-screen views ─────────────────────────────────────────────────────────────────────
 
   let openView: { element: HTMLElement; instance: AppInstance | null } | null = null;
-  // Recently opened sections, newest first, shown as the history.
-  const recent: string[] = [];
 
   const showToast = (request: NotificationRequest) => {
     toast.replaceChildren(
@@ -373,11 +385,6 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   function open(id: string): void {
     hideHistory();
     closeMenu();
-    if (tileById(id)) {
-      const index = recent.indexOf(id);
-      if (index >= 0) recent.splice(index, 1);
-      recent.unshift(id);
-    }
     if (id === "contact") {
       showToast({
         appName: "PSYberition",
@@ -440,50 +447,10 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   // ─── Home grid, favorites dock, with press-hold-drag to rearrange ──────────────────────────
 
   const saveOrder = () =>
-    updatePreferences({ launcherOrder: [...homeTiles, ...dockTiles].map((tile) => tile.id) });
+    updatePreferences({ launcherOrder: dockTiles.map((tile) => tile.id) });
 
-  const renderHome = () => {
-    const slots = homeTiles.map((_, index) => index);
-    const corners = homeCorners(slots);
-    grid.querySelectorAll(".arcessa-cell").forEach((node) => node.remove());
-    grid.append(
-      ...homeTiles.map((tile, index) => {
-        const { row, column } = slotPosition(index);
-        const button = element("button", {
-          className: "arcessa-cell arcessa-tile",
-          attributes: {
-            type: "button",
-            role: "listitem",
-            "data-tile": tile.id,
-            "aria-label": tile.name,
-          },
-          children: [
-            element("span", {
-              className: "arcessa-tile-icon",
-              html: appIcon(tile.icon, "app-icon"),
-            }),
-            element("span", {
-              className: "arcessa-tile-label",
-              text: shortName(tile),
-              attributes: { "aria-hidden": "true" },
-            }),
-          ],
-        });
-        button.style.gridRow = String(row + 1);
-        button.style.gridColumn = String(column + 1);
-        button.style.borderRadius = cornerRadius(corners[index]);
-        button.style.setProperty("--tile", iconBackgrounds[tile.icon] ?? "var(--primary)");
-        button.addEventListener("click", () => {
-          if (!button.classList.contains("was-dragged")) open(tile.id);
-        });
-        wireDrag(button, tile, homeTiles);
-        return button;
-      }),
-    );
-  };
-
-  // Arcessa's default dock on a phone: one row of 5 card slots.
-  const dockSlots = 5;
+  // The dock is sized for its three favorites, which share the row.
+  const dockSlots = dockTiles.length;
 
   const renderDock = () => {
     favorites.replaceChildren(
@@ -522,14 +489,14 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
 
   // Labels and glyphs follow each adaptive fill; read the fills once the cards are in the page.
   const paintCardLabels = () => {
-    for (const card of home.querySelectorAll<HTMLElement>(".arcessa-tile, .arcessa-favorite")) {
+    const cards = phone.querySelectorAll<HTMLElement>(".arcessa-tile, .arcessa-favorite");
+    for (const card of cards) {
       const label = labelColorOn(getComputedStyle(card).backgroundColor);
       card.style.setProperty("--tile-label", label);
     }
   };
 
   const render = () => {
-    renderHome();
     renderDock();
     paintCardLabels();
   };
@@ -604,20 +571,48 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   let historyRevealed = false;
   let searchFocused = false;
 
-  const listCard = (tile: Tile) => {
-    const button = element("button", {
-      className: "arcessa-list-card",
-      attributes: { type: "button", "data-tile": tile.id, "aria-label": tile.name },
-      children: [
-        element("span", {
-          className: "arcessa-list-icon",
-          html: appIcon(tile.icon, "app-icon"),
-        }),
-        element("span", { className: "arcessa-list-label", text: tile.name }),
-      ],
+  // The old mockup's wide adaptive cards, in two columns, with grouped corners.
+  const historyCards = (tiles: Tile[], label: string) => {
+    const tileInRightColumn = (tile: Tile) => {
+      if (tile.wide) {
+        column = 0;
+        return true;
+      }
+      const right = column % 2 === 1;
+      column += 1;
+      return right;
+    };
+    let column = 0;
+    const corners = groupedCorners(tiles);
+    return element("div", {
+      className: "arcessa-list",
+      attributes: { role: "list", "aria-label": label },
+      children: tiles.map((tile, index) => {
+        const button = element("button", {
+          className:
+            "arcessa-tile" +
+            (tile.wide ? " wide" : "") +
+            (tileInRightColumn(tile) ? " mirrored" : ""),
+          attributes: {
+            type: "button",
+            role: "listitem",
+            "data-tile": tile.id,
+            "aria-label": tile.name,
+          },
+          children: [
+            element("span", {
+              className: "arcessa-tile-icon",
+              html: appIcon(tile.icon, "app-icon"),
+            }),
+            element("span", { className: "arcessa-tile-label", text: tile.name }),
+          ],
+        });
+        button.style.borderRadius = cornerRadius(corners[index]);
+        button.style.setProperty("--tile", iconBackgrounds[tile.icon] ?? "var(--primary)");
+        button.addEventListener("click", () => open(tile.id));
+        return button;
+      }),
     });
-    button.addEventListener("click", () => open(tile.id));
-    return button;
   };
 
   const renderHistory = () => {
@@ -627,40 +622,23 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
     home.classList.toggle("history-shown", shown);
     if (!shown) return;
     if (query !== "") {
-      const matches = allTiles.filter(
-        (tile) =>
-          tile.name.toLowerCase().includes(query) ||
-          tile.id.includes(query) ||
-          (findApp(tile.id)?.keywords ?? []).some((word) => word.includes(query)),
-      );
+      const matches = allTiles
+        .filter(
+          (tile) =>
+            tile.name.toLowerCase().includes(query) ||
+            tile.id.includes(query) ||
+            (findApp(tile.id)?.keywords ?? []).some((word) => word.includes(query)),
+        )
+        .map((tile) => ({ ...tile, wide: false }));
       historyPanel.replaceChildren(
         matches.length
-          ? element("div", {
-              className: "arcessa-list",
-              attributes: { role: "list", "aria-label": "Search results" },
-              children: matches.map((tile) =>
-              element("div", { attributes: { role: "listitem" }, children: [listCard(tile)] }),
-              ),
-            })
+          ? historyCards(matches, "Search results")
           : element("p", { className: "arcessa-history-empty", text: "No apps found." }),
       );
-      return;
+    } else {
+      historyPanel.replaceChildren(historyCards(historyDefaults, "History"));
     }
-    const items = recent.map(tileById).filter((tile): tile is Tile => tile !== undefined);
-    historyPanel.replaceChildren(
-      items.length
-        ? element("div", {
-            className: "arcessa-list",
-            attributes: { role: "list", "aria-label": "Recently opened" },
-            children: items.map((tile) =>
-              element("div", { attributes: { role: "listitem" }, children: [listCard(tile)] }),
-            ),
-          })
-        : element("p", {
-            className: "arcessa-history-empty",
-            text: "Nothing launched yet. Sections you open will show up here.",
-          }),
-    );
+    paintCardLabels();
   };
 
   function hideHistory(): void {
@@ -690,7 +668,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
       return;
     }
     if (event.key !== "Enter") return;
-    const first = historyPanel.querySelector<HTMLElement>(".arcessa-list-card");
+    const first = historyPanel.querySelector<HTMLElement>(".arcessa-tile");
     if (first?.dataset.tile) open(first.dataset.tile);
   });
 
@@ -752,7 +730,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
   const isEmptySpace = (target: EventTarget | null) =>
     target instanceof HTMLElement &&
     !target.closest(
-      ".arcessa-tile, .arcessa-favorite, .arcessa-dock, .arcessa-menu, .arcessa-list-card",
+      ".arcessa-tile, .arcessa-favorite, .arcessa-dock, .arcessa-menu, .arcessa-history-handle",
     ) &&
     (target === grid || target === home || target === historyPanel || grid.contains(target));
 

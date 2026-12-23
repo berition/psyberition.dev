@@ -1,6 +1,6 @@
 @import "./apps.css";
 
-/* ─── Arcessa Grid home (phones) ─────────────────────────────────────────────────────────── */
+/* ─── Arcessa Minimal home (phones) ────────────────────────────────────────────────────────── */
 
 .os-root {
   position: fixed;
@@ -59,32 +59,41 @@
   height: 16px;
 }
 
-/* Grid home: 4 columns by 5 rows, 3dp inset, 6dp gap. Slots fill from the bottom right. */
+/* Minimal home: the area above the dock is empty but for the small history handle. */
 .arcessa-grid {
   position: relative;
   flex: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  padding: 3px;
   min-height: 0;
 }
+/* A quiet handle just above the dock: there is something up here. */
+.arcessa-history-handle {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.4);
+  transform: translateX(-50%);
+}
+.history-shown .arcessa-history-handle {
+  visibility: hidden;
+}
+/* History cards: the old mockup's wide adaptive cards, icon and label side by side. */
 .arcessa-tile {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
+  gap: 14px;
   min-width: 0;
-  min-height: 0;
-  padding: 4px 2px;
+  height: 70px;
+  padding: 0 20px;
   border: 0;
+  text-align: left;
   /* Adaptive cards: the icon's own background fills the card. */
   background: var(--tile, var(--surface-container));
   color: var(--tile-label, var(--on-surface));
-  font: 500 11px var(--sans);
+  font: 600 15.5px var(--sans);
   cursor: var(--cursor-pointer, pointer);
   transition:
     transform 0.25s var(--ease-out-quint),
@@ -96,14 +105,13 @@
   touch-action: manipulation;
 }
 .arcessa-tile:active,
-.arcessa-favorite:active,
-.arcessa-list-card:active {
+.arcessa-favorite:active {
   transform: scale(0.97);
 }
 .arcessa-tile-icon {
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
 }
@@ -115,11 +123,20 @@
   display: none;
 }
 .arcessa-tile-icon .app-icon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+}
+.arcessa-tile.wide {
+  grid-column: 1 / -1;
+  height: 84px;
+}
+.arcessa-tile.mirrored {
+  flex-direction: row-reverse;
+  text-align: right;
 }
 .arcessa-tile-label {
-  max-width: 100%;
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -136,11 +153,11 @@
   outline-offset: 2px;
 }
 
-/* Favorites dock: one 64dp row of 5 equal card slots, 6dp gap; empty slots stay empty. */
+/* Favorites dock: one 64dp row sized for its 3 favorites, which share the row; 6dp gap. */
 .arcessa-favorites {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
   gap: 6px;
   height: 64px;
@@ -214,7 +231,7 @@
   height: 26px;
 }
 
-/* History and search results cover the home grid and favorites until dismissed. */
+/* History and search results cover the empty home and the dock until dismissed. */
 .arcessa-history {
   position: absolute;
   left: 0;
@@ -234,42 +251,13 @@
 .arcessa-history[hidden] {
   display: none;
 }
+/* The old mockup's two-column layout, stacked up from the bottom. */
 .arcessa-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-content: end;
   gap: 6px;
-}
-.arcessa-list > [role="listitem"] {
-  display: flex;
-  min-width: 0;
-}
-.arcessa-list-card {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  height: 64px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 20px;
-  background: var(--surface-container);
-  color: var(--on-surface);
-  font: 500 14px var(--sans);
-  text-align: left;
-  cursor: var(--cursor-pointer, pointer);
-  transition: transform 0.25s var(--ease-out-quint);
-}
-.arcessa-list-icon,
-.arcessa-list-icon .app-icon {
-  flex: none;
-  width: 40px;
-  height: 40px;
-}
-.arcessa-list-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 0 2px;
 }
 .arcessa-history-empty {
   margin: 0 20px 24px;
