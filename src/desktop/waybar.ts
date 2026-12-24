@@ -4,15 +4,16 @@ import { element } from "../shared/dom";
 import type { Compositor } from "./compositor";
 
 // ─── Waybar ──────────────────────────────────────────────────────────────────────────────────
-// Six separate floating panels, each sized to its contents, in both modes:
-//   top left      the focused window's name
+// The bars follow demiArch's current Waybar (staging core/desktops/shared/waybar), in both modes:
+//   top left      the dA settings button, then the focused window's title
 //   top center    time and date
 //   top right     power menu
 //   bottom left   app menu (the dA Apps button that opens rofi)
-//   bottom center desktops (workspaces 1 to 5) and the taskbar
-//   bottom right  system tray and status
-// The pill style is demiArch's standard-desktop waybar: surface at 0.88, 2px primary border at
-// 0.35, radius 10. Glyphs are Maple Mono NF's Nerd Font icons, as in waybar.jsonc.
+//   bottom center workspaces 1 to 5, each its own outer pill holding its open windows as cards,
+//                 or its number card when it is empty; the active one pops up 4px
+//   bottom right  mode button and status, as separate gradient cards
+// The outer pills sit flush against the screen edges, with square corners where they touch an
+// edge. Glyphs are Maple Mono NF's Nerd Font icons, as in demiArch's config.jsonc.
 
 export interface WaybarActions {
   openLauncher(): void;
@@ -33,7 +34,7 @@ const glyph = {
   updates: "\uf021",
   tiling: "\uf00a",
   floating: "\uf2d0",
-  palette: "\uf1de",
+  gear: "\uf013",
   arch: "\uf303",
 };
 
@@ -51,7 +52,6 @@ export class Waybar {
   private readonly workspaces: HTMLElement;
   private readonly windowTitle: HTMLElement;
   private readonly clocks: HTMLElement[] = [];
-  private readonly taskbar: HTMLElement;
   private readonly bells: HTMLButtonElement[] = [];
   private readonly modeButtons: HTMLButtonElement[] = [];
 
@@ -68,10 +68,6 @@ export class Waybar {
       className: "waybar-window",
       attributes: { "aria-live": "off" },
     });
-    this.taskbar = element("div", {
-      className: "waybar-taskbar",
-      attributes: { role: "group", "aria-label": "Open windows" },
-    });
 
     const launcher = (className: string) => {
       const button = moduleButton(className, "", "All your programs (Alt+D)");
@@ -85,24 +81,30 @@ export class Waybar {
       return time;
     };
     const status = () => {
-      const bell = moduleButton("waybar-notifications", glyph.bell, "Notifications");
-      bell.addEventListener("click", () => this.actions.toggleNotifications());
-      this.bells.push(bell);
-      const mode = moduleButton("waybar-tray-item", glyph.tiling, "Switch desktop");
+      // demiArch's bottom right order: tray, mode, updates, volume, network, bluetooth,
+      // notifications. The site has no tray icons, and Waybar hides an empty tray, so the tray
+      // is left out and the mode button is the first card.
+      const mode = moduleButton("waybar-mode", glyph.tiling, "Switch desktop");
       mode.addEventListener("click", () => this.actions.toggleMode());
       this.modeButtons.push(mode);
       const updates = moduleButton(
         "waybar-updates",
-        `${glyph.updates} 0`,
+        glyph.updates + " 0",
         "demiarch update: nothing waiting",
       );
       updates.addEventListener("click", () => this.actions.openApp("terminal:demiarch update"));
+      const bell = moduleButton("waybar-notifications", glyph.bell, "Notifications");
+      bell.addEventListener("click", () => this.actions.toggleNotifications());
+      this.bells.push(bell);
       return [
-        element("div", { className: "waybar-tray", children: [mode] }),
+        mode,
         updates,
-        element("span", { className: "waybar-module", text: `${glyph.volume} 64%` }),
-        element("span", { className: "waybar-module", text: `${glyph.wired} Wired` }),
-        element("span", { className: "waybar-module", text: `${glyph.bluetooth} On` }),
+        element("span", { className: "waybar-module waybar-volume", text: glyph.volume + " 64%" }),
+        element("span", { className: "waybar-module waybar-network", text: glyph.wired + " Wired" }),
+        element("span", {
+          className: "waybar-module waybar-bluetooth",
+          text: glyph.bluetooth + " On",
+        }),
         bell,
       ];
     };
@@ -118,7 +120,7 @@ export class Waybar {
 
     // Settings (the sliders icon that used to sit in the tray) lives in the top-left panel,
     // so that panel always shows something, even when no window is focused.
-    const settings = moduleButton("waybar-settings", glyph.palette, "Settings");
+    const settings = moduleButton("waybar-settings", glyph.gear + "  dA", "demiArch settings");
     settings.addEventListener("click", () => this.actions.openApp("settings"));
 
     const panel = (name: string, children: (HTMLElement | null)[]) =>
@@ -137,7 +139,8 @@ export class Waybar {
       attributes: { "aria-label": "Bottom panels" },
       children: [
         panel("apps", [launcher("waybar-start")]),
-        panel("desktops", [this.workspaces, this.taskbar]),
+        // Bottom center (#84): the group is transparent, and each workspace is its own pill.
+        panel("desktops", [this.workspaces]),
         panel("tray", status()),
       ],
     });
@@ -172,30 +175,32 @@ export class Waybar {
       bell.classList.toggle("has-notifications", count > 0);
     }
 
+    // Each workspace is its own outer pill: its number card (only while it is empty, #88) and
+    // one card per open window of that workspace (#84).
+    const windows = [...compositor.windows.values()].filter((window) => !window.closing);
+    const focused = compositor.focusedWindow();
     const buttons: HTMLElement[] = [];
     for (let workspace = 1; workspace <= 5; workspace += 1) {
-      const button = element("button", {
+      const active = workspace === compositor.activeWorkspace;
+      const pill = element("div", {
         className: "waybar-workspace",
+        attributes: { role: "group", "aria-label": "Workspace " + workspace },
+      });
+      const label = element("button", {
+        className: "waybar-workspace-label",
         text: String(workspace),
         attributes: {
           type: "button",
-          "aria-label": `Workspace ${workspace}`,
-          "aria-current": String(workspace === compositor.activeWorkspace),
+          "aria-label": "Workspace " + workspace,
+          "aria-current": String(active),
         },
       });
-      button.classList.toggle("active", workspace === compositor.activeWorkspace);
-      button.classList.toggle("empty", !compositor.workspaceHasWindows(workspace));
-      button.addEventListener("click", () => compositor.switchWorkspace(workspace));
-      buttons.push(button);
-    }
-    this.workspaces.replaceChildren(...buttons);
-    const focused = compositor.focusedWindow();
-    const title = focused?.title ?? "";
-    this.windowTitle.textContent = title.length > 60 ? `${title.slice(0, 59)}\u2026` : title;
-
-    const tasks = [...compositor.windows.values()]
-      .filter((window) => !window.closing && window.workspace === compositor.activeWorkspace)
-      .map((window) => {
+      label.addEventListener("click", () => compositor.switchWorkspace(workspace));
+      pill.append(label);
+      const open = windows.filter((window) => window.workspace === workspace);
+      pill.classList.toggle("active", active);
+      pill.classList.toggle("empty", open.length === 0);
+      for (const window of open) {
         const task = element("button", {
           className: "waybar-task",
           attributes: { type: "button", title: window.title, "aria-label": window.title },
@@ -205,15 +210,21 @@ export class Waybar {
         task.classList.toggle("active", focused?.id === window.id && !window.minimized);
         task.classList.toggle("minimized", window.minimized);
         task.addEventListener("click", () => {
-          if (focused?.id === window.id && !window.minimized) compositor.minimize(window.id);
-          else compositor.focus(window.id, "click");
+          if (focused?.id === window.id && !window.minimized && active) {
+            compositor.minimize(window.id);
+          } else {
+            compositor.focus(window.id, "click");
+          }
         });
         task.addEventListener("auxclick", (event) => {
           if (event.button === 1) compositor.close(window.id);
         });
-        return task;
-      });
-    this.taskbar.replaceChildren(...tasks);
-    this.taskbar.classList.toggle("empty", tasks.length === 0);
+        pill.append(task);
+      }
+      buttons.push(pill);
+    }
+    this.workspaces.replaceChildren(...buttons);
+    const title = focused?.title ?? "";
+    this.windowTitle.textContent = title.length > 60 ? title.slice(0, 59) + "\u2026" : title;
   }
 }

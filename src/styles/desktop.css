@@ -451,33 +451,47 @@ body.window-dragging * {
 }
 
 /* ─── Waybar ─────────────────────────────────────────────────────────────────────────────── */
+/* Translated from demiArch staging core/desktops/shared/waybar/style.css (GTK CSS).
+   @define-color names map to the site's palette variables, and alpha(c, a) becomes
+   color-mix(in srgb, c a%, transparent). Waybar nodes map to site classes:
+     window#waybar.demiarch-top/-bottom .modules-*  -> .panel-*
+     #custom-settings -> .waybar-settings      #custom-window-title -> .waybar-window
+     #clock -> .waybar-clock                   #custom-power -> .waybar-power
+     #custom-start -> .waybar-start            #workspaces -> .waybar-workspaces
+     #workspaces button -> .waybar-workspace   #workspaces .workspace-label -> .waybar-workspace-label
+     #workspaces .taskbar-window -> .waybar-task
+     #custom-mode -> .waybar-mode              #custom-updates -> .waybar-updates
+     #pulseaudio -> .waybar-volume             #network -> .waybar-network
+     #bluetooth -> .waybar-bluetooth           #custom-notifications -> .waybar-notifications
+   GTK draws borders inside the allocation; the site uses border-box, so the same numbers hold. */
 
 .waybar {
   position: absolute;
-  left: 12px;
-  right: 12px;
+  /* demiArch config.jsonc: both bars 44px tall with no margins, flush with the screen edges. */
+  left: 0;
+  right: 0;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 8px;
-  height: 38px;
-  font: 14px var(--mono);
+  gap: 0;
+  height: 44px;
+  font: italic 14px var(--mono);
   transition:
     transform 0.4s var(--ease-out-quint),
     opacity 0.3s linear;
 }
 .waybar-top {
-  top: 8px;
+  top: 0;
 }
 .waybar-bottom {
-  bottom: 8px;
+  bottom: 0;
 }
-/* Each panel is a separate floating pill, sized to its contents (demiArch's standard-desktop
-   waybar style: surface at 0.88, 2px primary border at 0.35, radius 10). */
+/* Six separate floating pills. Each modules group gets the pill's background and border. */
 .waybar-panel {
-  height: 38px;
-  padding: 0 4px;
-  border-radius: 10px;
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+  padding: 0 2px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
   backdrop-filter: blur(8px);
@@ -488,40 +502,63 @@ body.window-dragging * {
   opacity: 0;
   pointer-events: none;
 }
+/* Edge-anchored pill corners (#45): corners that touch a screen edge are square, and the borders
+   along the screen edges are hidden. */
 .panel-window {
   position: absolute;
   left: 0;
   top: 0;
-  max-width: 32vw;
+  max-width: 40vw;
+  border-radius: 0 0 10px 0;
+  border-top: none;
+  border-left: none;
 }
 .panel-clock {
   position: absolute;
   left: 50%;
   top: 0;
   transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  border-top: none;
 }
 .panel-power {
   position: absolute;
   right: 0;
   top: 0;
+  border-radius: 0 0 0 10px;
+  border-top: none;
+  border-right: none;
 }
 .panel-apps {
   position: absolute;
   left: 0;
   bottom: 0;
+  border-radius: 0 10px 0 0;
+  border-bottom: none;
+  border-left: none;
 }
+/* Bottom center (#84): not one pill. The group is transparent and each workspace is its own
+   outer pill. */
 .panel-desktops {
   position: absolute;
   left: 50%;
+  top: 0;
   bottom: 0;
   transform: translateX(-50%);
   max-width: 60vw;
-  overflow: hidden;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
 }
 .panel-tray {
   position: absolute;
   right: 0;
   bottom: 0;
+  border-radius: 10px 0 0 0;
+  border-bottom: none;
+  border-right: none;
 }
 .bar-layer.bar-hidden .waybar-top {
   transform: translateY(-64px);
@@ -534,139 +571,268 @@ body.window-dragging * {
   pointer-events: none;
 }
 .waybar-group {
-  display: flex;
-  align-items: center;
-  gap: 2px;
   min-width: 0;
-}
-.panel-desktops .waybar-taskbar:not(.empty)::before {
-  content: "";
-  width: 1px;
-  height: 18px;
-  margin: 0 6px;
-  background: color-mix(in srgb, var(--primary) 35%, transparent);
 }
 .waybar-module {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
-  padding: 0 9px;
+  padding: 0 10px;
   border: 0;
-  border-radius: 7px;
   background: none;
   color: var(--on-surface);
   font: inherit;
   white-space: nowrap;
   cursor: var(--cursor-pointer, pointer);
 }
-button.waybar-module:hover {
-  background: var(--surface-container-high);
+
+/* Pill standard (#58): every module is its own inner card with the dA gradient, a 4px margin on
+   all four sides inside its outer pill, and text in --surface, the color of the dA mark. Inner
+   corners are concentric with the outer pill: square where the outer corner is square against a
+   screen edge, and 4px where it is rounded. */
+.waybar-settings,
+.waybar-window,
+.waybar-clock,
+.waybar-power,
+.waybar-mode,
+.waybar-updates,
+.waybar-volume,
+.waybar-network,
+.waybar-bluetooth,
+.waybar-notifications {
+  /* Card gaps (#80): 2px side margins make 4px between neighbouring cards. */
+  margin: 4px 2px;
+  padding: 0 10px;
+  color: var(--surface);
+  background-color: transparent;
+  background-image: linear-gradient(45deg, var(--primary), var(--tertiary));
 }
-.waybar-clock {
-  color: var(--on-surface);
-  font-weight: 700;
+/* Top left pill (outer 0 0 10px 0). Grouped corners (#75): neighbouring cards have 2px corners
+   where they face each other, and 4px only on the corner facing the outer pill's rounded corner. */
+.waybar-settings {
+  border-radius: 0 0 2px 0;
+  font-weight: bold;
 }
 .waybar-window {
+  border-radius: 0 0 2px 2px;
   max-width: 36vw;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--on-surface-variant);
+  display: inline-block;
+  line-height: 32px;
   cursor: var(--cursor-default, default);
 }
-.waybar-start {
-  width: 34px;
-  padding: 0;
-  justify-content: center;
-  color: var(--on-primary);
-  background: linear-gradient(45deg, var(--primary), var(--tertiary));
+.waybar-window:empty {
+  display: none;
 }
-.waybar-start svg {
-  width: 15px;
-  height: 17px;
+/* The window title is the last visible card of the top left pill (the site has no app menu
+   slots), unless it is empty and the settings card is last. */
+.panel-window .waybar-window:not(:empty) {
+  border-bottom-right-radius: 4px;
+}
+.panel-window .waybar-window:empty + *,
+.panel-window:has(.waybar-window:empty) .waybar-settings {
+  border-bottom-right-radius: 4px;
+}
+/* Top centre clock (outer 0 0 10px 10px). */
+.waybar-clock {
+  border-radius: 0 0 4px 4px;
+}
+/* Top right power button (outer 0 0 0 10px). */
+.waybar-power {
+  border-radius: 0 0 0 4px;
+}
+
+/* The Apps button (#48): only the dA mark, 23px by 26px, centered in a 51px card with a 4px gap
+   to the outer pill on all sides. Inner corners follow the outer pill (0 10px 0 0). */
+.waybar-start {
+  margin: 4px 2px;
+  padding: 0;
+  width: 51px;
+  justify-content: center;
+  color: var(--surface);
+  border-radius: 0 4px 0 0;
+  background-color: transparent;
+  background-image: linear-gradient(45deg, var(--primary), var(--tertiary));
+}
+.waybar-start .waybar-mark {
+  width: 23px;
+  height: 26px;
 }
 .waybar-start:hover {
-  filter: brightness(1.08);
-  background: linear-gradient(45deg, var(--primary), var(--tertiary)) !important;
+  background-image: linear-gradient(45deg, var(--tertiary), var(--primary));
 }
+
+/* Bottom right pill (outer 10px 0 0 0): grouped corners (#75), 2px top corners where cards face
+   each other. The first visible card has a 4px top left corner; the last card's top right is
+   square against the right edge. The site has no tray, so the mode button is first. */
+.waybar-mode,
+.waybar-updates,
+.waybar-volume,
+.waybar-network,
+.waybar-bluetooth,
+.waybar-notifications {
+  border-radius: 2px 2px 0 0;
+}
+.panel-tray > :first-child {
+  border-top-left-radius: 4px;
+}
+.panel-tray > :last-child {
+  border-top-right-radius: 0;
+}
+/* The update counter is quiet when nothing waits (the site always shows 0). */
+.waybar-updates {
+  color: var(--surface-container);
+}
+
+/* Per-workspace pills (#84): each workspace is its own outer pill, flush with the bottom edge.
+   #88: inactive pills start 4px below the top of the bar, so the active one can pop up. */
 .waybar-workspaces {
   display: flex;
-  gap: 3px;
+  align-items: stretch;
+  height: 44px;
 }
 .waybar-workspace {
-  min-width: 28px;
-  height: 24px;
-  padding: 0 6px;
-  justify-content: center;
-  color: var(--on-surface-variant);
-}
-.waybar-workspace.empty {
-  opacity: 0.4;
-}
-.waybar-workspace.active {
-  background: var(--primary) !important;
-  color: var(--on-primary);
-  opacity: 1;
-  font-weight: 700;
-}
-.waybar-tray,
-.waybar-status {
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  margin: 4px 2px 0 2px;
+  padding: 0 2px;
+  min-width: 0;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  backdrop-filter: blur(8px);
+  color: var(--surface);
 }
-.waybar-module.has-notifications {
-  color: var(--primary);
+/* Grouped outer corners (#45, restored in #102): 10px only at the ends of the row. */
+.waybar-workspace:first-child {
+  border-top-left-radius: 10px;
 }
-.waybar-taskbar {
-  display: flex;
-  gap: 2px;
+.waybar-workspace:last-child {
+  border-top-right-radius: 10px;
 }
+.waybar-workspace:first-child:last-child {
+  border-radius: 10px 10px 0 0;
+}
+/* The active workspace pops up (#88) and gets a solid --primary border (#102). */
+.waybar-workspaces > .waybar-workspace.active,
+.waybar-workspaces > .waybar-workspace.active:first-child,
+.waybar-workspaces > .waybar-workspace.active:last-child {
+  margin-top: 0;
+  border-color: var(--primary);
+  border-radius: 10px 10px 0 0;
+}
+/* Inside each pill, the number and each window are separate gradient cards. */
+.waybar-workspace-label,
 .waybar-task {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 30px;
-  max-width: 210px;
+  margin: 4px 2px;
   padding: 0 10px;
-  border: 0;
-  border-radius: 7px;
-  background: none;
-  color: var(--on-surface);
-  font: 13px var(--mono);
+  border: none;
+  border-radius: 2px 2px 0 0;
+  color: var(--surface);
+  background-color: transparent;
+  background-image: linear-gradient(45deg, var(--primary), var(--tertiary));
+  font: inherit;
   white-space: nowrap;
   cursor: var(--cursor-pointer, pointer);
 }
-.waybar-task:hover {
-  background: var(--surface-container-high);
+.waybar-workspace-label {
+  border-top-left-radius: 0;
+}
+.waybar-workspace-label:only-child {
+  border-top-right-radius: 0;
+}
+.waybar-task:last-child {
+  border-top-right-radius: 0;
+}
+/* Concentric inner ends (#102) on the first pill, the last pill and the active pill. */
+.waybar-workspace:first-child .waybar-workspace-label,
+.waybar-workspaces > .waybar-workspace.active .waybar-workspace-label {
+  border-top-left-radius: 4px;
+}
+.waybar-workspace:last-child .waybar-workspace-label:only-child,
+.waybar-workspaces > .waybar-workspace.active .waybar-workspace-label:only-child {
+  border-top-right-radius: 4px;
+}
+.waybar-workspace:last-child .waybar-task:last-child,
+.waybar-workspaces > .waybar-workspace.active .waybar-task:last-child {
+  border-top-right-radius: 4px;
+}
+/* An empty active workspace: the gradient runs the other way and the number is bold. */
+.waybar-workspace.active .waybar-workspace-label {
+  background-image: linear-gradient(45deg, var(--tertiary), var(--primary));
+  font-weight: bold;
+}
+/* #88: a workspace with open windows shows only its window cards. */
+.waybar-workspace:not(.empty) .waybar-workspace-label {
+  font-size: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+.waybar-workspace-label + .waybar-task {
+  margin-left: 2px;
+  border-top-left-radius: 0;
+}
+.waybar-workspace:first-child .waybar-workspace-label + .waybar-task,
+.waybar-workspaces > .waybar-workspace.active .waybar-workspace-label + .waybar-task {
+  border-top-left-radius: 4px;
+}
+/* Empty workspaces are quieter. */
+.waybar-workspace.empty .waybar-workspace-label {
+  color: var(--surface-container);
+}
+.waybar-task {
+  position: relative;
+  max-width: 240px;
 }
 .waybar-task span {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.waybar :focus:not(:focus-visible) {
-  outline: none;
-}
 .waybar-task .app-icon {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex: none;
 }
+/* The focused window: a translucent dark band and underline over its gradient. */
 .waybar-task.active {
-  background: var(--surface-container-high);
-}
-.waybar-task.active::after {
-  content: "";
-  position: absolute;
-  left: 30%;
-  right: 30%;
-  bottom: 1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--primary);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--surface) 22%, transparent),
+      color-mix(in srgb, var(--surface) 22%, transparent)
+    ),
+    linear-gradient(45deg, var(--primary), var(--tertiary));
+  box-shadow: inset 0 -2px var(--surface);
 }
 .waybar-task.minimized {
   opacity: 0.55;
+}
+.waybar-task:hover {
+  background-image: linear-gradient(45deg, var(--tertiary), var(--primary));
+}
+/* Hover swaps the gradient, like the Apps button. */
+.waybar-settings:hover,
+.waybar-clock:hover,
+.waybar-power:hover,
+.waybar-mode:hover,
+.waybar-updates:hover,
+.waybar-volume:hover,
+.waybar-network:hover,
+.waybar-bluetooth:hover,
+.waybar-notifications:hover {
+  background-color: transparent;
+  background-image: linear-gradient(45deg, var(--tertiary), var(--primary));
+}
+.waybar :focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* ─── rofi: 640×420, 3px primary border ──────────────────────────────────────────────────── */
@@ -958,13 +1124,6 @@ button.waybar-module:hover {
   }
 }
 
-/* Settings button in the top-left panel */
-.waybar-settings {
-  color: var(--primary);
-}
-.waybar-window:empty {
-  display: none;
-}
 .swaync-header-buttons {
   display: flex;
   align-items: center;
