@@ -64,6 +64,16 @@ export const apps: AppDefinition[] = [
     mount: content(softwareHtml),
   },
   {
+    id: "wiki",
+    name: "demiArch Wiki",
+    description: "demiArch documentation",
+    icon: "wiki",
+    keywords: ["wiki", "docs", "documentation", "guide", "demiarch", "help"],
+    singleInstance: true,
+    floatSize: { width: 0.62, height: 0.78 },
+    mount: async (container) => (await import("./wiki")).mountWiki(container),
+  },
+  {
     id: "plugins",
     name: "Plugins",
     description: "plugins.sh",
