@@ -1,0 +1,4 @@
+Contact: mailto:dev@berition.com
+Expires: 2027-12-26T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://psyberition.dev/.well-known/security.txt

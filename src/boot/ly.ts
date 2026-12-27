@@ -1,4 +1,4 @@
-import { element, wait } from "../shared/dom";
+import { element, escapeHtml, wait } from "../shared/dom";
 import { reducedMotion } from "../shared/motion";
 import type { DesktopMode } from "../shared/preferences";
 import { bigClockRows, lyClockText } from "./bigclock";
@@ -119,14 +119,14 @@ export async function runLy(stage: HTMLElement, initialMode: DesktopMode): Promi
       const text = value.padEnd(fieldWidth).slice(0, fieldWidth);
       return (
         `\u2502 ${label.padStart(10)}  <span class="${marker}" data-field="${index}">` +
-        `${escape(text)}</span>${" ".repeat(width - 13 - fieldWidth)}\u2502`
+        `${escapeHtml(text)}</span>${" ".repeat(width - 13 - fieldWidth)}\u2502`
       );
     };
     const infoClass = infoIsError ? "ly-info error" : "ly-info";
     const rows = [
       top.replace(title, `<span class="ly-title">${title}</span>`),
       empty,
-      `\u2502<span class="${infoClass}">${escape(padCenter(info, width))}</span>\u2502`,
+      `\u2502<span class="${infoClass}">${escapeHtml(padCenter(info, width))}</span>\u2502`,
       empty,
       field("wayland", sessionText, 0),
       field("login", login, 1),
@@ -136,7 +136,6 @@ export async function runLy(stage: HTMLElement, initialMode: DesktopMode): Promi
     ];
     box.innerHTML = rows.join("\n");
   };
-  const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   const renderClock = () => {
     const now = new Date();

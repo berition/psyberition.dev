@@ -116,7 +116,9 @@ function ancestorShells(target: HTMLElement): { outer: HTMLElement; inner: HTMLE
     current = current.parentElement;
   }
   const outer = document.createElement("div");
-  outer.setAttribute("style", document.documentElement.getAttribute("style") ?? "");
+  // Set through CSSOM rather than a style attribute, which the Content-Security-Policy
+  // blocks as an inline style.
+  outer.style.cssText = document.documentElement.getAttribute("style") ?? "";
   outer.style.width = "100%";
   outer.style.height = "100%";
   let inner: HTMLElement = outer;
