@@ -1,4 +1,14 @@
 import snapshot from "../data/github-snapshot.json";
+import {
+  releaseRepositories,
+  summarizeProfile,
+  type ApiReleaseEntry,
+  type ApiRepository,
+  type ApiUser,
+  type GithubProfile,
+} from "./github-profile";
+
+export { githubProfileRows, type GithubProfile } from "./github-profile";
 
 // ─── Public GitHub data ──────────────────────────────────────────────────────────────────────
 // Live data from the public API, cached for the session. When GitHub is unreachable or rate
@@ -27,6 +37,7 @@ export interface Sourced<Value> {
 }
 
 const apiRoot = "https://api.github.com/repos/berition/";
+const userRoot = "https://api.github.com/users/berition";
 
 async function cachedJson<Value>(key: string, url: string): Promise<Value> {
   const cacheKey = `github:${key}`;
@@ -107,6 +118,35 @@ export async function latestRelease(
     };
   } catch {
     return { live: false, value: fallback };
+  }
+}
+
+/**
+ * Profile and repository totals for github-fetch: live from the public API, or the snapshot
+ * taken on profile.date when GitHub is unreachable or rate limits the visitor.
+ */
+export async function githubProfile(): Promise<Sourced<GithubProfile>> {
+  try {
+    const [user, repositories, ...releaseLists] = await Promise.all([
+      cachedJson<ApiUser>("profile:user", userRoot),
+      cachedJson<ApiRepository[]>(
+        "profile:repos",
+        `${userRoot}/repos?per_page=100&type=owner`,
+      ),
+      ...releaseRepositories.map((repository) =>
+        cachedJson<ApiReleaseEntry[]>(
+          `profile:releases:${repository}`,
+          `${apiRoot}${repository}/releases?per_page=100`,
+        ),
+      ),
+    ]);
+    const releases = Object.fromEntries(
+      releaseRepositories.map((repository, index) => [repository, releaseLists[index] ?? []]),
+    ) as Record<RepositoryName, ApiReleaseEntry[]>;
+    const today = new Date().toISOString().slice(0, 10);
+    return { live: true, value: summarizeProfile(user, repositories, releases, today) };
+  } catch {
+    return { live: false, value: snapshot.profile as GithubProfile };
   }
 }
 

@@ -134,17 +134,6 @@ export function fetchCard(options: {
 // sit on the left under the psyberition@github header, with two rows of GitHub contribution
 // swatches below them, then "~ ❯" and the typed name, role and motto.
 
-export const githubRows: [string, string][] = [
-  ["OS", "demiArch (Arch-based)"],
-  ["WM", "Hyprland"],
-  ["Terminal", "Ghostty"],
-  ["Shell", "nushell"],
-  ["Editor", "Neovim"],
-  ["Keyboard", "Corne (ZMK)"],
-  ["Engine", "Godot 4"],
-  ["Langs", "Kotlin, Shell, GDScript, Lua, JavaScript"],
-];
-
 const githubSwatches = [
   ["#212830", "#4493f8", "#033a16", "#196c2e", "#2ea043", "#56d364", "#3fb950", "#79c0ff"],
   ["#196c2e", "#2ea043", "#56d364", "#3fb950", "#79c0ff", "#212830", "#4493f8", "#033a16"],
@@ -200,7 +189,7 @@ function typeIntro(lines: HTMLElement[], cursor: HTMLElement): void {
   setTimeout(step, typingDelay);
 }
 
-export function githubCard(): HTMLElement {
+export function githubCard(rows: [string, string][]): HTMLElement {
   const info = element("div", { className: "fetch-info" });
   const title = element("p", { className: "fetch-title fetch-row" });
   title.append(
@@ -212,7 +201,7 @@ export function githubCard(): HTMLElement {
     title,
     element("p", { className: "fetch-rule fetch-row", text: "\u2500".repeat(18) }),
   );
-  githubRows.forEach(([key, value], index) => {
+  rows.forEach(([key, value], index) => {
     const row = element("p", { className: "fetch-row" });
     row.style.setProperty("--row", String(index + 2));
     row.append(
@@ -223,7 +212,7 @@ export function githubCard(): HTMLElement {
     info.append(row);
   });
   const swatches = element("div", { className: "github-swatches fetch-row" });
-  swatches.style.setProperty("--row", String(githubRows.length + 3));
+  swatches.style.setProperty("--row", String(rows.length + 3));
   for (const swatchRow of githubSwatches) {
     swatches.append(
       element("div", {
@@ -261,7 +250,7 @@ export function githubCard(): HTMLElement {
       }),
     ],
   });
-  intro.style.setProperty("--row", String(githubRows.length + 4));
+  intro.style.setProperty("--row", String(rows.length + 4));
   for (const line of intro.querySelectorAll<HTMLElement>(".github-typed")) {
     line.setAttribute("aria-hidden", "true");
   }
