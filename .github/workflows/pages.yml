@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: berition/demiArch
-          ref: 9be31ceafcb9639092a14bc9772086bf02d54c1d # main, 2026-12-26
+          ref: 50b0273107e32a672f3608b2135ce7a7c3d132f0 # main, 2026-12-27 (v0.1.25)
           path: demiarch-wiki-src
           fetch-depth: 1
       - name: Install Hugo extended
