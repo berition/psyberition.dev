@@ -1,6 +1,8 @@
 import type { DesktopApi } from "../../desktop/types";
 import { escapeHtml, wait } from "../../shared/dom";
 import {
+  githubProfile,
+  githubProfileRows,
   latestRelease,
   recentCommits,
   relativeTime,
@@ -539,10 +541,11 @@ define({
 
 define({
   name: "github-fetch",
-  summary: "my GitHub profile banner card",
+  summary: "my GitHub profile and repository card",
   usage: "github-fetch",
-  run(_args, shell) {
-    shell.printNode(githubCard());
+  async run(_args, shell) {
+    const { value, live } = await githubProfile();
+    shell.printNode(githubCard(githubProfileRows(value, live)));
   },
 });
 
