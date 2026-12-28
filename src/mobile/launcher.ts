@@ -35,7 +35,11 @@ const historyDefaults: Tile[] = [
   { id: "wallpapers", name: "Wallpaper", icon: "wallpapers" },
 ];
 
-const allTiles: Tile[] = historyDefaults;
+// Search also finds apps that are only in the drawer, such as the demiArch wiki.
+const searchableTiles: Tile[] = [
+  ...historyDefaults,
+  { id: "wiki", name: "demiArch Wiki", icon: "wiki" },
+];
 
 // The favorites dock, filled from the thumb side: Software, About and Contact.
 const dockDefaults: Tile[] = [
@@ -120,6 +124,7 @@ const iconBackgrounds: Record<string, string> = {
   software: "#478cbf",
   contact: "var(--tertiary)",
   wallpapers: "var(--secondary-container)",
+  wiki: "#2f4a3c",
 };
 
 const darkCardLabel = "#111111";
@@ -622,7 +627,7 @@ export function startMobile(host: HTMLElement, deepLink: string): void {
     home.classList.toggle("history-shown", shown);
     if (!shown) return;
     if (query !== "") {
-      const matches = allTiles
+      const matches = searchableTiles
         .filter(
           (tile) =>
             tile.name.toLowerCase().includes(query) ||

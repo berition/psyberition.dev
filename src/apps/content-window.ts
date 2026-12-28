@@ -14,6 +14,7 @@ const internalRoutes: Record<string, string> = {
   "/#contact": "contact",
   "/#arcessa": "arcessa",
   "/#demiarch": "demiarch",
+  "/dA/wiki/": "wiki",
 };
 
 export function mountContent(

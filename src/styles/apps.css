@@ -747,3 +747,67 @@
     animation: none;
   }
 }
+
+/* demiArch wiki: a toolbar with an "Open in new tab" link above the embedded wiki */
+.wiki-app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+.wiki-app-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  font: 13px var(--mono);
+}
+.wiki-app-address {
+  overflow: hidden;
+  color: var(--on-surface-variant);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wiki-app-open {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 999px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: var(--cursor-pointer, pointer);
+}
+.wiki-app-open:hover,
+.wiki-app-open:focus-visible {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.wiki-app-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.wiki-app-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #131318;
+}
+.wiki-app-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--on-surface-variant);
+  font: 14px var(--mono);
+  pointer-events: none;
+}

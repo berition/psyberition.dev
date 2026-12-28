@@ -57,7 +57,8 @@ export type IconName =
   | "wallpapers"
   | "keys"
   | "files"
-  | "monitor";
+  | "monitor"
+  | "wiki";
 
 export function appIcon(name: IconName, className = "app-icon"): string {
   const stroke = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -152,6 +153,17 @@ export function appIcon(name: IconName, className = "app-icon"): string {
         "#22313a",
         '<path d="M10 30l7-9 6 5 6-11 9 15" fill="none" stroke="#7fe0c4" stroke-width="2.8" ' +
           'stroke-linecap="round" stroke-linejoin="round"/>',
+      );
+    case "wiki":
+      // An open book with a few lines of text on each page.
+      return tile(
+        className,
+        "#2f4a3c",
+        '<path d="M24 15c-3-2.5-7.5-3-13-2.5v21c5.5-.5 10 0 13 2.5 3-2.5 7.5-3 13-2.5v-21' +
+          'c-5.5-.5-10 0-13 2.5z" fill="#d7f2e3"/>' +
+          '<path d="M24 15v21" stroke="#2f4a3c" stroke-width="1.8"/>' +
+          '<path d="M14.5 19h6M14.5 23h6M14.5 27h6M27.5 19h6M27.5 23h6M27.5 27h6" ' +
+          'stroke="#2f4a3c" stroke-width="1.6" stroke-linecap="round"/>',
       );
   }
 }
