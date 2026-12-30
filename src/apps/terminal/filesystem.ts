@@ -103,7 +103,7 @@ When the software I want doesn't exist, I create it myself.
   Steam Launch Commander
                     a standalone Steam launch wrapper, CLI, and optional settings panel
                     for Linux
-  Berition Bench    pre-launch service for testing software on real PCs instead of VMs
+  Berition Bench    pre-launch service for testing software on real hardware instead of VMs
                     Founding pilot opens soon. https://bench.berition.com/
   more software     additional software is in development
 `;
