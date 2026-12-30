@@ -334,6 +334,9 @@ body.os-active .boot-again {
   color: var(--on-surface-variant);
 }
 
+#software li > .chips {
+  margin: 8px 0 !important;
+}
 .chips {
   display: flex;
   flex-wrap: wrap;
