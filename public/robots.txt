@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://psyberition.dev/sitemap.xml
+Sitemap: https://psyberition.dev/dA/wiki/sitemap.xml
